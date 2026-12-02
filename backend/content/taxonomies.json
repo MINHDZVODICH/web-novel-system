@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "kind": "genre",
+      "slug": "action",
+      "name": "Action",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "adventure",
+      "name": "Adventure",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "comedy",
+      "name": "Comedy",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "drama",
+      "name": "Drama",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "ecchi",
+      "name": "Ecchi",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "fantasy",
+      "name": "Fantasy",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "harem",
+      "name": "Harem",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "historical",
+      "name": "Historical",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "horror",
+      "name": "Horror",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "martial_arts",
+      "name": "Martial Arts",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "mature",
+      "name": "Mature",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "mecha",
+      "name": "Mecha",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "mystery",
+      "name": "Mystery",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "psychological",
+      "name": "Psychological",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "romance",
+      "name": "Romance",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "school_life",
+      "name": "School Life",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "sci-fi",
+      "name": "Sci-Fi",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "seinen",
+      "name": "Seinen",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "shounen",
+      "name": "Shounen",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "slice_of_life",
+      "name": "Slice of Life",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "supernatural",
+      "name": "Supernatural",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "genre",
+      "slug": "tragedy",
+      "name": "Tragedy",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "warning",
+      "slug": "violence",
+      "name": "Violence",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "warning",
+      "slug": "gore",
+      "name": "Graphic violence and gore",
+      "minimumContentRating": "mature"
+    },
+    {
+      "kind": "warning",
+      "slug": "sexual-content",
+      "name": "Sexual content",
+      "minimumContentRating": "mature"
+    },
+    {
+      "kind": "warning",
+      "slug": "sexual-violence",
+      "name": "Sexual violence",
+      "minimumContentRating": "mature"
+    },
+    {
+      "kind": "warning",
+      "slug": "self-harm",
+      "name": "Self-harm and suicide",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "warning",
+      "slug": "abuse",
+      "name": "Abuse",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "warning",
+      "slug": "substance-use",
+      "name": "Substance use",
+      "minimumContentRating": "safe"
+    },
+    {
+      "kind": "warning",
+      "slug": "graphic-self-harm",
+      "name": "Graphic self-harm",
+      "minimumContentRating": "mature"
+    },
+    {
+      "kind": "warning",
+      "slug": "graphic-abuse",
+      "name": "Graphic abuse",
+      "minimumContentRating": "mature"
+    },
+    {
+      "kind": "warning",
+      "slug": "explicit-substance-use",
+      "name": "Explicit substance use",
+      "minimumContentRating": "mature"
+    }
+  ]
+}

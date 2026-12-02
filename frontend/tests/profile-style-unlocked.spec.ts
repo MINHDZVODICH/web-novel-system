@@ -1,0 +1,34 @@
+import { expect, test } from "@playwright/test";
+
+test("profile styling options can be used and survive reload without reputation", async ({ page }) => {
+  await page.goto("/login?next=/profile/customization");
+  await page.getByLabel("Username or email").fill("DemoReader");
+  await page.getByLabel("Password", { exact: true }).fill("Demo123!");
+  await page.getByRole("button", { name: "Log in", exact: true }).click();
+  const style = page.locator("#profile-style");
+  await style.getByRole("button", { name: "Gradient", exact: true }).click();
+  await expect(style.getByRole("button", { name: "Gradient", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await style.getByRole("button", { name: /Gothic/ }).click();
+  await style.getByRole("button", { name: "Avatar", exact: true }).click();
+  await style.getByRole("button", { name: "Diamond", exact: true }).click();
+  await style.getByRole("switch", { name: "Avatar ring" }).check();
+  await style.getByRole("button", { name: "Card", exact: true }).click();
+  await style.getByRole("button", { name: "Gradient card", exact: true }).click();
+  await style.getByRole("button", { name: "Fill #f87171", exact: true }).click();
+  await style.getByRole("button", { name: "Outline #60a5fa", exact: true }).click();
+  await style.getByRole("button", { name: "Save changes" }).click();
+  await page.reload();
+  await style.getByRole("button", { name: "Avatar", exact: true }).click();
+  await expect(style.getByRole("button", { name: "Diamond", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(style.getByRole("switch", { name: "Avatar ring" })).toBeChecked();
+  await style.getByRole("button", { name: "Card", exact: true }).click();
+  await expect(style.getByRole("button", { name: "Gradient card", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(style.getByRole("button", { name: "Fill #f87171", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(style.getByRole("button", { name: "Outline #60a5fa", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await style.getByRole("button", { name: "Name", exact: true }).click();
+  await expect(style.getByRole("button", { name: "Gradient", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(style.getByRole("button", { name: /Gothic/ })).toHaveAttribute("aria-pressed", "true");
+  await page.goto("/u/DemoReader");
+  await expect(page.locator(".profile-heading .person-avatar")).toHaveAttribute("data-shape", "Diamond");
+  await expect(page.locator(".profile-heading .person-avatar")).toHaveAttribute("data-ring", "true");
+});

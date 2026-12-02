@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    actor Author as Tác giả
+    participant UI as Editor Novel hoặc Comic
+    participant API as Chapters API
+    participant Service as ChapterDraftService
+    participant DB as PostgreSQL
+    Author->>UI: New chapter hoặc mở chương đã lưu
+    opt Chương đã có
+        UI->>API: GET chapters/chapterId/draft
+        API-->>UI: Draft, published pointer và version
+    end
+    Author->>UI: Soạn text hoặc chọn nguồn Images hay ZIP
+    Note over Author,UI: Chỉ số chương mới có thể chọn vị trí chèn, không sửa số chương đã tồn tại
+    Author->>UI: Save
+    UI->>API: POST chapters hoặc PATCH chapterId/draft, expected version và Idempotency-Key
+    API->>Service: Save đúng nguồn đang chọn
+    Service->>DB: BEGIN, khóa user, work, chapter và assets
+    alt Mất quyền, Completed với chương mới, scheduled hoặc version cũ
+        Service->>DB: ROLLBACK
+        API-->>UI: Lỗi, giữ nội dung
+    else Hợp lệ để Save Draft
+        Service->>DB: Tạo immutable revision và page slots, kể cả placeholder
+        Service->>DB: Cập nhật draft pointer, title claims, receipt, work version và COMMIT
+        API-->>UI: ChapterDraft mới
+        UI-->>Author: Last saved, Draft hoặc Published theo so sánh với bản đã đăng
+    end
+    Note over API,DB: Save không cần guidelines, 300 ký tự hoặc ảnh ready, không thay published pointer

@@ -1,0 +1,105 @@
+sequenceDiagram
+  autonumber
+  actor User as Reader / Author (Ac2/Ac3)
+  participant Browser as Trình duyệt
+  participant Web as Next.js /u/[username]
+  participant Edge as CloudFront + WAF
+  participant ALB as ALB
+  participant API as API (UserFollowsController)
+  participant Guard as MemberAuthGuard
+  participant Service as UserFollowsService
+  participant Repo as UserFollowsRepository
+  participant RDS as RDS PostgreSQL
+  participant Relay as Outbox Relay
+  participant SNS as Amazon SNS
+  participant SQS as Amazon SQS
+  participant Worker as Notification Worker
+
+  User->>Web: Bấm Follow (hoặc Following để bỏ theo dõi)
+  Web->>Web: Lấy target user id từ hồ sơ đã tải,<br/>optimistic đổi nhãn nút
+  Web->>Edge: PUT /api/v1/me/follows/{targetUserId}<br/>(hoặc DELETE) body {}<br/>Authorization: Bearer <accessToken>
+  Edge->>ALB: HTTPS + WAF
+  ALB->>API: Route tới ECS Fargate API
+  API->>Guard: canActivate(request)
+
+  alt Token thiếu/hết hạn hoặc phiên bị thu hồi
+    Guard-->>API: UnauthorizedException AUTH_401
+    API-->>Browser: 401 {code:"AUTH_401"}
+    Browser->>Browser: Hoàn tác optimistic update
+  else Phiên hợp lệ
+    Guard-->>API: {sub, role, generation}
+    API->>API: validateEmptyBody(body)<br/>chỉ chấp nhận object rỗng
+    alt Body có field lạ
+      API-->>Browser: 400 {code:"VALIDATION_400"}
+    else Body hợp lệ
+      API->>Service: followUser(callerId, targetId)<br/>(hoặc unfollowUser)
+
+      alt PUT — theo dõi
+        Service->>Service: validateFollowTarget(targetId)<br/>1–50 ký tự, allowlist [a-zA-Z0-9._-]
+        Service->>Repo: findTargetUserByIdOrUsername(targetId)
+        Repo->>RDS: SELECT id, username, status FROM users<br/>WHERE id::text=$1 OR LOWER(username)=LOWER($1) LIMIT 1
+
+        alt Không tìm thấy hoặc target locked
+          Repo-->>Service: null / status='locked'
+          Service-->>API: NotFoundException USER_404
+          API-->>Browser: 404 {code:"USER_404"}
+        else Tự theo dõi chính mình
+          Service-->>API: ValidationException VALIDATION_400
+          API-->>Browser: 400 {code:"VALIDATION_400"}
+        else Target hợp lệ
+          Service->>Repo: BEGIN
+          Service->>Repo: lockUserPair(callerId, targetId)<br/>pg_advisory_xact_lock(hashtextextended('social-pair:' + sorted))
+          Service->>RDS: lockReaderUsers([callerId, targetId])<br/>SELECT id FROM users WHERE id IN (...) ORDER BY id FOR UPDATE
+          Service->>Service: assertTargetVisible(callerId, targetId)<br/>kiểm tra 2-way block, publicProfile, status
+
+          alt Caller bị locked
+            Service->>Repo: ROLLBACK
+            Service-->>API: UnauthorizedException AUTH_401
+            API-->>Browser: 401 {code:"AUTH_401"}
+          else Target locked / có quan hệ block hai chiều / profile private
+            Service->>Repo: ROLLBACK
+            Service-->>API: NotFoundException USER_404
+            API-->>Browser: 404 {code:"USER_404"}
+          else Hợp lệ
+            Service->>RDS: INSERT INTO user_follows (follower_id, followed_id, created_at)<br/>VALUES ($caller,$target,now()) ON CONFLICT DO NOTHING
+            Repo->>RDS: COMMIT
+            Service-->>API: void
+            API->>API: data=null, Cache-Control: no-store
+            API-->>Browser: 200 {success:true, data:null, meta:{requestId}}
+            Browser->>Browser: Giữ nhãn Following, nếu cần count thì GET lại hồ sơ
+          end
+        end
+
+      else DELETE — bỏ theo dõi
+        Service->>Service: validateFollowTarget(targetId)
+        Service->>Repo: findTargetUserByIdOrUsername(targetId)
+        Repo->>RDS: SELECT id, username, status FROM users ...
+        alt Không tìm thấy
+          Service-->>API: NotFoundException USER_404
+          API-->>Browser: 404 {code:"USER_404"}
+        else Tự bỏ theo dõi chính mình
+          Service-->>API: ValidationException VALIDATION_400
+          API-->>Browser: 400 {code:"VALIDATION_400"}
+        else Hợp lệ
+          Service->>Repo: BEGIN
+          Service->>Repo: lockUserPair(callerId, targetId)<br/>pg_advisory_xact_lock + lockReaderUsers
+          Service->>RDS: DELETE FROM user_follows<br/>WHERE follower_id=$caller AND followed_id=$target
+          Repo->>RDS: COMMIT
+          Service-->>API: void
+          API-->>Browser: 200 {success:true, data:null, meta:{requestId}}
+          Browser->>Browser: Đổi nhãn Follow
+        end
+      end
+    end
+  end
+
+  Note over RDS,Worker: Sau khi transaction follow commit — ngoài request path
+  Relay->>RDS: Poll outbox_events chưa dispatch (SKIP LOCKED)
+  RDS-->>Relay: event user.followed
+  Relay->>SNS: Publish envelope domain (eventId, type, payload)
+  SNS->>SQS: Fan-out tới queue notifications
+  SQS->>Worker: Nhận message (at-least-once)
+  Worker->>RDS: Recheck target còn active, không bị block,<br/>INSERT notifications (user_id, event_id) ON CONFLICT DO NOTHING
+  RDS-->>Worker: committed
+  Worker->>SQS: Delete message sau commit
+  Note over Worker,SQS: Message lỗi → retry, quá maxReceiveCount → DLQ + alarm

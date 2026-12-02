@@ -1,0 +1,74 @@
+# ==========================================
+# 1. Thư viện phụ thuộc (Dependencies)
+# ==========================================
+node_modules/
+vendor/
+venv/
+.venv/
+__pycache__/
+
+# ==========================================
+# 2. Thư mục Build & Output
+# ==========================================
+dist/
+build/
+out/
+.next/
+target/
+bin/
+obj/
+
+# ==========================================
+# 3. Lịch sử Git & Metadata của IDE/Hệ điều hành
+# ==========================================
+.git/
+.svn/
+.vscode/
+.idea/
+.continue/
+.DS_Store
+*.swp
+
+# ==========================================
+# 4. File khóa phiên bản (Lockfiles - rất dài, gây tràn token)
+# ==========================================
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+composer.lock
+Cargo.lock
+poetry.lock
+
+# ==========================================
+# 5. Dữ liệu tĩnh, Tài nguyên đa phương tiện & Nhị phân
+# ==========================================
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.ico
+*.webp
+*.mp3
+*.mp4
+*.pdf
+*.zip
+*.tar.gz
+*.exe
+*.wasm
+
+# ==========================================
+# 6. Database cục bộ & Log hệ thống
+# ==========================================
+*.sqlite
+*.sqlite3
+*.db
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# ==========================================
+# 7. File môi trường bảo mật (Tránh rò rỉ secret ra prompt)
+# ==========================================
+.env
+.env.*

@@ -1,0 +1,67 @@
+sequenceDiagram
+  autonumber
+  actor User as Guest (Ac1) / Reader (Ac2)
+  participant Browser as Trình duyệt
+  participant Web as Next.js /authors/[slug]
+  participant Edge as CloudFront + WAF
+  participant ALB as ALB
+  participant API as API (AuthorsController)
+  participant Service as AuthorsService
+  participant Repo as AuthorsRepository
+  participant RDS as RDS PostgreSQL
+  participant Cache as ElastiCache (taxonomy)
+  participant Media as Media Storage Adapter
+  participant CF as CloudFront
+
+  User->>Web: Mở /authors/{slug} hoặc /u/{username}
+  Web->>Web: Chuẩn hóa slug (1–160) hoặc username (1–22)
+  Web->>Edge: GET /api/v1/authors/by-slug/{slug}<br/>(hoặc /authors/by-username/{username})
+  Edge->>ALB: HTTPS + WAF
+  ALB->>API: Route tới ECS Fargate API
+  API->>API: validateAuthorSlug / validateAuthorUsername<br/>regex allowlist, độ dài
+  alt Tham số sai định dạng
+    API-->>Browser: 400 {code:"VALIDATION_400"}
+  else Hợp lệ
+    API->>Service: getAuthorBySlug(slug) hoặc getAuthorByUsername(username)
+    Note over Service,RDS: Không đọc cache AuthorProfile/works<br/>(ARCHITECTURE.md:119)
+    Service->>Repo: findAuthorBySlug(slug)
+    Repo->>RDS: SELECT a.id, a.slug, a.name, a.bio, a.user_id<br/>FROM authors a WHERE LOWER(a.slug)=LOWER($1) LIMIT 1
+    alt Không có tác giả
+      Repo-->>Service: null
+      Service-->>API: NotFoundException AUTHOR_404
+      API-->>Browser: 404 {code:"AUTHOR_404"}
+    else Có tác giả
+      Repo-->>Service: RawAuthorRecord
+      Repo->>RDS: SELECT w.id, w.slug, w.title, w.synopsis, w.medium,<br/>w.chapters_count, w.rating, w.status, w.visibility,<br/>COALESCE(m.verified_object_key, m.object_key) AS cover_key<br/>FROM work_authors wa JOIN works w ON w.id=wa.work_id<br/>LEFT JOIN media_assets m ON m.id=w.cover_id<br/>WHERE wa.author_id=$1 AND w.visibility='public'<br/>AND w.status != 'draft' AND w.deleted_at IS NULL<br/>ORDER BY w.created_at DESC
+      RDS-->>Repo: danh sách work công khai
+
+      opt Trang cần nhãn taxonomy (genre/tag/medium)
+        Service->>Cache: GET taxonomy:{kind}:{id}
+        alt Cache hit
+          Cache-->>Service: {id, name} (không chứa work/visibility)
+        else Cache miss
+          Service->>Repo: findTaxonomyLabels(ids)
+          Repo->>RDS: SELECT id, name FROM taxonomy WHERE id IN (...)
+          RDS-->>Repo: nhãn taxonomy
+          Repo-->>Service: nhãn taxonomy
+          Service->>Cache: SET taxonomy:{kind}:{id} TTL ngắn
+        end
+      end
+
+      Service->>Service: mapToAuthorProfileDto<br/>publishedWorks = works.length<br/>publishedChapters = sum(chapters)<br/>avgRating = trung bình work có rating, null nếu không<br/>canFollow = userId != null && status == 'active' && publicProfile != false
+      opt Có cover cần bảo vệ
+        Service->>Media: generateSignedAccessUrl(coverKey, 300)
+        Media->>CF: Tạo signed URL
+        CF-->>Media: {url, expiresAt}
+        Media-->>Service: signed URL
+      end
+      Service-->>API: AuthorProfileDto
+      API->>API: X-Request-ID, Cache-Control phù hợp (public ngắn hoặc no-store)
+      API-->>ALB: 200 {success:true, data:AuthorProfile, meta:{requestId}}
+      ALB-->>Edge: 200
+      Edge-->>Browser: 200 AuthorProfile
+      Browser->>CF: GET cover URL (nếu signed)
+      CF-->>Browser: 200 ảnh cover
+      Browser->>Browser: Render bio dạng text escape,<br/>danh sách work public, số chương, điểm TB
+    end
+  end

@@ -1,0 +1,497 @@
+{
+  "id": 278,
+  "slug": "the-boxer",
+  "title": "The Boxer",
+  "type": "manhwa",
+  "status": "completed",
+  "is_nsfw": false,
+  "description": "You’ve got the raw talent. Or you’re the underdog. But do you have the heart? Do you have what it takes? Let’s see what you’re made of. The real fight starts now! \n\n(Source: WEBTOON)\n\n*Note: Includes 30 extra chapters.*",
+  "year": 2019,
+  "chapter_count": 133,
+  "stored_chapter_count": 128,
+  "latest_number": 123,
+  "cover_url": "https://cdn.chikari.moe/series/278/cover.webp",
+  "cover_thumbhash": "JzgOFQa/Z4WLdXhoh5ZneF9y1QQm",
+  "banner_url": "https://cdn.chikari.moe/series/278/banner-119174-DoE2aiSp9DOn.webp",
+  "banner_focus_x": 50,
+  "last_chapter_at": "2026-07-09T17:46:10.639819+00:00",
+  "rating": 9.1,
+  "rating_count": 68,
+  "views": 17641,
+  "comment_count": 14,
+  "review_count": 6,
+  "reading_mode": "paged",
+  "genres": [
+    {
+      "slug": "action",
+      "name": "Action"
+    },
+    {
+      "slug": "drama",
+      "name": "Drama"
+    },
+    {
+      "slug": "martial_arts",
+      "name": "Martial Arts"
+    },
+    {
+      "slug": "shounen",
+      "name": "Shounen"
+    },
+    {
+      "slug": "sports",
+      "name": "Sports"
+    }
+  ],
+  "tags": [
+    {
+      "id": 2895,
+      "name": "Abandoned Child/ren",
+      "is_spoiler": false
+    },
+    {
+      "id": 2039,
+      "name": "Abusive Parents",
+      "is_spoiler": false
+    },
+    {
+      "id": 419,
+      "name": "Anti-Hero",
+      "is_spoiler": false
+    },
+    {
+      "id": 489,
+      "name": "Athletics",
+      "is_spoiler": false
+    },
+    {
+      "id": 461,
+      "name": "Boxing",
+      "is_spoiler": false
+    },
+    {
+      "id": 235,
+      "name": "Bullying",
+      "is_spoiler": false
+    },
+    {
+      "id": 2774,
+      "name": "Coach",
+      "is_spoiler": false
+    },
+    {
+      "id": 3231,
+      "name": "Cold Protagonist",
+      "is_spoiler": false
+    },
+    {
+      "id": 355,
+      "name": "Combat Sports",
+      "is_spoiler": false
+    },
+    {
+      "id": 4664,
+      "name": "Cruel Protagonist",
+      "is_spoiler": false
+    },
+    {
+      "id": 1090,
+      "name": "Depression",
+      "is_spoiler": false
+    },
+    {
+      "id": 362,
+      "name": "Ensemble Cast",
+      "is_spoiler": false
+    },
+    {
+      "id": 1982,
+      "name": "Evil Protagonist",
+      "is_spoiler": false
+    },
+    {
+      "id": 4236,
+      "name": "Existential",
+      "is_spoiler": false
+    },
+    {
+      "id": 3215,
+      "name": "Expressionless Protagonist",
+      "is_spoiler": false
+    },
+    {
+      "id": 449,
+      "name": "Flashbacks",
+      "is_spoiler": false
+    },
+    {
+      "id": 57,
+      "name": "Full Color",
+      "is_spoiler": false
+    },
+    {
+      "id": 1089,
+      "name": "Genius",
+      "is_spoiler": false
+    },
+    {
+      "id": 1856,
+      "name": "Hand to Hand Combat",
+      "is_spoiler": false
+    },
+    {
+      "id": 108,
+      "name": "Heterosexual",
+      "is_spoiler": false
+    },
+    {
+      "id": 2459,
+      "name": "Lonely Male Lead",
+      "is_spoiler": false
+    },
+    {
+      "id": 1960,
+      "name": "Loner Protagonist",
+      "is_spoiler": false
+    },
+    {
+      "id": 93,
+      "name": "Longstrip",
+      "is_spoiler": false
+    },
+    {
+      "id": 58,
+      "name": "Male Lead",
+      "is_spoiler": false
+    },
+    {
+      "id": 7332,
+      "name": "Manhwa",
+      "is_spoiler": false
+    },
+    {
+      "id": 757,
+      "name": "Meta",
+      "is_spoiler": false
+    },
+    {
+      "id": 230,
+      "name": "Military",
+      "is_spoiler": false
+    },
+    {
+      "id": 3743,
+      "name": "Multiple Stories",
+      "is_spoiler": false
+    },
+    {
+      "id": 1993,
+      "name": "Muscles",
+      "is_spoiler": false
+    },
+    {
+      "id": 850,
+      "name": "Muscular Male Lead",
+      "is_spoiler": false
+    },
+    {
+      "id": 3529,
+      "name": "Muscular Protagonist",
+      "is_spoiler": false
+    },
+    {
+      "id": 648,
+      "name": "Past Plays a Big Role",
+      "is_spoiler": false
+    },
+    {
+      "id": 458,
+      "name": "Philosophy",
+      "is_spoiler": false
+    },
+    {
+      "id": 335,
+      "name": "Primarily Male Cast",
+      "is_spoiler": false
+    },
+    {
+      "id": 1822,
+      "name": "Protagonist Strong from the Start",
+      "is_spoiler": false
+    },
+    {
+      "id": 498,
+      "name": "Religion",
+      "is_spoiler": false
+    },
+    {
+      "id": 1005,
+      "name": "Romantic Subplot",
+      "is_spoiler": false
+    },
+    {
+      "id": 1985,
+      "name": "Ruthless Protagonist",
+      "is_spoiler": false
+    },
+    {
+      "id": 107,
+      "name": "School",
+      "is_spoiler": false
+    },
+    {
+      "id": 38,
+      "name": "Shounen",
+      "is_spoiler": false
+    },
+    {
+      "id": 30,
+      "name": "Sports",
+      "is_spoiler": false
+    },
+    {
+      "id": 2978,
+      "name": "Strong Character",
+      "is_spoiler": false
+    },
+    {
+      "id": 67,
+      "name": "Strong Male Lead",
+      "is_spoiler": false
+    },
+    {
+      "id": 1818,
+      "name": "Strong Protagonist",
+      "is_spoiler": false
+    },
+    {
+      "id": 2024,
+      "name": "Talented Male Lead",
+      "is_spoiler": false
+    },
+    {
+      "id": 3226,
+      "name": "Talented Protagonist",
+      "is_spoiler": false
+    },
+    {
+      "id": 172,
+      "name": "Time Skip",
+      "is_spoiler": false
+    },
+    {
+      "id": 695,
+      "name": "Training",
+      "is_spoiler": false
+    },
+    {
+      "id": 1601,
+      "name": "Villain Protagonist",
+      "is_spoiler": false
+    },
+    {
+      "id": 830,
+      "name": "Violence",
+      "is_spoiler": false
+    },
+    {
+      "id": 1064,
+      "name": "Weak to Strong",
+      "is_spoiler": false
+    },
+    {
+      "id": 428,
+      "name": "Web Comic",
+      "is_spoiler": false
+    }
+  ],
+  "authors": [
+    {
+      "slug": "ji-hun-jeong",
+      "name": "Ji-Hun Jeong",
+      "role": "author"
+    },
+    {
+      "slug": "ji-hun-jeong",
+      "name": "Ji-Hun Jeong",
+      "role": "artist"
+    }
+  ],
+  "alt_titles": [
+    "Deo Bokseo",
+    "拳擊手",
+    "더 복서"
+  ],
+  "chapters_head": [
+    {
+      "number": 123,
+      "volume": "",
+      "title": "Episode 123",
+      "lang": "en",
+      "created_at": "2026-07-09T17:46:10.616440+00:00",
+      "scans": []
+    },
+    {
+      "number": 122,
+      "volume": "",
+      "title": "Episode 122",
+      "lang": "en",
+      "created_at": "2026-07-09T17:45:56.722351+00:00",
+      "scans": []
+    },
+    {
+      "number": 121,
+      "volume": "",
+      "title": "Episode 121",
+      "lang": "en",
+      "created_at": "2026-07-09T17:45:31.781510+00:00",
+      "scans": []
+    },
+    {
+      "number": 120,
+      "volume": "",
+      "title": "Episode 120",
+      "lang": "en",
+      "created_at": "2026-07-09T17:45:16.460420+00:00",
+      "scans": []
+    },
+    {
+      "number": 119,
+      "volume": "",
+      "title": "Episode 119",
+      "lang": "en",
+      "created_at": "2026-07-09T17:44:57.737978+00:00",
+      "scans": []
+    },
+    {
+      "number": 118,
+      "volume": "",
+      "title": "Episode 118",
+      "lang": "en",
+      "created_at": "2026-07-09T17:44:42.160286+00:00",
+      "scans": []
+    },
+    {
+      "number": 117,
+      "volume": "",
+      "title": "Episode 117",
+      "lang": "en",
+      "created_at": "2026-07-09T17:44:31.552417+00:00",
+      "scans": []
+    },
+    {
+      "number": 116,
+      "volume": "",
+      "title": "Episode 116",
+      "lang": "en",
+      "created_at": "2026-07-09T17:44:20.855436+00:00",
+      "scans": []
+    },
+    {
+      "number": 115,
+      "volume": "",
+      "title": "Episode 115",
+      "lang": "en",
+      "created_at": "2026-07-09T17:44:01.016471+00:00",
+      "scans": []
+    },
+    {
+      "number": 114,
+      "volume": "",
+      "title": "Episode 114",
+      "lang": "en",
+      "created_at": "2026-07-09T17:43:46.673064+00:00",
+      "scans": []
+    }
+  ],
+  "chapters_tail": [
+    {
+      "number": 1,
+      "volume": "",
+      "title": "Episode 1",
+      "lang": "en",
+      "created_at": "2026-07-09T17:07:37.853341+00:00",
+      "scans": []
+    },
+    {
+      "number": 2,
+      "volume": "",
+      "title": "Episode 2",
+      "lang": "en",
+      "created_at": "2026-07-09T17:07:48.632081+00:00",
+      "scans": []
+    },
+    {
+      "number": 3,
+      "volume": "",
+      "title": "Episode 3",
+      "lang": "en",
+      "created_at": "2026-07-09T17:07:55.016774+00:00",
+      "scans": []
+    },
+    {
+      "number": 4,
+      "volume": "",
+      "title": "Episode 4",
+      "lang": "en",
+      "created_at": "2026-07-09T17:08:09.391054+00:00",
+      "scans": []
+    },
+    {
+      "number": 5,
+      "volume": "",
+      "title": "Episode 5",
+      "lang": "en",
+      "created_at": "2026-07-09T17:08:16.915276+00:00",
+      "scans": []
+    },
+    {
+      "number": 6,
+      "volume": "",
+      "title": "Episode 6",
+      "lang": "en",
+      "created_at": "2026-07-09T17:08:33.078437+00:00",
+      "scans": []
+    },
+    {
+      "number": 7,
+      "volume": "",
+      "title": "Episode 7",
+      "lang": "en",
+      "created_at": "2026-07-09T17:08:47.104260+00:00",
+      "scans": []
+    },
+    {
+      "number": 8,
+      "volume": "",
+      "title": "Episode 8",
+      "lang": "en",
+      "created_at": "2026-07-09T17:09:04.622314+00:00",
+      "scans": []
+    },
+    {
+      "number": 9,
+      "volume": "",
+      "title": "Episode 9",
+      "lang": "en",
+      "created_at": "2026-07-09T17:09:15.336554+00:00",
+      "scans": []
+    },
+    {
+      "number": 10,
+      "volume": "",
+      "title": "Episode 10",
+      "lang": "en",
+      "created_at": "2026-07-09T17:09:20.991698+00:00",
+      "scans": []
+    }
+  ],
+  "multi_scan": false,
+  "comick_slug": "00-the-boxer",
+  "mangabaka_id": 38335,
+  "anilist_id": 119174,
+  "mal_id": 141120,
+  "mangaupdates_id": "0mtuya9",
+  "kitsu_id": 57103,
+  "animeplanet_slug": "the-boxer"
+}

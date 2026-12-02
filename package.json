@@ -1,0 +1,10 @@
+{
+  "name": "web-novel-system-main",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}

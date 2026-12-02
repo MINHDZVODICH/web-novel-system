@@ -1,0 +1,37 @@
+sequenceDiagram
+    autonumber
+    actor Author as Tác giả
+    participant UI as Editor
+    participant API as Chapters API
+    participant Service as ChapterScheduleService
+    participant DB as PostgreSQL
+    Author->>UI: Chọn giờ tương lai, xác nhận và Publish later
+    UI->>API: Tạo chapter với publication later hoặc POST chapterId/schedule
+    API->>Service: Schedule selected content và expected version
+    Service->>DB: BEGIN, khóa user/work/chapter, kiểm quyền, thời gian và nội dung
+    alt Không đạt điều kiện
+        Service->>DB: ROLLBACK
+        API-->>UI: Lỗi, giữ editor
+    else Đạt
+        Service->>DB: Lưu revision và lịch cố định UTC, giữ published pointer, COMMIT
+        API-->>UI: Scheduled và version mới
+        UI-->>Author: Khóa editor, hiện Cancel scheduled publication
+    end
+    opt Save khi còn scheduled
+        Author->>UI: Save
+        UI-->>Author: The current version is scheduled for publication.
+        Note over API,DB: API vẫn chặn Save trực tiếp khi có lịch
+    end
+    opt Hủy lịch
+        Author->>UI: Cancel scheduled publication
+        UI->>API: DELETE schedule với expectedVersion và Idempotency-Key
+        Service->>DB: BEGIN, khóa giống worker, kiểm lịch và version
+        alt Worker đã commit hoặc version cũ
+            Service->>DB: ROLLBACK
+            API-->>UI: 409, đọc lại trạng thái
+        else Còn lịch
+            Service->>DB: Hủy lịch, giữ draft/published, tăng version và COMMIT
+            API-->>UI: Draft hoặc Published, editor mở lại
+        end
+    end
+    Note over UI,DB: Không giới hạn số ngày hẹn trước, logout không hủy lịch

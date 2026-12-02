@@ -1,0 +1,86 @@
+{
+  "formatVersion": 1,
+  "credentialsIncluded": false,
+  "files": [
+    {
+      "path": "catalog.json",
+      "sha256": "ecda5d91bfea8c11a16228039b20a05e43bb36987d21eb423cc6320dbda90bd6",
+      "bytes": 45027
+    },
+    {
+      "path": "periods.json",
+      "sha256": "89f2eb28cee136a22c8da2218dcefd8bc83cec5eeac8ad5e8b9639d2f3464597",
+      "bytes": 23174
+    },
+    {
+      "path": "public/authors.json",
+      "sha256": "cd0302d7a214ddb5d60bb0c1f8048694cc5498aab1392ed424ef590e51818c1e",
+      "bytes": 80674
+    },
+    {
+      "path": "public/book-reference.json",
+      "sha256": "35997fe74c999d20ff895f65d9c80f0befe13862b0ec4336578ac39b2923b766",
+      "bytes": 42180
+    },
+    {
+      "path": "public/catalog.json",
+      "sha256": "ef259e2cb2eaa6af1172922852edb62902736f3116dfed0d5dfa5b11ec3ba388",
+      "bytes": 190379
+    },
+    {
+      "path": "public/community.json",
+      "sha256": "e2629afde7d07f60df502e9266bea7417be01aa4bc50791829068607ab1e9310",
+      "bytes": 266190
+    },
+    {
+      "path": "public/details.json",
+      "sha256": "8ebfdb01d522992d3821630ecfae16dc2c49ecb33bc87384adce9eb3e16ce319",
+      "bytes": 243945
+    },
+    {
+      "path": "public/info-pages.json",
+      "sha256": "4c417a31a935b480137f929efaf15eb5d1761f77c3baacb75b00d9168efd989a",
+      "bytes": 12302
+    },
+    {
+      "path": "public/joyboy-profile.json",
+      "sha256": "d5cf44836e95bb2fd049712e17b343aa5bb3858a89ce7dfeb5ac3520b20b2669",
+      "bytes": 795
+    },
+    {
+      "path": "public/lists.json",
+      "sha256": "561ac5081df9dc908ab737edb22a1b3a385ceb5340eb826412e75175b942d8d9",
+      "bytes": 70069
+    },
+    {
+      "path": "public/people.json",
+      "sha256": "bb763ccf435392cb1a2bc2db76f6bbacee15afb62ea4c8b86e8729bb193d65e1",
+      "bytes": 796858
+    },
+    {
+      "path": "public/reader-reference.json",
+      "sha256": "1db5bbff68a093ad846ab042603fce24cc1b8b9f4ef9541645526ba949190fbe",
+      "bytes": 125492
+    },
+    {
+      "path": "public/readers.json",
+      "sha256": "14cd62215ab3f6337ad890c3f9b5ea35d7fbdcaf65105747a1cd2f8a32cf3678",
+      "bytes": 133485
+    },
+    {
+      "path": "public/user-works.json",
+      "sha256": "4fd13836274db98795eb28a4d7086fed63c066011cd9fcf8eb4fa9640f06150c",
+      "bytes": 528
+    },
+    {
+      "path": "the-boxer-chapters.json",
+      "sha256": "a3a8fe7a2e7e27b40ddbc7d2865760d0dd9d0fb8625836a5e8c9d43c88f7dbbf",
+      "bytes": 17009
+    },
+    {
+      "path": "the-boxer.json",
+      "sha256": "35bfdf323a6ecce28225c21820213596141c901a6af515c436d77aa7c94eba57",
+      "bytes": 9852
+    }
+  ]
+}

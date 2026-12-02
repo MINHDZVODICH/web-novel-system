@@ -1,0 +1,110 @@
+sequenceDiagram
+  autonumber
+  actor User as Reader (Ac2)
+  participant Browser as Trình duyệt
+  participant Web as Next.js /profile/customization
+  participant Edge as CloudFront + WAF
+  participant ALB as ALB
+  participant API as API (MeSettingsController)
+  participant Guard as MemberAuthGuard
+  participant Service as UserSettingsService
+  participant Repo as UserSettingsRepository
+  participant RDS as RDS PostgreSQL
+
+  User->>Web: Mở /profile/customization
+  Web->>Web: Kiểm tra đăng nhập, chưa đăng nhập thì chặn route
+  Web->>Edge: GET /api/v1/me/settings<br/>Authorization: Bearer <accessToken>
+  Edge->>ALB: HTTPS + WAF
+  ALB->>API: Route tới ECS Fargate API
+  API->>Guard: canActivate(request)
+  alt Token thiếu/hết hạn hoặc phiên bị thu hồi
+    Guard-->>API: UnauthorizedException AUTH_401
+    API-->>Browser: 401 {code:"AUTH_401"}
+  else Phiên hợp lệ
+    Guard-->>API: {sub, role, generation}
+    API->>Service: getSettings(userId)
+    Service->>Repo: findProfileById(userId)
+    Repo->>RDS: SELECT status FROM users WHERE id=$1
+    alt User không tồn tại
+      Service-->>API: USER_404
+      API-->>Browser: 404 {code:"USER_404"}
+    else Tài khoản locked
+      Service-->>API: UnauthorizedException AUTH_401
+      API-->>Browser: 401 {code:"AUTH_401"}
+    else Hợp lệ
+      Service->>Repo: findSettingsByUserId(userId)
+      Repo->>RDS: SELECT reader, appearance, privacy,<br/>notifications, discovery, version<br/>FROM user_settings WHERE user_id=$1
+      alt Chưa có settings
+        Service->>Repo: createDefaultSettings(userId)
+        Repo->>RDS: INSERT user_settings (default, version=1)
+      end
+      RDS-->>Repo: row settings
+      Repo-->>Service: UserSettingsRecord
+      Service-->>API: UserSettings
+      API-->>Browser: 200 {success:true, data:UserSettings, meta:{requestId}}
+      Browser->>Browser: setValue(appearance.profile),<br/>lưu versionRef = UserSettings.version
+    end
+  end
+
+  User->>Web: Chọn tab Name / Avatar / Card
+  Web->>Web: Preview In comments, On the leaderboard, Your profile card<br/>cập nhật ngay, chưa gọi API
+  User->>Web: Đổi colorStyle, color, font, shape, ring,<br/>card, buttonFill, buttonOutline
+  Web->>Web: Validate cục bộ: hex #RRGGBB, font/shape/card/colorStyle<br/>thuộc allowlist, ring boolean, button rỗng hoặc hex
+  User->>Web: Bấm Save changes
+  Web->>Browser: Áp style ngay (optimistic) cho tên/avatar/card
+  Web->>Edge: PATCH /api/v1/me/settings<br/>{expectedVersion: versionRef,<br/>appearance:{site: theme hiện tại,<br/>profile:{color,font,shape,card,colorStyle,ring,buttonFill,buttonOutline}}}
+  Edge->>ALB: HTTPS + WAF
+  ALB->>API: Route tới ECS Fargate API
+  API->>Guard: canActivate(request)
+  alt Token/phiên không hợp lệ
+    Guard-->>API: AUTH_401
+    API-->>Browser: 401 {code:"AUTH_401"}
+    Browser->>Browser: Hoàn tác optimistic, hiển thị lỗi
+  else Phiên hợp lệ
+    Guard-->>API: {sub, generation}
+    API->>Service: updateSettings(userId, patch)
+    Service->>Service: validateSettingsPatch(patch)<br/>expectedVersion int >= 1, profile đủ 8 field,<br/>hex/allowlist, appearance chỉ site|profile
+    alt Payload không hợp lệ
+      Service-->>API: ValidationException VALIDATION_400
+      API-->>Browser: 400 {code:"VALIDATION_400", details:{field, code}}
+      Browser->>Browser: Hoàn tác preview, giữ form để sửa
+    else Payload hợp lệ
+      Service->>Repo: BEGIN
+      Service->>Repo: findProfileByIdForUpdate(userId)<br/>SELECT ... FROM users WHERE id=$1 FOR UPDATE
+      alt User không tồn tại
+        Service->>Repo: ROLLBACK
+        Service-->>API: USER_404
+        API-->>Browser: 404 {code:"USER_404"}
+      else Tài khoản locked
+        Service->>Repo: ROLLBACK
+        Service-->>API: AUTH_401
+        API-->>Browser: 401 {code:"AUTH_401"}
+      else Hợp lệ
+        Service->>Repo: findSettingsByUserIdForUpdate(userId)<br/>SELECT ... FROM user_settings FOR UPDATE
+        alt Chưa có settings
+          Service->>Repo: createDefaultSettings(client, userId)
+          Repo->>RDS: INSERT user_settings (version=1)
+        end
+        alt settings.version != expectedVersion
+          Service->>Repo: ROLLBACK
+          Service-->>API: ConflictException VERSION_409
+          API-->>Browser: 409 {code:"VERSION_409"}<br/>(không auto-retry)
+          Browser->>Browser: GET /me/settings lại, hiển thị bản server
+        else Version khớp
+          Service->>Service: Merge appearance.profile mới,<br/>giữ appearance.site hiện có nếu patch thiếu site
+          Service->>Repo: UPDATE user_settings<br/>SET appearance=$appearance,<br/>version=version+1, updated_at=now()<br/>WHERE user_id=$id
+          Repo->>RDS: COMMIT
+          Repo-->>Service: UserSettingsRecord mới
+          Service-->>API: UserSettings (version mới)
+          API->>API: X-Request-ID, Cache-Control: no-store
+          API-->>Browser: 200 {success:true, data:UserSettings, meta:{requestId}}
+          Browser->>Browser: versionRef = data.version,<br/>"Customization saved.", giữ style đã áp
+        end
+      end
+    end
+  end
+
+  opt Bấm Revert
+    User->>Web: Revert
+    Web->>Browser: setValue(member.data.customization đã lưu),<br/>xóa feedback, không gọi API
+  end

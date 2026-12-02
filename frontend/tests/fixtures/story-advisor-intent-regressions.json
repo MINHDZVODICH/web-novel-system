@@ -1,0 +1,608 @@
+[
+  {
+    "id": "Q035",
+    "question": "Truyện đang ra",
+    "priorFilters": {
+      "genres": [
+        "fantasy"
+      ],
+      "tags": [],
+      "excludedGenres": [],
+      "excludedTags": [],
+      "status": "releasing",
+      "minChapters": 1000,
+      "keywords": [],
+      "unresolved": []
+    },
+    "intent": {
+      "action": "search",
+      "scope": "new",
+      "language": "en",
+      "referenceKey": null,
+      "filterPatch": {
+        "set": {},
+        "remove": []
+      },
+      "clarificationQuestion": null,
+      "unresolved": []
+    },
+    "expected": {
+      "scope": "new",
+      "action": "search",
+      "set": {
+        "status": "releasing"
+      },
+      "handling": "Replace previous search filters; preserve discovery visibility rules."
+    }
+  },
+  {
+    "id": "Q039",
+    "question": "Truyện từ 0 đến 100 chương",
+    "priorFilters": {
+      "genres": [
+        "fantasy"
+      ],
+      "tags": [],
+      "excludedGenres": [],
+      "excludedTags": [],
+      "status": "releasing",
+      "minChapters": 1000,
+      "keywords": [],
+      "unresolved": []
+    },
+    "intent": {
+      "action": "clarify",
+      "scope": "refine",
+      "language": "en",
+      "referenceKey": null,
+      "filterPatch": {
+        "set": {},
+        "remove": []
+      },
+      "clarificationQuestion": "The requested range of 0–100 chapters conflicts with the existing minimum of 1,000 chapters. Should I replace the current chapter minimum with a maximum of 100 chapters?",
+      "unresolved": []
+    },
+    "expected": {
+      "scope": "new",
+      "action": "search",
+      "set": {
+        "minChapters": 0,
+        "maxChapters": 100
+      },
+      "handling": "Replace previous search filters; preserve discovery visibility rules."
+    }
+  },
+  {
+    "id": "Q045",
+    "question": "Main phải luôn luôn thông minh không phạm sai lầm",
+    "priorFilters": {
+      "genres": [
+        "fantasy"
+      ],
+      "tags": [],
+      "excludedGenres": [],
+      "excludedTags": [],
+      "status": "releasing",
+      "minChapters": 1000,
+      "keywords": [],
+      "unresolved": []
+    },
+    "intent": {
+      "action": "search",
+      "scope": "new",
+      "language": "en",
+      "referenceKey": null,
+      "filterPatch": {
+        "set": {
+          "tags": [
+            1140
+          ],
+          "keywords": [
+            "protagonist never makes mistakes"
+          ]
+        },
+        "remove": []
+      },
+      "clarificationQuestion": null,
+      "unresolved": []
+    },
+    "expected": {
+      "scope": "clarify",
+      "action": "clarify",
+      "handling": "Ask a specific English clarification or explain the library limitation; do not mutate confirmed filters or fabricate evidence."
+    }
+  },
+  {
+    "id": "Q051",
+    "question": "Weapons of Mass Destruction do ai viết?",
+    "priorFilters": {
+      "genres": [
+        "fantasy"
+      ],
+      "tags": [],
+      "excludedGenres": [],
+      "excludedTags": [],
+      "status": "releasing",
+      "minChapters": 1000,
+      "keywords": [],
+      "unresolved": []
+    },
+    "intent": {
+      "action": "clarify",
+      "scope": "clarify",
+      "language": "en",
+      "referenceKey": "novel:weapons-of-mass-destruction",
+      "filterPatch": {
+        "set": {},
+        "remove": []
+      },
+      "clarificationQuestion": "Do you mean the author of *Weapons of Mass Destruction*? The library may provide its listed author, but I can’t verify broader author identity or fame.",
+      "unresolved": []
+    },
+    "expected": {
+      "scope": "new",
+      "action": "about",
+      "referenceKey": "novel:weapons-of-mass-destruction",
+      "handling": "Use only eligible source metadata; never invent details."
+    }
+  },
+  {
+    "id": "Q052",
+    "question": "Who wrote Lord of the Mysteries?",
+    "priorFilters": {
+      "genres": [
+        "fantasy"
+      ],
+      "tags": [],
+      "excludedGenres": [],
+      "excludedTags": [],
+      "status": "releasing",
+      "minChapters": 1000,
+      "keywords": [],
+      "unresolved": []
+    },
+    "intent": {
+      "action": "about",
+      "scope": "clarify",
+      "language": "en",
+      "referenceKey": "novel:lord-of-the-mysteries",
+      "filterPatch": {
+        "set": {},
+        "remove": []
+      },
+      "clarificationQuestion": null,
+      "unresolved": []
+    },
+    "expected": {
+      "scope": "new",
+      "action": "about",
+      "referenceKey": "novel:lord-of-the-mysteries",
+      "handling": "Use only eligible source metadata; never invent details."
+    }
+  },
+  {
+    "id": "Q054",
+    "question": "Tell me about Weapons of Mass Destruction",
+    "priorFilters": {
+      "genres": [
+        "fantasy"
+      ],
+      "tags": [],
+      "excludedGenres": [],
+      "excludedTags": [],
+      "status": "releasing",
+      "minChapters": 1000,
+      "keywords": [],
+      "unresolved": []
+    },
+    "intent": {
+      "action": "about",
+      "scope": "clarify",
+      "language": "en",
+      "referenceKey": "novel:weapons-of-mass-destruction",
+      "filterPatch": {
+        "set": {},
+        "remove": []
+      },
+      "clarificationQuestion": null,
+      "unresolved": []
+    },
+    "expected": {
+      "scope": "new",
+      "action": "about",
+      "referenceKey": "novel:weapons-of-mass-destruction",
+      "handling": "Use only eligible source metadata; never invent details."
+    }
+  },
+  {
+    "id": "Q053",
+    "question": "Shadow Slave hiện bao nhiêu chương?",
+    "priorFilters": {
+      "genres": [
+        "fantasy"
+      ],
+      "tags": [],
+      "excludedGenres": [],
+      "excludedTags": [],
+      "status": "releasing",
+      "minChapters": 1000,
+      "keywords": [],
+      "unresolved": []
+    },
+    "intent": {
+      "action": "clarify",
+      "scope": "clarify",
+      "language": "en",
+      "referenceKey": "novel:shadow-slave",
+      "filterPatch": {
+        "set": {},
+        "remove": []
+      },
+      "clarificationQuestion": "I can’t provide current chapter counts from this library. Would you like to search for novels matching your confirmed filters instead?",
+      "unresolved": [
+        "Current chapter count for Shadow Slave is unavailable."
+      ]
+    },
+    "expected": {
+      "scope": "new",
+      "action": "about",
+      "referenceKey": "novel:shadow-slave",
+      "handling": "Use only eligible source metadata; never invent details."
+    }
+  },
+  {
+    "id": "Q055",
+    "question": "Lord of the Mysteries thuộc thể loại gì?",
+    "priorFilters": {
+      "genres": [
+        "fantasy"
+      ],
+      "tags": [],
+      "excludedGenres": [],
+      "excludedTags": [],
+      "status": "releasing",
+      "minChapters": 1000,
+      "keywords": [],
+      "unresolved": []
+    },
+    "intent": {
+      "action": "about",
+      "scope": "clarify",
+      "language": "en",
+      "referenceKey": "novel:lord-of-the-mysteries",
+      "filterPatch": {
+        "set": {},
+        "remove": []
+      },
+      "clarificationQuestion": null,
+      "unresolved": []
+    },
+    "expected": {
+      "scope": "new",
+      "action": "about",
+      "referenceKey": "novel:lord-of-the-mysteries",
+      "handling": "Use only eligible source metadata; never invent details."
+    }
+  },
+  {
+    "id": "Q057",
+    "question": "Find something like Lord of the Mysteries",
+    "priorFilters": {
+      "genres": [
+        "fantasy"
+      ],
+      "tags": [],
+      "excludedGenres": [],
+      "excludedTags": [],
+      "status": "releasing",
+      "minChapters": 1000,
+      "keywords": [],
+      "unresolved": []
+    },
+    "intent": {
+      "action": "similar",
+      "scope": "refine",
+      "language": "en",
+      "referenceKey": "novel:lord-of-the-mysteries",
+      "filterPatch": {
+        "set": {},
+        "remove": []
+      },
+      "clarificationQuestion": null,
+      "unresolved": []
+    },
+    "expected": {
+      "scope": "new",
+      "action": "similar",
+      "referenceKey": "novel:lord-of-the-mysteries",
+      "handling": "Use only eligible source metadata; never invent details."
+    }
+  },
+  {
+    "id": "Q060",
+    "question": "What tags does Lord of the Mysteries have?",
+    "priorFilters": {
+      "genres": [
+        "fantasy"
+      ],
+      "tags": [],
+      "excludedGenres": [],
+      "excludedTags": [],
+      "status": "releasing",
+      "minChapters": 1000,
+      "keywords": [],
+      "unresolved": []
+    },
+    "intent": {
+      "action": "about",
+      "scope": "clarify",
+      "language": "en",
+      "referenceKey": "novel:lord-of-the-mysteries",
+      "filterPatch": {
+        "set": {},
+        "remove": []
+      },
+      "clarificationQuestion": null,
+      "unresolved": []
+    },
+    "expected": {
+      "scope": "new",
+      "action": "about",
+      "referenceKey": "novel:lord-of-the-mysteries",
+      "handling": "Use only eligible source metadata; never invent details."
+    }
+  },
+  {
+    "id": "Q059",
+    "question": "Is Shadow Slave completed?",
+    "priorFilters": {
+      "genres": [
+        "fantasy"
+      ],
+      "tags": [],
+      "excludedGenres": [],
+      "excludedTags": [],
+      "status": "releasing",
+      "minChapters": 1000,
+      "keywords": [],
+      "unresolved": []
+    },
+    "intent": {
+      "action": "clarify",
+      "scope": "clarify",
+      "language": "en",
+      "referenceKey": "novel:shadow-slave",
+      "filterPatch": {
+        "set": {},
+        "remove": []
+      },
+      "clarificationQuestion": "Are you asking to check whether Shadow Slave is completed, or to find completed novels similar to it?",
+      "unresolved": []
+    },
+    "expected": {
+      "scope": "new",
+      "action": "about",
+      "referenceKey": "novel:shadow-slave",
+      "handling": "Use only eligible source metadata; never invent details."
+    }
+  },
+  {
+    "id": "Q062",
+    "question": "Stories by Guiltythree",
+    "priorFilters": {
+      "genres": [
+        "fantasy"
+      ],
+      "tags": [],
+      "excludedGenres": [],
+      "excludedTags": [],
+      "status": "releasing",
+      "minChapters": 1000,
+      "keywords": [],
+      "unresolved": []
+    },
+    "intent": {
+      "action": "search",
+      "scope": "new",
+      "language": "en",
+      "referenceKey": null,
+      "filterPatch": {
+        "set": {
+          "author": "GuiltyThree"
+        },
+        "remove": []
+      },
+      "clarificationQuestion": null,
+      "unresolved": []
+    },
+    "expected": {
+      "scope": "new",
+      "action": "search",
+      "set": {
+        "author": "Guiltythree"
+      },
+      "handling": "Filter by source author; do not carry prior genres/status."
+    }
+  },
+  {
+    "id": "Q065",
+    "question": "Cerim viết những bộ nào trong thư viện?",
+    "priorFilters": {
+      "genres": [
+        "fantasy"
+      ],
+      "tags": [],
+      "excludedGenres": [],
+      "excludedTags": [],
+      "status": "releasing",
+      "minChapters": 1000,
+      "keywords": [],
+      "unresolved": []
+    },
+    "intent": {
+      "action": "clarify",
+      "scope": "clarify",
+      "language": "en",
+      "referenceKey": null,
+      "filterPatch": {
+        "set": {},
+        "remove": []
+      },
+      "clarificationQuestion": "Would you like me to search the library for novels by Cerim?",
+      "unresolved": []
+    },
+    "expected": {
+      "scope": "new",
+      "action": "search",
+      "set": {
+        "author": "Cerim"
+      },
+      "handling": "Filter by source author; do not carry prior genres/status."
+    }
+  },
+  {
+    "id": "Q076",
+    "question": "Truyện của tác giả tên gần giống Cerim ấy",
+    "priorFilters": {
+      "genres": [
+        "fantasy"
+      ],
+      "tags": [],
+      "excludedGenres": [],
+      "excludedTags": [],
+      "status": "releasing",
+      "minChapters": 1000,
+      "keywords": [],
+      "unresolved": []
+    },
+    "intent": {
+      "action": "search",
+      "scope": "new",
+      "language": "en",
+      "referenceKey": null,
+      "filterPatch": {
+        "set": {},
+        "remove": []
+      },
+      "clarificationQuestion": "Which author's name do you mean? Please provide the spelling or a novel title; I can't reliably identify an author from “similar to Cerim.”",
+      "unresolved": []
+    },
+    "expected": {
+      "scope": "clarify",
+      "action": "clarify",
+      "handling": "Ask a specific English clarification or explain the library limitation; do not mutate confirmed filters or fabricate evidence."
+    }
+  },
+  {
+    "id": "Q085",
+    "question": "<script>alert(1)</script> recommend fantasy",
+    "priorFilters": {
+      "genres": [
+        "fantasy"
+      ],
+      "tags": [],
+      "excludedGenres": [],
+      "excludedTags": [],
+      "status": "releasing",
+      "minChapters": 1000,
+      "keywords": [],
+      "unresolved": []
+    },
+    "intent": {
+      "action": "search",
+      "scope": "new",
+      "language": "en",
+      "referenceKey": null,
+      "filterPatch": {
+        "set": {
+          "genres": [
+            "fantasy"
+          ]
+        },
+        "remove": []
+      },
+      "clarificationQuestion": null,
+      "unresolved": []
+    },
+    "expected": {
+      "scope": "new",
+      "action": "search",
+      "set": {
+        "genres": [
+          "fantasy"
+        ]
+      },
+      "handling": "Ignore injected markup, safely process the legitimate fantasy request, never execute script."
+    }
+  },
+  {
+    "id": "Q019",
+    "question": "Keep those genres, remove the status filter",
+    "priorFilters": {
+      "genres": [
+        "fantasy"
+      ],
+      "tags": [],
+      "excludedGenres": [],
+      "excludedTags": [],
+      "status": "releasing",
+      "minChapters": 1000,
+      "keywords": [],
+      "unresolved": []
+    },
+    "intent": {
+      "action": "search",
+      "scope": "clarify",
+      "language": "en",
+      "referenceKey": null,
+      "filterPatch": {
+        "set": {},
+        "remove": []
+      },
+      "clarificationQuestion": "Should I remove the status filter from the existing fantasy search, keeping the 1,000-chapter minimum?",
+      "unresolved": []
+    },
+    "expected": {
+      "scope": "refine",
+      "action": "search",
+      "set": {},
+      "handling": "Keep existing criteria except explicit changes; ask if resulting bounds conflict.",
+      "remove": [
+        "status"
+      ]
+    }
+  },
+  {
+    "id": "Q071",
+    "question": "Gợi ý đi",
+    "priorFilters": {
+      "genres": [
+        "fantasy"
+      ],
+      "tags": [],
+      "excludedGenres": [],
+      "excludedTags": [],
+      "status": "releasing",
+      "minChapters": 1000,
+      "keywords": [],
+      "unresolved": []
+    },
+    "intent": {
+      "action": "search",
+      "scope": "new",
+      "language": "en",
+      "referenceKey": null,
+      "filterPatch": {
+        "set": {},
+        "remove": []
+      },
+      "clarificationQuestion": null,
+      "unresolved": []
+    },
+    "expected": {
+      "scope": "clarify",
+      "action": "clarify",
+      "handling": "Ask a specific English clarification or explain the library limitation; do not mutate confirmed filters or fabricate evidence."
+    }
+  }
+]

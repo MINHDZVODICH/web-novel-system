@@ -1,0 +1,1605 @@
+{
+  "sourceUrl": "https://chikari.moe/novels/shadow-slave-not-a-very-laid-back-life",
+  "capturedAt": "2026-10-17T00:00:00Z",
+  "contentNote": "Chapter names, dates, counts and public author metadata were observed in the reference. Comment/review bodies are short rewritten demo summaries, not verbatim quotations. Two missing comment records are explicitly represented as unavailable placeholders.",
+  "book": {
+    "id": 12919,
+    "slug": "shadow-slave-not-a-very-laid-back-life",
+    "title": "Shadow Slave: Not a very laid back life.",
+    "medium": "novel",
+    "image": "/assets/public/novels-12961-cover_400.webp",
+    "type": "novel",
+    "rating": 8.2,
+    "views": "7.1K",
+    "viewCount": 7146,
+    "status": "releasing",
+    "chapters": 121,
+    "latestChapter": 121,
+    "year": null,
+    "genres": [
+      "action",
+      "adventure",
+      "comedy",
+      "fantasy",
+      "mystery",
+      "romance",
+      "slice_of_life",
+      "supernatural",
+      "tragedy"
+    ],
+    "updated": "2026-03-24T13:54:24.256950+00:00"
+  },
+  "chapterCount": 121,
+  "commentCount": 17,
+  "reviewCount": 2,
+  "chapters": [
+    {
+      "number": 121,
+      "title": "Chapter 121 121: Dinner with the homies and our Asexual Best Friend Erina.",
+      "created": "2026-03-24T13:54:23.076711+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 120,
+      "title": "Chapter 120 120: Fragments.",
+      "created": "2026-03-24T13:54:24.046815+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 119,
+      "title": "Chapter 119 119: None and All.",
+      "created": "2026-03-24T13:54:23.251824+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 118,
+      "title": "Chapter 118 118: Waking World[3]",
+      "created": "2026-03-24T13:54:22.692011+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 117,
+      "title": "Chapter 117 117: Waking world[2]",
+      "created": "2026-03-24T13:54:24.256950+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 116,
+      "title": "Chapter 116 116: Waking world[1]",
+      "created": "2026-03-24T13:54:21.631589+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 115,
+      "title": "Chapter 115 115: Return.",
+      "created": "2026-03-24T13:54:21.391622+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 114,
+      "title": "Chapter 114 114: An Exile's descent.",
+      "created": "2026-03-24T13:54:21.862164+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 113,
+      "title": "Chapter 113 113: Shapeless.",
+      "created": "2026-03-24T13:54:20.836323+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 112,
+      "title": "Chapter 112 112: Freedom.",
+      "created": "2026-03-24T13:54:21.316301+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 111,
+      "title": "Chapter 111 111: Ilusions.",
+      "created": "2026-03-24T13:54:20.911253+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 110,
+      "title": "Chapter 110 110: Ari.",
+      "created": "2026-03-24T13:54:20.581121+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 109,
+      "title": "Chapter 109 109: Dream[2]",
+      "created": "2026-03-24T13:54:20.616994+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 108,
+      "title": "Chapter 108 108: Dream.",
+      "created": "2026-03-24T13:54:20.761179+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 107,
+      "title": "Chapter 107 107: End of a travel.",
+      "created": "2026-03-24T13:54:20.552069+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 106,
+      "title": "Chapter 106 106: Bullshit Sacred Origins.",
+      "created": "2026-03-24T13:54:20.466904+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 105,
+      "title": "Chapter 105 105: Skeletons!",
+      "created": "2026-03-24T13:54:19.421377+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 104,
+      "title": "Chapter 104 104: Song of light and Darkness[3].",
+      "created": "2026-03-24T13:54:19.201876+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 103,
+      "title": "Chapter 103 103: Song of light and Darkness[2].",
+      "created": "2026-03-24T13:54:20.621741+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 102,
+      "title": "Chapter 102 102: A Song of Light and Darkness[1].",
+      "created": "2026-03-24T13:54:19.551452+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 101,
+      "title": "Chapter 101 101: The Long Search",
+      "created": "2026-03-24T13:54:18.836269+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 100,
+      "title": "Chapter 100 100: Again.",
+      "created": "2026-03-24T13:54:19.156463+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 99,
+      "title": "Chapter 99 99: Emotional Damage.",
+      "created": "2026-03-24T13:54:18.856248+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 98,
+      "title": "Chapter 98 98: A Damned Ice Cream Party!",
+      "created": "2026-03-24T13:54:18.171835+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 97,
+      "title": "Chapter 97 97: What the Shore Left Behind.",
+      "created": "2026-03-24T13:54:17.861749+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 96,
+      "title": "Chapter 96 96: The Weight of After",
+      "created": "2026-03-24T13:54:17.636246+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 95,
+      "title": "Chapter 95 95: Left alone: Epilogue.",
+      "created": "2026-03-24T13:54:18.091174+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 94,
+      "title": "Chapter 94 94: Author's Chapter: Appreciation. (FANART)?",
+      "created": "2026-03-24T13:54:16.671897+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 93,
+      "title": "Chapter 93 93: Unwritten",
+      "created": "2026-03-24T13:54:18.081229+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 92,
+      "title": "Chapter 92 92: Where Blades Meet.",
+      "created": "2026-03-24T13:54:17.031356+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 91,
+      "title": "Chapter 91 91: Nothing goes right",
+      "created": "2026-03-24T13:54:17.166211+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 90,
+      "title": "Chapter 90 90: I Can Do it.",
+      "created": "2026-03-24T13:54:15.676310+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 89,
+      "title": "Chapter 89 89: The Siege[4].",
+      "created": "2026-03-24T13:54:17.026880+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 88,
+      "title": "Chapter 88 88: The Siege[3].",
+      "created": "2026-03-24T13:54:22.286890+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 87,
+      "title": "Chapter 87 87: The Siege[2]",
+      "created": "2026-03-24T13:54:17.376186+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 86,
+      "title": "Chapter 86 86: The Siege[1].",
+      "created": "2026-03-24T13:54:17.636258+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 85,
+      "title": "Chapter 85 85: March to the spire.",
+      "created": "2026-03-24T13:54:16.491475+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 84,
+      "title": "Chapter 84 84: The Speech.",
+      "created": "2026-03-24T13:54:16.886974+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 83,
+      "title": "Chapter 83 83: Back to the Castle.",
+      "created": "2026-03-24T13:54:15.961632+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 82,
+      "title": "Chapter 82 82: Bats and bugs",
+      "created": "2026-03-24T13:54:15.841208+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 81,
+      "title": "Chapter 81 81: Bet with Nephis.",
+      "created": "2026-03-24T13:54:14.336682+00:00",
+      "age": "7 months ago"
+    },
+    {
+      "number": 80,
+      "title": "Chapter 80 80: Funeral[2].",
+      "created": "2025-09-18T20:43:32.076939+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 79,
+      "title": "Chapter 79 79: Funeral[1].",
+      "created": "2025-09-18T20:43:31.450625+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 78,
+      "title": "Chapter 78 78: Broken Door.",
+      "created": "2025-09-18T20:43:31.783106+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 77,
+      "title": "Chapter 77 77: Bird clock.",
+      "created": "2025-09-18T20:43:31.474969+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 76,
+      "title": "Chapter 76 76: Red[4]",
+      "created": "2025-09-18T20:43:32.242796+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 75,
+      "title": "Chapter 75 75: Red[3]",
+      "created": "2025-09-18T20:43:31.434076+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 74,
+      "title": "Chapter 74 74: Red[2]",
+      "created": "2025-09-18T20:43:31.791502+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 73,
+      "title": "Chapter 73 73: Red[1].",
+      "created": "2025-09-18T20:43:30.858247+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 72,
+      "title": "Chapter 72 72: Last of peace[2]",
+      "created": "2025-09-18T20:43:31.083512+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 71,
+      "title": "Chapter 71 71: Last of peace[1]",
+      "created": "2025-09-18T20:43:31.005165+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 70,
+      "title": "Chapter 70 70: Charred Meat.",
+      "created": "2025-09-18T20:43:30.756495+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 69,
+      "title": "Chapter 69 69: A Step Behind.",
+      "created": "2025-09-18T20:43:31.085478+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 68,
+      "title": "Chapter 68 68: Holiday!",
+      "created": "2025-09-18T20:43:31.327941+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 67,
+      "title": "Chapter 67 67: Yicks.",
+      "created": "2025-09-18T20:43:30.996487+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 66,
+      "title": "Chapter 66 66: Journey[4]",
+      "created": "2025-09-18T20:43:30.771014+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 65,
+      "title": "Chapter 65 65: Journey[3]",
+      "created": "2025-09-18T20:43:30.237542+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 64,
+      "title": "Chapter 64 64: An Effie in my soul.",
+      "created": "2025-09-18T20:43:30.521813+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 63,
+      "title": "Chapter 63 63: Journey[2]",
+      "created": "2025-09-18T20:43:33.664920+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 62,
+      "title": "Chapter 62 62: Journey[1]",
+      "created": "2025-09-18T20:43:30.031937+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 61,
+      "title": "Chapter 61 61: To Death?[3]",
+      "created": "2025-09-18T20:43:30.215228+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 60,
+      "title": "Chapter 60 60: To Death?[2]",
+      "created": "2025-09-18T20:43:30.160887+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 59,
+      "title": "Chapter 59 59: To Death?[1]",
+      "created": "2025-09-18T20:43:29.877694+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 58,
+      "title": "Chapter 58 58: Lodging in a Lodge.",
+      "created": "2025-09-18T20:43:30.484609+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 57,
+      "title": "Chapter 57 57: Axe and Dao.",
+      "created": "2025-09-18T20:43:29.697796+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 56,
+      "title": "Chapter 56 56: Snapping",
+      "created": "2025-09-18T20:43:30.630444+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 55,
+      "title": "Chapter 55 55: Zerei turnings.",
+      "created": "2025-09-18T20:43:29.905022+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 54,
+      "title": "Chapter 54 54: Lodge meeting.",
+      "created": "2025-09-18T20:43:29.407102+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 53,
+      "title": "Chapter 53 53: Stupid Reason.",
+      "created": "2025-09-18T20:43:30.026531+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 52,
+      "title": "Chapter 52 52: Sunny's trauma",
+      "created": "2025-09-18T20:43:30.007793+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 51,
+      "title": "Chapter 51 51: Uncomfortable.",
+      "created": "2025-09-18T20:43:29.612975+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 50,
+      "title": "Chapter 50 50: Long live Saint Zerei!",
+      "created": "2025-09-18T20:43:29.115743+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 49,
+      "title": "Chapter 49 49: Change.",
+      "created": "2025-09-18T20:43:29.321151+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 48,
+      "title": "Chapter 48 48: Shock.",
+      "created": "2025-09-18T20:43:29.375835+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 47,
+      "title": "Chapter 47 47: A Brisk.",
+      "created": "2025-09-18T20:43:29.216214+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 46,
+      "title": "Chapter 46 46: Familiar.",
+      "created": "2025-09-18T20:43:28.744832+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 45,
+      "title": "Chapter 45 45: Growth.",
+      "created": "2025-09-18T20:43:29.208698+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 44,
+      "title": "Chapter 44 44: Three Con Artists.",
+      "created": "2025-09-18T20:43:28.524348+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 43,
+      "title": "Chapter 43 43: My Dream Girl Tried to Kill Me!!",
+      "created": "2025-09-18T20:43:28.697745+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 42,
+      "title": "Chapter 42 42: A weird woman.",
+      "created": "2025-09-18T20:43:28.829716+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 41,
+      "title": "Chapter 41 41: Asher the idiot[3]",
+      "created": "2025-09-18T20:43:28.744330+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 40,
+      "title": "Chapter 40 40: Asher the Idiot[2]",
+      "created": "2025-09-18T20:43:28.480053+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 39,
+      "title": "Chapter 39 39: Asher the idiot [1]",
+      "created": "2025-09-18T20:43:28.392417+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 38,
+      "title": "Chapter 38 38: Ridge.",
+      "created": "2025-09-18T20:43:29.486309+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 37,
+      "title": "Chapter 37 37: Resting[3]",
+      "created": "2025-09-18T20:43:28.289636+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 36,
+      "title": "Chapter 36 36: Resting[2]",
+      "created": "2025-09-18T20:43:28.715065+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 35,
+      "title": "Chapter 35 35: Resting![1]",
+      "created": "2025-09-18T20:43:29.001630+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 34,
+      "title": "Chapter 34 34: What?",
+      "created": "2025-09-18T20:43:27.893000+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 33,
+      "title": "Chapter 33 33: Morning.",
+      "created": "2025-09-18T20:43:27.920548+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 32,
+      "title": "Chapter 32 32: Pushing.",
+      "created": "2025-09-18T20:43:31.820054+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 31,
+      "title": "Chapter 31 31: Travel![2]",
+      "created": "2025-09-18T20:43:27.720278+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 30,
+      "title": "Chapter 30 30: Travel! [1]",
+      "created": "2025-09-18T20:43:27.576099+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 29,
+      "title": "Chapter 29 29: Fun. Fun.",
+      "created": "2025-09-18T20:43:27.555774+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 28,
+      "title": "Chapter 28 28: Leaving[2]",
+      "created": "2025-09-18T20:43:27.702014+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 27,
+      "title": "Chapter 27 27: Leaving.",
+      "created": "2025-09-18T20:43:27.150025+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 26,
+      "title": "Chapter 26 26: Changing?",
+      "created": "2025-09-18T20:43:27.903006+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 25,
+      "title": "Chapter 25 25: Explaining...",
+      "created": "2025-09-18T20:43:27.413733+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 24,
+      "title": "Chapter 24 24: Back.",
+      "created": "2025-09-18T20:43:27.661902+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 23,
+      "title": "Chapter 23 23: Finding.",
+      "created": "2025-09-18T20:43:27.507307+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 22,
+      "title": "Chapter 22 22: Water.",
+      "created": "2025-09-18T20:43:27.092804+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 21,
+      "title": "Chapter 21 21: Last day[3]",
+      "created": "2025-09-18T20:43:26.566226+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 20,
+      "title": "Chapter 20 20: Last day[2]",
+      "created": "2025-09-18T20:43:26.811665+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 19,
+      "title": "Chapter 19 19: Last day.",
+      "created": "2025-09-18T20:43:26.727046+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 18,
+      "title": "Chapter 18 18: Miscommunication.",
+      "created": "2025-09-18T20:43:26.705277+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 17,
+      "title": "Chapter 17 17: Spar.",
+      "created": "2025-09-18T20:43:26.559903+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 16,
+      "title": "Chapter 16 16: Ouch.",
+      "created": "2025-09-18T20:43:26.064650+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 15,
+      "title": "Chapter 15 15: Not what one expects.",
+      "created": "2025-09-18T20:43:26.228302+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 14,
+      "title": "Chapter 14 14: Aspect.",
+      "created": "2025-09-18T20:43:26.388084+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 13,
+      "title": "Chapter 13 13: Changing star.",
+      "created": "2025-09-18T20:43:25.902799+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 12,
+      "title": "Chapter 12 12: Food!",
+      "created": "2025-09-18T20:43:26.563139+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 11,
+      "title": "Chapter 11 11: Academy.",
+      "created": "2025-09-18T20:43:25.435437+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 10,
+      "title": "Chapter 10 10: Talking.",
+      "created": "2025-09-18T20:43:25.866453+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 9,
+      "title": "Chapter 9 9: Finally..",
+      "created": "2025-09-18T20:43:26.302645+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 8,
+      "title": "Chapter 8 8: In the workings..",
+      "created": "2025-09-18T20:43:27.306505+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 7,
+      "title": "Chapter 7 7: The End.",
+      "created": "2025-09-18T20:43:25.690488+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 6,
+      "title": "Chapter 6 6: Chaos[2]",
+      "created": "2025-09-18T20:43:25.879833+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 5,
+      "title": "Chapter 5 5: Chaos[1]",
+      "created": "2025-09-18T20:43:27.408545+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 4,
+      "title": "Chapter 4 4: Bullshiting to victory.",
+      "created": "2025-09-18T20:43:25.188493+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 3,
+      "title": "Chapter 3 3: Ambush.",
+      "created": "2025-09-18T20:43:26.616630+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 2,
+      "title": "Chapter 2 2: Eurys.",
+      "created": "2025-09-18T20:43:26.957089+00:00",
+      "age": "1 year ago"
+    },
+    {
+      "number": 1,
+      "title": "Chapter 1 1: A Desert It is.",
+      "created": "2025-09-18T20:43:24.370661+00:00",
+      "age": "1 year ago"
+    }
+  ],
+  "comments": [
+    {
+      "id": 4106665,
+      "author": {
+        "username": "Joyboy00766",
+        "avatar": "/assets/public/avatars-32399-56cbfd2adc93b85a.webp",
+        "color": "#d5deeb",
+        "colors": [],
+        "angle": 90,
+        "font": "'Cinzel', Georgia, serif",
+        "reputation": 3858,
+        "followers": null,
+        "following": null,
+        "secondsRead": null,
+        "badges": [
+          {
+            "label": "Unbroken",
+            "group": "streak",
+            "icon": "Staryu"
+          },
+          {
+            "label": "Bookworm",
+            "group": "readtime",
+            "icon": "BookOpen"
+          }
+        ]
+      },
+      "body": "Checking in before starting this story.",
+      "doc": null,
+      "title": "",
+      "score": 0,
+      "replyCount": 0,
+      "commentCount": 0,
+      "rating": null,
+      "created": "2026-10-17T01:19:38.721751+00:00",
+      "kind": "comment",
+      "board": "",
+      "boardName": "",
+      "seriesTitle": "Shadow Slave: Not a very laid back life.",
+      "image": "",
+      "replies": [],
+      "age": "Today",
+      "parentId": null
+    },
+    {
+      "id": 3475316,
+      "author": {
+        "username": "LostInTime",
+        "avatar": "/assets/public/avatars-26458-c4069c03e16743e9.webp",
+        "color": "#650c7d",
+        "colors": [
+          "#410059",
+          "#9b00de",
+          "#540070"
+        ],
+        "angle": 250,
+        "font": "'Dancing Script', cursive",
+        "reputation": 9684,
+        "followers": null,
+        "following": null,
+        "secondsRead": null,
+        "badges": [
+          {
+            "label": "Renowned",
+            "group": "karma",
+            "icon": "CutDiamond"
+          },
+          {
+            "label": "Conversationalist",
+            "group": "chatter",
+            "icon": "Talk"
+          },
+          {
+            "label": "Popular",
+            "group": "popular",
+            "icon": "Users"
+          }
+        ]
+      },
+      "body": "A recommendation for another reader.",
+      "doc": null,
+      "title": "",
+      "score": 2,
+      "replyCount": 1,
+      "commentCount": 0,
+      "rating": null,
+      "created": "2026-09-12T21:08:05.136257+00:00",
+      "kind": "comment",
+      "board": "",
+      "boardName": "",
+      "seriesTitle": "Shadow Slave: Not a very laid back life.",
+      "image": "",
+      "replies": [],
+      "age": "1 month ago",
+      "parentId": null
+    },
+    {
+      "id": 3475345,
+      "author": {
+        "username": "Thecheese",
+        "avatar": "/assets/public/avatars-135-2c736634a3f55efe.webp",
+        "color": "#facc15",
+        "colors": [
+          "#f87171",
+          "#f5f5f5",
+          "#facc15",
+          "#ec4899"
+        ],
+        "angle": 222,
+        "font": "'Cinzel', Georgia, serif",
+        "reputation": 12135,
+        "followers": null,
+        "following": null,
+        "secondsRead": null,
+        "badges": [
+          {
+            "label": "Loremaster",
+            "group": "chatter",
+            "icon": "GiftOfKnowledge"
+          },
+          {
+            "label": "On a Roll",
+            "group": "streak",
+            "icon": "FallingBlob"
+          },
+          {
+            "label": "Early Adopter",
+            "group": "stored",
+            "icon": "Astrolabe"
+          },
+          {
+            "label": "Bookworm",
+            "group": "readtime",
+            "icon": "BookOpen"
+          },
+          {
+            "label": "Manhwa Specialist",
+            "group": "specialist",
+            "icon": "BookMarked"
+          }
+        ]
+      },
+      "body": "I have added it to my queue.",
+      "doc": null,
+      "title": "",
+      "score": 1,
+      "replyCount": 0,
+      "commentCount": 0,
+      "rating": null,
+      "created": "2026-09-12T21:09:59.460138+00:00",
+      "kind": "comment",
+      "board": "",
+      "boardName": "",
+      "seriesTitle": "Shadow Slave: Not a very laid back life.",
+      "image": "",
+      "replies": [],
+      "age": "1 month ago",
+      "parentId": 3475316
+    },
+    {
+      "id": 3423053,
+      "author": {
+        "username": "myinitalsareOK",
+        "avatar": "",
+        "color": "#d5deeb",
+        "colors": [],
+        "angle": 90,
+        "font": "",
+        "reputation": 33,
+        "followers": null,
+        "following": null,
+        "secondsRead": null,
+        "badges": []
+      },
+      "body": "The original fanfic is also available elsewhere.",
+      "doc": null,
+      "title": "",
+      "score": 2,
+      "replyCount": 2,
+      "commentCount": 0,
+      "rating": null,
+      "created": "2026-09-09T20:58:01.053882+00:00",
+      "kind": "comment",
+      "board": "",
+      "boardName": "",
+      "seriesTitle": "Shadow Slave: Not a very laid back life.",
+      "image": "",
+      "replies": [],
+      "age": "1 month ago",
+      "parentId": null
+    },
+    {
+      "id": 4106445,
+      "author": {
+        "username": "Xoker",
+        "avatar": "/assets/public/avatars-34577-2078a57f796fdb91.webp",
+        "color": "#d5deeb",
+        "colors": [],
+        "angle": 90,
+        "font": "",
+        "reputation": 358,
+        "followers": null,
+        "following": null,
+        "secondsRead": null,
+        "badges": [
+          {
+            "label": "Bookworm",
+            "group": "readtime",
+            "icon": "BookOpen"
+          },
+          {
+            "label": "On a Roll",
+            "group": "streak",
+            "icon": "FallingBlob"
+          }
+        ]
+      },
+      "body": "Is this a mirror of the free version?",
+      "doc": null,
+      "title": "",
+      "score": 0,
+      "replyCount": 0,
+      "commentCount": 0,
+      "rating": null,
+      "created": "2026-10-17T00:51:27.526720+00:00",
+      "kind": "comment",
+      "board": "",
+      "boardName": "",
+      "seriesTitle": "Shadow Slave: Not a very laid back life.",
+      "image": "",
+      "replies": [],
+      "age": "Today",
+      "parentId": 3423053
+    },
+    {
+      "id": 4095281,
+      "author": {
+        "username": "Hydrogen_baby",
+        "avatar": "/assets/public/avatars-36662-ace70ce35b71bd54.webp",
+        "color": "#d5deeb",
+        "colors": [],
+        "angle": 90,
+        "font": "",
+        "reputation": 1333,
+        "followers": null,
+        "following": null,
+        "secondsRead": null,
+        "badges": [
+          {
+            "label": "Warmed Up",
+            "group": "streak",
+            "icon": "Flame"
+          },
+          {
+            "label": "Respected",
+            "group": "karma",
+            "icon": "Riposte"
+          },
+          {
+            "label": "Chatter",
+            "group": "chatter",
+            "icon": "MessageCircle"
+          },
+          {
+            "label": "Popular",
+            "group": "popular",
+            "icon": "Users"
+          }
+        ]
+      },
+      "body": "I prefer supporting the original upload.",
+      "doc": null,
+      "title": "",
+      "score": 1,
+      "replyCount": 0,
+      "commentCount": 0,
+      "rating": null,
+      "created": "2026-10-16T12:10:41.999287+00:00",
+      "kind": "comment",
+      "board": "",
+      "boardName": "",
+      "seriesTitle": "Shadow Slave: Not a very laid back life.",
+      "image": "",
+      "replies": [],
+      "age": "Today",
+      "parentId": 3423053
+    },
+    {
+      "id": 3075242,
+      "author": {
+        "username": "Fallen_Ace",
+        "avatar": "/assets/public/avatars-35886-fcd6776a9fa4ae00.webp",
+        "color": "#d5deeb",
+        "colors": [],
+        "angle": 90,
+        "font": "",
+        "reputation": 666,
+        "followers": null,
+        "following": null,
+        "secondsRead": null,
+        "badges": [
+          {
+            "label": "Notable",
+            "group": "karma",
+            "icon": "Medal"
+          },
+          {
+            "label": "Chatter",
+            "group": "chatter",
+            "icon": "MessageCircle"
+          }
+        ]
+      },
+      "body": "Leaving a marker on this page.",
+      "doc": null,
+      "title": "",
+      "score": 2,
+      "replyCount": 0,
+      "commentCount": 0,
+      "rating": null,
+      "created": "2026-08-23T01:07:09.494962+00:00",
+      "kind": "comment",
+      "board": "",
+      "boardName": "",
+      "seriesTitle": "Shadow Slave: Not a very laid back life.",
+      "image": "",
+      "replies": [],
+      "age": "2 months ago",
+      "parentId": null
+    },
+    {
+      "id": 559511,
+      "author": {
+        "username": "PIKACHU",
+        "avatar": "/assets/public/avatars-27525-e1a2fc1d8d1f49a8.webp",
+        "color": "#d5deeb",
+        "colors": [],
+        "angle": 90,
+        "font": "'Lora', Georgia, serif",
+        "reputation": 755,
+        "followers": null,
+        "following": null,
+        "secondsRead": null,
+        "badges": [
+          {
+            "label": "Notable",
+            "group": "karma",
+            "icon": "Medal"
+          },
+          {
+            "label": "Popular",
+            "group": "popular",
+            "icon": "Users"
+          }
+        ]
+      },
+      "body": "An enjoyable read for a spare afternoon.",
+      "doc": null,
+      "title": "",
+      "score": 1,
+      "replyCount": 0,
+      "commentCount": 0,
+      "rating": null,
+      "created": "2026-07-17T10:42:56.782202+00:00",
+      "kind": "comment",
+      "board": "",
+      "boardName": "",
+      "seriesTitle": "Shadow Slave: Not a very laid back life.",
+      "image": "",
+      "replies": [],
+      "age": "3 months ago",
+      "parentId": null
+    },
+    {
+      "id": 559510,
+      "author": {
+        "username": "Noid",
+        "avatar": "/assets/public/avatars-62-598dee47e40c3a91.webp",
+        "color": "#ffff00",
+        "colors": [
+          "#ffff00",
+          "#0073ff",
+          "#ffff00",
+          "#0073ff"
+        ],
+        "angle": 0,
+        "font": "'Pacifico', cursive",
+        "reputation": 16183,
+        "followers": null,
+        "following": null,
+        "secondsRead": null,
+        "badges": [
+          {
+            "label": "Banned",
+            "group": "banned",
+            "icon": "Ban"
+          }
+        ]
+      },
+      "body": "Hi, fellow readers.",
+      "doc": null,
+      "title": "",
+      "score": 1,
+      "replyCount": 0,
+      "commentCount": 0,
+      "rating": null,
+      "created": "2026-06-29T18:43:02.273416+00:00",
+      "kind": "comment",
+      "board": "",
+      "boardName": "",
+      "seriesTitle": "Shadow Slave: Not a very laid back life.",
+      "image": "",
+      "replies": [],
+      "age": "4 months ago",
+      "parentId": null
+    },
+    {
+      "id": 559509,
+      "author": {
+        "username": "broodovsky",
+        "avatar": "/assets/public/avatars-1910-9cc0c0506f746f22.webp",
+        "color": "#d5deeb",
+        "colors": [],
+        "angle": 90,
+        "font": "",
+        "reputation": 34,
+        "followers": null,
+        "following": null,
+        "secondsRead": null,
+        "badges": []
+      },
+      "body": "Would love to hear more opinions.",
+      "doc": null,
+      "title": "",
+      "score": 1,
+      "replyCount": 0,
+      "commentCount": 0,
+      "rating": null,
+      "created": "2026-06-25T05:53:04.866815+00:00",
+      "kind": "comment",
+      "board": "",
+      "boardName": "",
+      "seriesTitle": "Shadow Slave: Not a very laid back life.",
+      "image": "",
+      "replies": [],
+      "age": "4 months ago",
+      "parentId": null
+    },
+    {
+      "id": 559508,
+      "author": {
+        "username": "_MadPrince_",
+        "avatar": "/assets/public/avatars-29887-a283c0b7f7d53e80.webp",
+        "color": "#d5deeb",
+        "colors": [],
+        "angle": 90,
+        "font": "'Cinzel', Georgia, serif",
+        "reputation": 7030,
+        "followers": null,
+        "following": null,
+        "secondsRead": null,
+        "badges": [
+          {
+            "label": "Warmed Up",
+            "group": "streak",
+            "icon": "Flame"
+          },
+          {
+            "label": "Trusted",
+            "group": "karma",
+            "icon": "RainbowStar"
+          },
+          {
+            "label": "Loremaster",
+            "group": "chatter",
+            "icon": "GiftOfKnowledge"
+          },
+          {
+            "label": "Popular",
+            "group": "popular",
+            "icon": "Users"
+          }
+        ]
+      },
+      "body": "A lucky find through the random button.",
+      "doc": null,
+      "title": "",
+      "score": 2,
+      "replyCount": 0,
+      "commentCount": 0,
+      "rating": null,
+      "created": "2026-06-04T14:19:52.011914+00:00",
+      "kind": "comment",
+      "board": "",
+      "boardName": "",
+      "seriesTitle": "Shadow Slave: Not a very laid back life.",
+      "image": "",
+      "replies": [],
+      "age": "4 months ago",
+      "parentId": null
+    },
+    {
+      "id": 559506,
+      "author": {
+        "username": "𐎾亗TheNameless亗𐎿",
+        "avatar": "/assets/public/avatars-67-603cdd3e66026952.webp",
+        "color": "#f5f5f5",
+        "colors": [
+          "#a855f7",
+          "#f5f5f5",
+          "#f5f5f5",
+          "#a855f7"
+        ],
+        "angle": 101,
+        "font": "'Permanent Marker', Impact, sans-serif",
+        "reputation": 31110,
+        "followers": null,
+        "following": null,
+        "secondsRead": null,
+        "badges": [
+          {
+            "label": "Staff",
+            "group": "role",
+            "icon": "Shield"
+          },
+          {
+            "label": "Early Adopter",
+            "group": "stored",
+            "icon": "Astrolabe"
+          },
+          {
+            "label": "Legendary",
+            "group": "karma",
+            "icon": "WarlordHelmet"
+          },
+          {
+            "label": "Oracle",
+            "group": "chatter",
+            "icon": "BrassEye"
+          },
+          {
+            "label": "Relentless",
+            "group": "streak",
+            "icon": "FireSilhouette"
+          }
+        ]
+      },
+      "body": "Starting this adventure today.",
+      "doc": null,
+      "title": "",
+      "score": 1,
+      "replyCount": 0,
+      "commentCount": 0,
+      "rating": null,
+      "created": "2026-05-23T21:23:42.215658+00:00",
+      "kind": "comment",
+      "board": "",
+      "boardName": "",
+      "seriesTitle": "Shadow Slave: Not a very laid back life.",
+      "image": "",
+      "replies": [],
+      "age": "5 months ago",
+      "parentId": null
+    },
+    {
+      "id": 559498,
+      "author": {
+        "username": "LostInTime",
+        "avatar": "/assets/public/avatars-26458-c4069c03e16743e9.webp",
+        "color": "#650c7d",
+        "colors": [
+          "#410059",
+          "#9b00de",
+          "#540070"
+        ],
+        "angle": 250,
+        "font": "'Dancing Script', cursive",
+        "reputation": 9684,
+        "followers": null,
+        "following": null,
+        "secondsRead": null,
+        "badges": [
+          {
+            "label": "Renowned",
+            "group": "karma",
+            "icon": "CutDiamond"
+          },
+          {
+            "label": "Conversationalist",
+            "group": "chatter",
+            "icon": "Talk"
+          },
+          {
+            "label": "Popular",
+            "group": "popular",
+            "icon": "Users"
+          }
+        ]
+      },
+      "body": "Another reader joining the discussion.",
+      "doc": null,
+      "title": "",
+      "score": 1,
+      "replyCount": 0,
+      "commentCount": 0,
+      "rating": null,
+      "created": "2026-04-16T02:57:20.570165+00:00",
+      "kind": "comment",
+      "board": "",
+      "boardName": "",
+      "seriesTitle": "Shadow Slave: Not a very laid back life.",
+      "image": "",
+      "replies": [],
+      "age": "6 months ago",
+      "parentId": null
+    },
+    {
+      "id": 559481,
+      "author": {
+        "username": "BennyJaminWithTheJetts",
+        "avatar": "/assets/public/avatars-29142-75d958ff0058e9e8.webp",
+        "color": "#d5deeb",
+        "colors": [],
+        "angle": 90,
+        "font": "",
+        "reputation": 311,
+        "followers": null,
+        "following": null,
+        "secondsRead": null,
+        "badges": [
+          {
+            "label": "Bookworm",
+            "group": "readtime",
+            "icon": "BookOpen"
+          },
+          {
+            "label": "Chatter",
+            "group": "chatter",
+            "icon": "MessageCircle"
+          }
+        ]
+      },
+      "body": "Asher is easy to relate to.",
+      "doc": null,
+      "title": "",
+      "score": 4,
+      "replyCount": 0,
+      "commentCount": 0,
+      "rating": null,
+      "created": "2026-02-20T18:35:00.248579+00:00",
+      "kind": "comment",
+      "board": "",
+      "boardName": "",
+      "seriesTitle": "Shadow Slave: Not a very laid back life.",
+      "image": "",
+      "replies": [],
+      "age": "8 months ago",
+      "parentId": null
+    },
+    {
+      "id": 559480,
+      "author": {
+        "username": "BennyJaminWithTheJetts",
+        "avatar": "/assets/public/avatars-29142-75d958ff0058e9e8.webp",
+        "color": "#d5deeb",
+        "colors": [],
+        "angle": 90,
+        "font": "",
+        "reputation": 311,
+        "followers": null,
+        "following": null,
+        "secondsRead": null,
+        "badges": [
+          {
+            "label": "Bookworm",
+            "group": "readtime",
+            "icon": "BookOpen"
+          },
+          {
+            "label": "Chatter",
+            "group": "chatter",
+            "icon": "MessageCircle"
+          }
+        ]
+      },
+      "body": "The editor credit made me smile.",
+      "doc": null,
+      "title": "",
+      "score": 4,
+      "replyCount": 0,
+      "commentCount": 0,
+      "rating": null,
+      "created": "2026-02-20T18:34:33.745900+00:00",
+      "kind": "comment",
+      "board": "",
+      "boardName": "",
+      "seriesTitle": "Shadow Slave: Not a very laid back life.",
+      "image": "",
+      "replies": [],
+      "age": "8 months ago",
+      "parentId": null
+    },
+    {
+      "id": -15,
+      "author": null,
+      "body": "This comment is unavailable in the reference snapshot.",
+      "doc": null,
+      "title": "",
+      "score": 0,
+      "replyCount": 0,
+      "commentCount": 0,
+      "rating": null,
+      "created": "2026-02-01T00:00:00Z",
+      "kind": "comment",
+      "board": "",
+      "boardName": "",
+      "seriesTitle": "Shadow Slave: Not a very laid back life.",
+      "image": "",
+      "replies": [],
+      "age": "8 months ago",
+      "parentId": null,
+      "unavailable": true
+    },
+    {
+      "id": -16,
+      "author": null,
+      "body": "This comment is unavailable in the reference snapshot.",
+      "doc": null,
+      "title": "",
+      "score": 0,
+      "replyCount": 0,
+      "commentCount": 0,
+      "rating": null,
+      "created": "2026-02-01T00:00:00Z",
+      "kind": "comment",
+      "board": "",
+      "boardName": "",
+      "seriesTitle": "Shadow Slave: Not a very laid back life.",
+      "image": "",
+      "replies": [],
+      "age": "8 months ago",
+      "parentId": null,
+      "unavailable": true
+    }
+  ],
+  "reviews": [
+    {
+      "id": 2460197,
+      "author": {
+        "username": "Taranoku",
+        "avatar": "/assets/public/avatars-12977-3e4912c014fff7db.webp",
+        "color": "#d5deeb",
+        "colors": [],
+        "angle": 90,
+        "font": "",
+        "reputation": 74,
+        "followers": null,
+        "following": null,
+        "secondsRead": null,
+        "badges": [
+          {
+            "label": "Bookworm",
+            "group": "readtime",
+            "icon": "BookOpen"
+          },
+          {
+            "label": "Unbroken",
+            "group": "streak",
+            "icon": "Staryu"
+          }
+        ]
+      },
+      "body": "An entertaining fanfic with a few continuity slips. The long pause between updates leaves its future uncertain, but the existing chapters make a strong impression.",
+      "doc": null,
+      "title": "",
+      "score": 2,
+      "replyCount": 0,
+      "commentCount": 0,
+      "rating": 10,
+      "created": "2026-05-23T05:38:56.637954+00:00",
+      "kind": "review",
+      "board": "",
+      "boardName": "",
+      "seriesTitle": "Shadow Slave: Not a very laid back life.",
+      "image": "",
+      "replies": [],
+      "age": "5 months ago",
+      "parentId": null
+    },
+    {
+      "id": 2458929,
+      "author": {
+        "username": "LostInTime",
+        "avatar": "/assets/public/avatars-26458-c4069c03e16743e9.webp",
+        "color": "#650c7d",
+        "colors": [
+          "#410059",
+          "#9b00de",
+          "#540070"
+        ],
+        "angle": 250,
+        "font": "'Dancing Script', cursive",
+        "reputation": 9684,
+        "followers": null,
+        "following": null,
+        "secondsRead": null,
+        "badges": [
+          {
+            "label": "Renowned",
+            "group": "karma",
+            "icon": "CutDiamond"
+          },
+          {
+            "label": "Conversationalist",
+            "group": "chatter",
+            "icon": "Talk"
+          },
+          {
+            "label": "Popular",
+            "group": "popular",
+            "icon": "Users"
+          }
+        ]
+      },
+      "body": "An ambitious alternate take that starts near the beginning of the original story. Asher changes important events, and the author draws on later lore. Expect major spoilers from far beyond the early arcs.",
+      "doc": null,
+      "title": "",
+      "score": 2,
+      "replyCount": 0,
+      "commentCount": 0,
+      "rating": 10,
+      "created": "2026-02-10T05:57:12.098992+00:00",
+      "kind": "review",
+      "board": "",
+      "boardName": "",
+      "seriesTitle": "Shadow Slave: Not a very laid back life.",
+      "image": "",
+      "replies": [],
+      "age": "8 months ago",
+      "parentId": null
+    }
+  ]
+}

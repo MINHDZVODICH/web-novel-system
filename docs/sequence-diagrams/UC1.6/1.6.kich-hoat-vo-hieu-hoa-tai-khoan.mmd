@@ -1,0 +1,99 @@
+sequenceDiagram
+  autonumber
+  actor Admin as Quản trị viên (Ac4)
+  participant Browser as Next.js /admin/users
+  participant Edge as CloudFront + WAF
+  participant ALB as ALB
+  participant Guard as AdminAuthGuard
+  participant API as API (AdminUsersController)
+  participant Service as UserManagementService
+  participant Repo as UserManagementRepository
+  participant RDS as RDS PostgreSQL
+  participant Relay as Outbox Relay
+  participant SNS as SNS Domain Topic
+  participant SQS as SQS Identity Queue
+  participant Consumer as Identity Consumer
+  participant Cognito as Cognito User Pool
+
+  Admin->>Browser: Bấm Lock/Unlock, nhập reason, xác nhận
+  Browser->>Edge: PATCH /api/v1/admin/users/{userId}/status<br/>{status, reason, expectedVersion}<br/>Authorization: Bearer <accessToken>
+  Edge->>ALB: HTTPS
+  ALB->>API: Route tới ECS Fargate API
+  API->>Guard: canActivate(request)
+  alt Thiếu token, token hết hạn hoặc role != admin
+    Guard-->>API: 401 AUTH_401 / 403 AUTH_403
+    API-->>Browser: 401/403 theo nguyên nhân
+  else Admin hợp lệ
+    Guard->>RDS: Recheck session/family, status, identity_state
+    Guard-->>API: {sub, role:'admin'}
+    API->>Service: updateUserStatus(callerId, targetId, body, requestId)
+    Service->>Service: Validate status, reason 1-1000, expectedVersion >= 1
+    alt Body không hợp lệ
+      Service-->>API: ValidationException VALIDATION_400
+      API-->>Browser: 400 {code:"VALIDATION_400", details:{fields}}
+    else Body hợp lệ
+      Service->>Repo: findUserByIdForUpdate(targetId)
+      Repo->>RDS: BEGIN, SELECT * FROM users WHERE id=$1 FOR UPDATE
+      alt Target không tồn tại
+        Repo->>RDS: ROLLBACK
+        Service-->>API: NotFoundException USER_404
+        API-->>Browser: 404 {code:"USER_404"}
+      else Target tồn tại
+        alt callerId == targetId và status='locked'
+          Repo->>RDS: ROLLBACK
+          Service-->>API: BadRequestException ADMIN_400 (You cannot lock your own account.)
+          API-->>Browser: 400 {code:"ADMIN_400"}
+        else version != expectedVersion
+          Repo->>RDS: ROLLBACK
+          Service-->>API: ConflictException VERSION_409
+          API-->>Browser: 409 {code:"VERSION_409", details:{currentVersion}}
+        else role='admin', status='locked' và activeAdmins <= 1
+          Repo->>RDS: ROLLBACK
+          Service-->>API: BadRequestException ADMIN_400 (Cannot lock the last active administrator.)
+          API-->>Browser: 400 {code:"ADMIN_400"}
+        else Hợp lệ
+          Repo->>RDS: UPDATE users SET status=$status, version=version+1,<br/>updated_at=now() WHERE id=$target RETURNING AdminUser
+          opt status='locked'
+            Repo->>RDS: UPDATE refresh_sessions SET revoked_at=now()<br/>WHERE user_id=$target AND revoked_at IS NULL
+          end
+          Repo->>RDS: INSERT outbox_events (type='user.status_changed',<br/>aggregate_id=$target, aggregate_version=version, payload={status})
+          Repo->>RDS: INSERT audit_logs (actor_id=callerId, action='user.status_update',<br/>resource_id=$target, request_id=requestId, metadata={reason, version})
+          Repo->>RDS: COMMIT
+          Repo-->>Service: AdminUser
+          Service-->>API: AdminUser
+          API->>API: X-Request-ID, Cache-Control: no-store
+          API-->>ALB: 200 {success:true, data:AdminUser, meta:{requestId}}
+          ALB-->>Edge: 200
+          Edge-->>Browser: 200
+          Browser->>Browser: Cập nhật badge Status + version, đóng dialog
+        end
+      end
+    end
+  end
+
+  Note over Relay,Cognito: Sau khi API commit — đồng bộ bất đồng bộ, không dual-write trong request
+  Relay->>RDS: Claim outbox_events (lease, SKIP LOCKED)
+  Relay->>SNS: Publish eventId + aggregateVersion
+  alt SNS lỗi
+    SNS-->>Relay: Exception
+    Relay->>RDS: Giữ outbox chưa dispatched, backoff
+  else SNS accepted
+    SNS-->>Relay: Accepted
+    Relay->>RDS: Mark dispatched_at (chỉ sau khi SNS accepted)
+    SNS->>SQS: Fanout message
+    SQS->>Consumer: At-least-once delivery
+    Consumer->>RDS: Đọc status/version mới nhất, INSERT consumer_receipts (consumer,eventId)
+    alt RDS mới nhất là locked
+      Consumer->>Cognito: AdminDisableUser(Username=userId)
+    else RDS mới nhất là active
+      Consumer->>Cognito: AdminEnableUser(Username=userId)
+    end
+    alt Cognito lỗi
+      Cognito-->>Consumer: Exception
+      Consumer->>SQS: Không ack, SQS retry, quá maxReceiveCount -> DLQ + alarm
+    else Cognito thành công
+      Cognito-->>Consumer: 200 OK
+      Consumer->>RDS: COMMIT receipt
+      Consumer->>SQS: Delete message (ack sau durable commit)
+    end
+  end

@@ -1,0 +1,810 @@
+{
+  "Trending": {
+    "day": [
+      {
+        "slug": "the-boxer",
+        "title": "The Boxer",
+        "image": "/assets/series-278-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.1,
+        "views": "17.6K",
+        "status": "completed",
+        "chapters": 133,
+        "latestChapter": 123
+      },
+      {
+        "slug": "the-crazy-villain-regains-his-sanity",
+        "title": "The Crazy Villain Regains His Sanity",
+        "image": "/assets/series-4278-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8.9,
+        "views": "1.7K",
+        "status": "releasing",
+        "chapters": 20,
+        "latestChapter": 21
+      },
+      {
+        "slug": "teenage-mercenary",
+        "title": "Teenage Mercenary",
+        "image": "/assets/series-25-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8,
+        "views": "8.5K",
+        "status": "hiatus",
+        "chapters": 280,
+        "latestChapter": 280
+      },
+      {
+        "slug": "the-legendary-hero-is-an-academy-honors-student",
+        "title": "The Legendary Hero is an Academy Honors Student",
+        "image": "/assets/series-66-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8.1,
+        "views": "7.6K",
+        "status": "releasing",
+        "chapters": 92,
+        "latestChapter": 108
+      },
+      {
+        "slug": "the-regressor-and-the-blind-saintess",
+        "title": "The Regressor and the Blind Saintess",
+        "image": "/assets/series-4163-cover_400.webp",
+        "type": "manhwa",
+        "rating": 10,
+        "views": "1.9K",
+        "status": "releasing",
+        "chapters": 20,
+        "latestChapter": 21
+      },
+      {
+        "slug": "fog-land",
+        "title": "FOG LAND",
+        "image": "/assets/series-2343-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.4,
+        "views": "8.2K",
+        "status": "releasing",
+        "chapters": 32,
+        "latestChapter": 60
+      },
+      {
+        "slug": "helmut",
+        "title": "Helmut",
+        "image": "/assets/series-95-cover_400.webp",
+        "type": "manhwa",
+        "rating": 6.1,
+        "views": "2.0K",
+        "status": "hiatus",
+        "chapters": 141,
+        "latestChapter": 136
+      },
+      {
+        "slug": "lookism",
+        "title": "Lookism",
+        "image": "/assets/series-87-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8.4,
+        "views": "13.7K",
+        "status": "releasing",
+        "chapters": 614,
+        "latestChapter": 629
+      },
+      {
+        "slug": "awakening-the-purple-thunder-at-the-beginning",
+        "title": "Awakening the Purple Thunder at the Beginning",
+        "image": "/assets/series-2042-cover_400.webp",
+        "type": "manhua",
+        "rating": 8,
+        "views": "4.2K",
+        "status": "releasing",
+        "chapters": 78,
+        "latestChapter": 94
+      },
+      {
+        "slug": "fight-class-3",
+        "title": "Fight Class 3",
+        "image": "/assets/series-974-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9,
+        "views": "4.7K",
+        "status": "hiatus",
+        "chapters": 259,
+        "latestChapter": 111.4
+      },
+      {
+        "slug": "rebirth-of-the-ultimate-master",
+        "title": "Rebirth Of The Ultimate Master",
+        "image": "/assets/series-140-cover_400.webp",
+        "type": "manhua",
+        "rating": 8.4,
+        "views": "8.6K",
+        "status": "releasing",
+        "chapters": 522,
+        "latestChapter": 574
+      },
+      {
+        "slug": "haimiya-senpai-wa-kowakute-kawaii",
+        "title": "Haimiya Senpai Is Scary but Cute",
+        "image": "/assets/series-1499-cover_400.webp",
+        "type": "manga",
+        "rating": 8.9,
+        "views": "7.4K",
+        "status": "releasing",
+        "chapters": 35,
+        "latestChapter": 44
+      }
+    ],
+    "week": [
+      {
+        "slug": "the-boxer",
+        "title": "The Boxer",
+        "image": "/assets/series-278-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.1,
+        "views": "17.6K",
+        "status": "completed",
+        "chapters": 133,
+        "latestChapter": 123
+      },
+      {
+        "slug": "the-crazy-villain-regains-his-sanity",
+        "title": "The Crazy Villain Regains His Sanity",
+        "image": "/assets/series-4278-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8.9,
+        "views": "1.7K",
+        "status": "releasing",
+        "chapters": 20,
+        "latestChapter": 21
+      },
+      {
+        "slug": "teenage-mercenary",
+        "title": "Teenage Mercenary",
+        "image": "/assets/series-25-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8,
+        "views": "8.5K",
+        "status": "hiatus",
+        "chapters": 280,
+        "latestChapter": 280
+      },
+      {
+        "slug": "the-legendary-hero-is-an-academy-honors-student",
+        "title": "The Legendary Hero is an Academy Honors Student",
+        "image": "/assets/series-66-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8.1,
+        "views": "7.6K",
+        "status": "releasing",
+        "chapters": 92,
+        "latestChapter": 108
+      },
+      {
+        "slug": "the-regressor-and-the-blind-saintess",
+        "title": "The Regressor and the Blind Saintess",
+        "image": "/assets/series-4163-cover_400.webp",
+        "type": "manhwa",
+        "rating": 10,
+        "views": "1.9K",
+        "status": "releasing",
+        "chapters": 20,
+        "latestChapter": 21
+      },
+      {
+        "slug": "fog-land",
+        "title": "FOG LAND",
+        "image": "/assets/series-2343-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.4,
+        "views": "8.2K",
+        "status": "releasing",
+        "chapters": 32,
+        "latestChapter": 60
+      },
+      {
+        "slug": "helmut",
+        "title": "Helmut",
+        "image": "/assets/series-95-cover_400.webp",
+        "type": "manhwa",
+        "rating": 6.1,
+        "views": "2.0K",
+        "status": "hiatus",
+        "chapters": 141,
+        "latestChapter": 136
+      },
+      {
+        "slug": "lookism",
+        "title": "Lookism",
+        "image": "/assets/series-87-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8.4,
+        "views": "13.7K",
+        "status": "releasing",
+        "chapters": 614,
+        "latestChapter": 629
+      },
+      {
+        "slug": "awakening-the-purple-thunder-at-the-beginning",
+        "title": "Awakening the Purple Thunder at the Beginning",
+        "image": "/assets/series-2042-cover_400.webp",
+        "type": "manhua",
+        "rating": 8,
+        "views": "4.2K",
+        "status": "releasing",
+        "chapters": 78,
+        "latestChapter": 94
+      },
+      {
+        "slug": "fight-class-3",
+        "title": "Fight Class 3",
+        "image": "/assets/series-974-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9,
+        "views": "4.7K",
+        "status": "hiatus",
+        "chapters": 259,
+        "latestChapter": 111.4
+      },
+      {
+        "slug": "rebirth-of-the-ultimate-master",
+        "title": "Rebirth Of The Ultimate Master",
+        "image": "/assets/series-140-cover_400.webp",
+        "type": "manhua",
+        "rating": 8.4,
+        "views": "8.6K",
+        "status": "releasing",
+        "chapters": 522,
+        "latestChapter": 574
+      },
+      {
+        "slug": "haimiya-senpai-wa-kowakute-kawaii",
+        "title": "Haimiya Senpai Is Scary but Cute",
+        "image": "/assets/series-1499-cover_400.webp",
+        "type": "manga",
+        "rating": 8.9,
+        "views": "7.4K",
+        "status": "releasing",
+        "chapters": 35,
+        "latestChapter": 44
+      }
+    ],
+    "month": [
+      {
+        "slug": "the-boxer",
+        "title": "The Boxer",
+        "image": "/assets/series-278-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.1,
+        "views": "17.6K",
+        "status": "completed",
+        "chapters": 133,
+        "latestChapter": 123
+      },
+      {
+        "slug": "the-crazy-villain-regains-his-sanity",
+        "title": "The Crazy Villain Regains His Sanity",
+        "image": "/assets/series-4278-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8.9,
+        "views": "1.7K",
+        "status": "releasing",
+        "chapters": 20,
+        "latestChapter": 21
+      },
+      {
+        "slug": "teenage-mercenary",
+        "title": "Teenage Mercenary",
+        "image": "/assets/series-25-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8,
+        "views": "8.5K",
+        "status": "hiatus",
+        "chapters": 280,
+        "latestChapter": 280
+      },
+      {
+        "slug": "the-legendary-hero-is-an-academy-honors-student",
+        "title": "The Legendary Hero is an Academy Honors Student",
+        "image": "/assets/series-66-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8.1,
+        "views": "7.6K",
+        "status": "releasing",
+        "chapters": 92,
+        "latestChapter": 108
+      },
+      {
+        "slug": "the-regressor-and-the-blind-saintess",
+        "title": "The Regressor and the Blind Saintess",
+        "image": "/assets/series-4163-cover_400.webp",
+        "type": "manhwa",
+        "rating": 10,
+        "views": "1.9K",
+        "status": "releasing",
+        "chapters": 20,
+        "latestChapter": 21
+      },
+      {
+        "slug": "fog-land",
+        "title": "FOG LAND",
+        "image": "/assets/series-2343-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.4,
+        "views": "8.2K",
+        "status": "releasing",
+        "chapters": 32,
+        "latestChapter": 60
+      },
+      {
+        "slug": "helmut",
+        "title": "Helmut",
+        "image": "/assets/series-95-cover_400.webp",
+        "type": "manhwa",
+        "rating": 6.1,
+        "views": "2.0K",
+        "status": "hiatus",
+        "chapters": 141,
+        "latestChapter": 136
+      },
+      {
+        "slug": "lookism",
+        "title": "Lookism",
+        "image": "/assets/series-87-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8.4,
+        "views": "13.7K",
+        "status": "releasing",
+        "chapters": 614,
+        "latestChapter": 629
+      },
+      {
+        "slug": "awakening-the-purple-thunder-at-the-beginning",
+        "title": "Awakening the Purple Thunder at the Beginning",
+        "image": "/assets/series-2042-cover_400.webp",
+        "type": "manhua",
+        "rating": 8,
+        "views": "4.2K",
+        "status": "releasing",
+        "chapters": 78,
+        "latestChapter": 94
+      },
+      {
+        "slug": "fight-class-3",
+        "title": "Fight Class 3",
+        "image": "/assets/series-974-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9,
+        "views": "4.7K",
+        "status": "hiatus",
+        "chapters": 259,
+        "latestChapter": 111.4
+      },
+      {
+        "slug": "rebirth-of-the-ultimate-master",
+        "title": "Rebirth Of The Ultimate Master",
+        "image": "/assets/series-140-cover_400.webp",
+        "type": "manhua",
+        "rating": 8.4,
+        "views": "8.6K",
+        "status": "releasing",
+        "chapters": 522,
+        "latestChapter": 574
+      },
+      {
+        "slug": "haimiya-senpai-wa-kowakute-kawaii",
+        "title": "Haimiya Senpai Is Scary but Cute",
+        "image": "/assets/series-1499-cover_400.webp",
+        "type": "manga",
+        "rating": 8.9,
+        "views": "7.4K",
+        "status": "releasing",
+        "chapters": 35,
+        "latestChapter": 44
+      }
+    ]
+  },
+  "Most Bookmarked": {
+    "day": [
+      {
+        "slug": "the-crazy-villain-regains-his-sanity",
+        "title": "The Crazy Villain Regains His Sanity",
+        "image": "/assets/series-4278-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8.9,
+        "views": "1.7K",
+        "status": "releasing",
+        "chapters": 20,
+        "latestChapter": 21
+      },
+      {
+        "slug": "the-legendary-hero-is-an-academy-honors-student",
+        "title": "The Legendary Hero is an Academy Honors Student",
+        "image": "/assets/series-66-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8.1,
+        "views": "7.6K",
+        "status": "releasing",
+        "chapters": 92,
+        "latestChapter": 108
+      },
+      {
+        "slug": "the-boxer",
+        "title": "The Boxer",
+        "image": "/assets/series-278-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.1,
+        "views": "17.6K",
+        "status": "completed",
+        "chapters": 133,
+        "latestChapter": 123
+      },
+      {
+        "slug": "the-greatest-estate-developer",
+        "title": "The Greatest Estate Developer",
+        "image": "/assets/series-3-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.4,
+        "views": "33.9K",
+        "status": "completed",
+        "chapters": 223,
+        "latestChapter": 223
+      },
+      {
+        "slug": "omniscient-reader",
+        "title": "Omniscient Reader",
+        "image": "/assets/series-4-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.3,
+        "views": "23.1K",
+        "status": "hiatus",
+        "chapters": 311,
+        "latestChapter": 311
+      },
+      {
+        "slug": "sss-class-revival-hunter",
+        "title": "SSS-Class Revival Hunter",
+        "image": "/assets/series-11-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8.9,
+        "views": "27.9K",
+        "status": "releasing",
+        "chapters": 151,
+        "latestChapter": 156
+      },
+      {
+        "slug": "the-regressor-and-the-blind-saintess",
+        "title": "The Regressor and the Blind Saintess",
+        "image": "/assets/series-4163-cover_400.webp",
+        "type": "manhwa",
+        "rating": 10,
+        "views": "1.9K",
+        "status": "releasing",
+        "chapters": 20,
+        "latestChapter": 21
+      },
+      {
+        "slug": "the-stellar-swordmaster",
+        "title": "The Stellar Swordmaster",
+        "image": "/assets/series-14-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.1,
+        "views": "22.1K",
+        "status": "releasing",
+        "chapters": 127,
+        "latestChapter": 142
+      },
+      {
+        "slug": "pick-me-up",
+        "title": "Pick Me Up",
+        "image": "/assets/series-6-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.1,
+        "views": "19.0K",
+        "status": "releasing",
+        "chapters": 208,
+        "latestChapter": 223
+      },
+      {
+        "slug": "the-legend-of-the-northern-blade",
+        "title": "The Legend of the Northern Blade",
+        "image": "/assets/series-32-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.3,
+        "views": "29.1K",
+        "status": "completed",
+        "chapters": 202,
+        "latestChapter": 202.2
+      },
+      {
+        "slug": "got-dropped-into-a-ghost-story-still-gotta-work",
+        "title": "Got Dropped into a Ghost Story, Still Gotta Work",
+        "image": "/assets/series-1265-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.5,
+        "views": "5.0K",
+        "status": "releasing",
+        "chapters": 26,
+        "latestChapter": 40
+      },
+      {
+        "slug": "awakening-the-purple-thunder-at-the-beginning",
+        "title": "Awakening the Purple Thunder at the Beginning",
+        "image": "/assets/series-2042-cover_400.webp",
+        "type": "manhua",
+        "rating": 8,
+        "views": "4.2K",
+        "status": "releasing",
+        "chapters": 78,
+        "latestChapter": 94
+      }
+    ],
+    "week": [
+      {
+        "slug": "the-boxer",
+        "title": "The Boxer",
+        "image": "/assets/series-278-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.1,
+        "views": "17.6K",
+        "status": "completed",
+        "chapters": 133,
+        "latestChapter": 123
+      },
+      {
+        "slug": "the-regressor-and-the-blind-saintess",
+        "title": "The Regressor and the Blind Saintess",
+        "image": "/assets/series-4163-cover_400.webp",
+        "type": "manhwa",
+        "rating": 10,
+        "views": "1.9K",
+        "status": "releasing",
+        "chapters": 20,
+        "latestChapter": 21
+      },
+      {
+        "slug": "copy-skills-with-affinity",
+        "title": "Copy Skills With Affinity!",
+        "image": "/assets/series-3984-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8.2,
+        "views": "3.5K",
+        "status": "releasing",
+        "chapters": null,
+        "latestChapter": 9
+      },
+      {
+        "slug": "the-crazy-villain-regains-his-sanity",
+        "title": "The Crazy Villain Regains His Sanity",
+        "image": "/assets/series-4278-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8.9,
+        "views": "1.7K",
+        "status": "releasing",
+        "chapters": 20,
+        "latestChapter": 21
+      },
+      {
+        "slug": "omniscient-reader",
+        "title": "Omniscient Reader",
+        "image": "/assets/series-4-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.3,
+        "views": "23.1K",
+        "status": "hiatus",
+        "chapters": 311,
+        "latestChapter": 311
+      },
+      {
+        "slug": "the-stellar-swordmaster",
+        "title": "The Stellar Swordmaster",
+        "image": "/assets/series-14-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.1,
+        "views": "22.1K",
+        "status": "releasing",
+        "chapters": 127,
+        "latestChapter": 142
+      },
+      {
+        "slug": "teenage-mercenary",
+        "title": "Teenage Mercenary",
+        "image": "/assets/series-25-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8,
+        "views": "8.5K",
+        "status": "hiatus",
+        "chapters": 280,
+        "latestChapter": 280
+      },
+      {
+        "slug": "the-legendary-hero-is-an-academy-honors-student",
+        "title": "The Legendary Hero is an Academy Honors Student",
+        "image": "/assets/series-66-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8.1,
+        "views": "7.6K",
+        "status": "releasing",
+        "chapters": 92,
+        "latestChapter": 108
+      },
+      {
+        "slug": "sss-class-revival-hunter",
+        "title": "SSS-Class Revival Hunter",
+        "image": "/assets/series-11-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8.9,
+        "views": "27.9K",
+        "status": "releasing",
+        "chapters": 151,
+        "latestChapter": 156
+      },
+      {
+        "slug": "solo-swordmaster",
+        "title": "Solo Swordmaster",
+        "image": "/assets/series-4000-cover_400.webp",
+        "type": "manhwa",
+        "rating": 4,
+        "views": "2.5K",
+        "status": "releasing",
+        "chapters": null,
+        "latestChapter": 22
+      },
+      {
+        "slug": "the-legend-of-the-northern-blade",
+        "title": "The Legend of the Northern Blade",
+        "image": "/assets/series-32-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.3,
+        "views": "29.1K",
+        "status": "completed",
+        "chapters": 202,
+        "latestChapter": 202.2
+      },
+      {
+        "slug": "return-of-the-blossoming-blade",
+        "title": "Return of the Blossoming Blade",
+        "image": "/assets/series-29-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.2,
+        "views": "20.1K",
+        "status": "releasing",
+        "chapters": 169,
+        "latestChapter": 184
+      }
+    ],
+    "month": [
+      {
+        "slug": "yongsaui-ballad",
+        "title": "Hero's Ballad",
+        "image": "/assets/series-3255-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.4,
+        "views": "7.1K",
+        "status": "releasing",
+        "chapters": 2,
+        "latestChapter": 12
+      },
+      {
+        "slug": "the-greatest-estate-developer",
+        "title": "The Greatest Estate Developer",
+        "image": "/assets/series-3-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.4,
+        "views": "33.9K",
+        "status": "completed",
+        "chapters": 223,
+        "latestChapter": 223
+      },
+      {
+        "slug": "omniscient-reader",
+        "title": "Omniscient Reader",
+        "image": "/assets/series-4-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.3,
+        "views": "23.1K",
+        "status": "hiatus",
+        "chapters": 311,
+        "latestChapter": 311
+      },
+      {
+        "slug": "the-stellar-swordmaster",
+        "title": "The Stellar Swordmaster",
+        "image": "/assets/series-14-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.1,
+        "views": "22.1K",
+        "status": "releasing",
+        "chapters": 127,
+        "latestChapter": 142
+      },
+      {
+        "slug": "sss-class-revival-hunter",
+        "title": "SSS-Class Revival Hunter",
+        "image": "/assets/series-11-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8.9,
+        "views": "27.9K",
+        "status": "releasing",
+        "chapters": 151,
+        "latestChapter": 156
+      },
+      {
+        "slug": "the-knight-only-lives-today",
+        "title": "The Knight Only Lives Today",
+        "image": "/assets/series-30-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9,
+        "views": "18.8K",
+        "status": "hiatus",
+        "chapters": 112,
+        "latestChapter": 112.7
+      },
+      {
+        "slug": "return-of-the-blossoming-blade",
+        "title": "Return of the Blossoming Blade",
+        "image": "/assets/series-29-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.2,
+        "views": "20.1K",
+        "status": "releasing",
+        "chapters": 169,
+        "latestChapter": 184
+      },
+      {
+        "slug": "pick-me-up",
+        "title": "Pick Me Up",
+        "image": "/assets/series-6-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.1,
+        "views": "19.0K",
+        "status": "releasing",
+        "chapters": 208,
+        "latestChapter": 223
+      },
+      {
+        "slug": "the-regressed-mercenary-has-a-plan",
+        "title": "The Regressed Mercenary Has a Plan",
+        "image": "/assets/series-13-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.1,
+        "views": "16.0K",
+        "status": "releasing",
+        "chapters": 94,
+        "latestChapter": 110
+      },
+      {
+        "slug": "the-patron-of-villains",
+        "title": "The Patron of Villains",
+        "image": "/assets/series-758-cover_400.webp",
+        "type": "manhwa",
+        "rating": 8.9,
+        "views": "10.9K",
+        "status": "releasing",
+        "chapters": 43,
+        "latestChapter": 57
+      },
+      {
+        "slug": "the-legend-of-the-northern-blade",
+        "title": "The Legend of the Northern Blade",
+        "image": "/assets/series-32-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.3,
+        "views": "29.1K",
+        "status": "completed",
+        "chapters": 202,
+        "latestChapter": 202.2
+      },
+      {
+        "slug": "the-boxer",
+        "title": "The Boxer",
+        "image": "/assets/series-278-cover_400.webp",
+        "type": "manhwa",
+        "rating": 9.1,
+        "views": "17.6K",
+        "status": "completed",
+        "chapters": 133,
+        "latestChapter": 123
+      }
+    ]
+  }
+}

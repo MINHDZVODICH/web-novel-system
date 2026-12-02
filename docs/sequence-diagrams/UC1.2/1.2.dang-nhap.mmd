@@ -1,0 +1,68 @@
+sequenceDiagram
+  autonumber
+  actor User as Người dùng
+  participant Browser as Trình duyệt
+  participant Web as Next.js /login
+  participant Edge as CloudFront + WAF
+  participant ALB as ALB
+  participant API as API (AuthController)
+  participant Service as AuthService
+  participant Repo as UserRepository
+  participant RDS as RDS PostgreSQL
+  participant Cognito as Cognito User Pool
+
+  User->>Web: Nhập "Username or email" + Password, bấm Log in
+  Web->>Edge: POST /api/v1/auth/login {login, password}
+  Edge->>ALB: HTTPS + X-Origin-Verify
+  ALB->>API: Route tới ECS Fargate API
+  API->>API: Kiểm tra Origin, validate LoginInput (login, password)
+  API->>Service: login(body)
+  Service->>Repo: findByUsernameKeyOrEmail(login)
+  Repo->>RDS: SELECT ... WHERE username_key=$1 OR email=$1 LIMIT 1
+  RDS-->>Repo: user hoặc NULL
+  Repo-->>Service: user
+
+  alt Không tìm thấy, status != active hoặc identity_state != ready
+    Service-->>API: UnauthorizedException AUTH_401
+    API-->>Browser: 401 {code:"AUTH_401", message:"Invalid username or password."}
+  else credential_state != ready
+    opt credential_state = changing quá 10 phút
+      Service->>Repo: reconcileStaleCredentialChange(userId)
+      Repo->>RDS: UPDATE users SET credential_state='reconcile' WHERE ...
+    end
+    Service-->>API: UnauthorizedException AUTH_401
+    API-->>Browser: 401 {code:"AUTH_401", message:"Credential operation in progress or requires a password reset."}
+  else Hợp lệ
+    Service->>Service: currentGen = user.credential_generation
+    Service->>Cognito: AdminInitiateAuth(ADMIN_USER_PASSWORD_AUTH, {USERNAME:user.id, PASSWORD})
+    alt Sai mật khẩu
+      Cognito-->>Service: NotAuthorizedException
+      Service-->>API: UnauthorizedException AUTH_401
+      API-->>Browser: 401 {code:"AUTH_401", message:"Invalid username or password."}
+    else Provider lỗi, throttle hoặc timeout
+      Cognito-->>Service: Exception
+      Service-->>API: ServiceUnavailableException SERVICE_503
+      API-->>Browser: 503 {code:"SERVICE_503"}
+    else Xác thực thành công
+      Cognito-->>Service: AuthenticationResult (bỏ toàn bộ token Cognito)
+      Service->>Repo: lockUserForUpdate(user.id)
+      Repo->>RDS: BEGIN, SELECT ... FOR UPDATE
+      alt Generation đổi hoặc status != active
+        Repo->>RDS: ROLLBACK
+        Repo-->>Service: mismatch
+        Service-->>API: UnauthorizedException AUTH_401
+        API-->>Browser: 401 {code:"AUTH_401", message:"Invalid username or password."}
+      else Generation khớp
+        Repo->>RDS: INSERT refresh_sessions (family_id, token_hash,<br/>credential_generation, expires_at=now()+30d)
+        Repo->>RDS: COMMIT
+        Repo-->>Service: OK
+        Service->>Service: signAccessToken(900s: sub, username, email, role, generation)
+        Service-->>API: {accessToken, refreshToken, user:AuthUser}
+        API->>API: X-Request-ID, Cache-Control: no-store
+        API-->>ALB: 200 {success:true, data:{accessToken, tokenType:"Bearer",<br/>expiresIn:900, user:AuthUser}, meta:{requestId}}<br/>Set-Cookie: __Secure-refresh=..., Path=/api/v1/auth,<br/>HttpOnly, SameSite=Lax, Max-Age=2592000, Secure(prod)
+        ALB-->>Edge: 200
+        Edge-->>Browser: 200
+        Browser->>Browser: Lưu access token, điều hướng Admin -> /admin/users,<br/>Reader/Author -> next hoặc /
+      end
+    end
+  end

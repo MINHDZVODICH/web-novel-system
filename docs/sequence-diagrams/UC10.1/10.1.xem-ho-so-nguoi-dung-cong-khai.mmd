@@ -1,0 +1,103 @@
+sequenceDiagram
+  autonumber
+  actor User as Guest (Ac1) / Reader (Ac2)
+  participant Browser as Trình duyệt
+  participant Web as Next.js /u/[username]
+  participant Edge as CloudFront + WAF
+  participant ALB as ALB
+  participant API as API (ProfilesController)
+  participant Service as PublicProfileService
+  participant Repo as PublicProfileRepository
+  participant RDS as RDS PostgreSQL
+  participant Media as Media Storage Adapter
+  participant CF as CloudFront
+
+  User->>Web: Mở /u/{username}
+  Web->>Web: Chuẩn hóa username (1–22 ký tự, allowlist)
+  Web->>Edge: GET /api/v1/profiles/{username}<br/>Authorization: Bearer <accessToken> (nếu đã đăng nhập)
+  Edge->>ALB: HTTPS + WAF
+  ALB->>API: Route tới ECS Fargate API
+
+  API->>API: Đọc Authorization, nếu có Bearer thì optionalPrincipalId
+  alt Token có nhưng hết hạn / không hợp lệ (401)
+    API->>API: Fallback xử lý như guest (callerId = null)
+  else Lỗi dịch vụ xác thực / hạ tầng (503)
+    API-->>Browser: 503 {code:"SERVICE_503"} (lan truyền lỗi)
+  else Không có token hoặc token hợp lệ
+    API->>API: callerId = sub (hoặc null)
+  end
+
+  API->>API: validateUsernameParam(username)<br/>regex [a-zA-Z0-9._-], độ dài 1–22
+  alt Username sai định dạng
+    API-->>Browser: 400 {success:false, error:{code:"VALIDATION_400"},<br/>meta:{requestId}}
+  else Username hợp lệ
+    API->>Service: getPublicProfile(username, callerId)
+    Service->>Repo: findByUsername(username)
+    Repo->>RDS: SELECT u.id, username, display_name, pen_name, bio,<br/>role, status, avatar_id, banner_id,<br/>av.verified_object_key, ba.verified_object_key,<br/>us.privacy<br/>FROM users u<br/>LEFT JOIN media_assets av ON av.id=u.avatar_id AND av.state='ready'<br/>LEFT JOIN media_assets ba ON ba.id=u.banner_id AND ba.state='ready'<br/>LEFT JOIN user_settings us ON us.user_id=u.id<br/>WHERE LOWER(u.username)=LOWER($1) LIMIT 1
+
+    alt Không tìm thấy username
+      Repo-->>Service: null
+      Service-->>API: NotFoundException USER_404
+      API-->>Browser: 404 {code:"USER_404"} (không phân biệt không tồn tại)
+    else status = 'locked'
+      Repo-->>Service: record status='locked'
+      Service-->>API: NotFoundException USER_404
+      API-->>Browser: 404 {code:"USER_404"}
+    else Tìm thấy
+      Repo-->>Service: PublicProfileDbRecord + privacy
+      Service->>Service: isOwner = callerId == user.id
+
+      alt Có caller và không phải chủ
+        Service->>Repo: hasBlockRelation(callerId, targetId)
+        Repo->>RDS: SELECT 1 FROM user_blocks<br/>WHERE (blocker_id=$1 AND blocked_id=$2)<br/>OR (blocker_id=$2 AND blocked_id=$1) LIMIT 1
+        RDS-->>Repo: có/không
+        alt Có chặn một trong hai chiều
+          Service-->>API: NotFoundException USER_404
+          API-->>Browser: 404 {code:"USER_404"}
+        else Không chặn
+          Service->>Service: Kiểm tra privacy.publicProfile
+        end
+      else Guest hoặc chủ hồ sơ
+        Service->>Service: Kiểm tra privacy.publicProfile<br/>(chủ hồ sơ bỏ qua điều kiện private)
+      end
+
+      alt Không phải chủ và publicProfile = false
+        Service-->>API: NotFoundException USER_404
+        API-->>Browser: 404 {code:"USER_404"}
+      else Được phép xem
+        alt isOwner = true hoặc showStatistics != false
+          Service->>Repo: findPublicStatistics(targetId)
+          Repo->>RDS: SELECT counts published works/chapters + reading time<br/>từ projection, bỏ draft/private
+          RDS-->>Repo: counts hoặc 0 khi chưa có nguồn
+          Repo-->>Service: PublicStatistics
+        else showStatistics = false
+          Service->>Service: statistics = {}
+        end
+
+        opt Có avatar ready
+          Service->>Media: generateSignedAccessUrl(avatarVerifiedKey, 300)
+          Media-->>Service: {url, expiresAt}
+        end
+        opt Có banner ready
+          Service->>Media: generateSignedAccessUrl(bannerVerifiedKey, 300)
+          Media-->>Service: {url, expiresAt}
+        end
+
+        Service->>Service: toPublicUserDto(record, {showStatistics})<br/>canAuthor = role in (author, admin)<br/>không map email/status/settings
+        Service-->>API: PublicUserDto
+        alt Có caller
+          API->>API: Cache-Control: private, no-store
+        else Guest
+          API->>API: Cache-Control: public, max-age=60
+        end
+        API->>API: X-Request-ID = requestId
+        API-->>ALB: 200 {success:true, data:PublicUser, meta:{requestId}}
+        ALB-->>Edge: 200
+        Edge-->>Browser: 200 PublicUser
+        Browser->>CF: GET avatarUrl/bannerUrl (Signed URL)
+        CF->>CF: Kiểm tra signature + expiry <= 300s
+        CF-->>Browser: 200 ảnh (private, no-store)
+        Browser->>Browser: Render bio dạng text escape,<br/>không dangerouslySetInnerHTML
+      end
+    end
+  end

@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    actor Author as Tác giả
+    participant UI as Editor
+    participant API as Chapters API
+    participant Service as ChapterPublicationService
+    participant DB as PostgreSQL
+    Author->>UI: Xác nhận quyền xuất bản rồi Publish chapter
+    UI->>API: Chương mới POST chapters với publication now, chương có sẵn POST publications với draft tùy chọn
+    Note over UI,API: Idempotency-Key và expectedWorkVersion hoặc expectedVersion, chỉ nguồn đang chọn
+    API->>Service: Lưu và Publish nội dung hiện tại nguyên tử
+    Service->>DB: BEGIN, kiểm quyền, work, version, medium và metadata
+    Service->>DB: Kiểm text300-50000 hoặc mọi page ready theo policy snapshot
+    alt Dữ liệu, quyền hoặc lịch không đạt
+        Service->>DB: ROLLBACK cả draft mới và publication
+        API-->>UI: Lỗi cụ thể, giữ editor
+    else Hợp lệ
+        Service->>DB: Tạo draft nếu cần, gắn published pointer và cập nhật title claims
+        Service->>DB: Lần đăng đầu tăng count, Draft/Private sang Ongoing/Public
+        Note over Service,DB: Hidden giữ Hidden, republish không tăng published count
+        Service->>DB: Ghi receipt và COMMIT
+        API-->>UI: ChapterDraft mới và public reading link
+        UI-->>Author: Chapter published successfully
+    end

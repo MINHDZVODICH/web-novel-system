@@ -1,0 +1,13 @@
+{
+  "note": "Demo ownership and saved-work assignments for the frontend prototype only; these are not real authorship records.",
+  "users": {
+    "Joyboy00766": {
+      "authored": ["novel:shadow-slave-not-a-very-laid-back-life", "novel:the-gamers-pov"],
+      "saved": ["novel:lord-of-the-mysteries", "novel:shadow-slave", "the-boxer", "the-horizon"]
+    },
+    "SEVEN": {
+      "authored": ["mosquito-wars", "yuusei"],
+      "saved": ["the-boxer", "novel:lord-of-the-mysteries", "novel:shadow-slave"]
+    }
+  }
+}

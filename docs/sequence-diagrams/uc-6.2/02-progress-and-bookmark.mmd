@@ -1,0 +1,35 @@
+sequenceDiagram
+    autonumber
+    actor Reader
+    participant UI as Reader client
+    participant API as Reading / Library API
+    participant Service as Reading / History / Library
+    participant DB as PostgreSQL
+    Note over UI,API: Hợp đồng backend, frontend<br/>local chưa nối API
+    UI->>API: POST ticket (workId, chapterId, contentMode)
+    API->>Service: Resolve session hoặc Guest cookie
+    Service->>DB: Khóa work/chapter, kiểm public, quota, lưu hash ticket
+    DB-->>UI: Ticket, expiresAt, minimumViewAgeMs
+    UI->>API: POST events (ticket, UUID, kind, endVisible)
+    Service->>DB: Kiểm actor/current public, receipt, tuổi server, quota
+    alt Chưa đủ tuổi
+        API-->>UI: 200 too_early và retryAfterMs
+    else Vượt quota
+        API-->>UI: 429 và Retry-After, vẫn đọc nội dung
+    else Sự kiện hợp lệ hoặc đáng ngờ
+        Service->>DB: Unique actor/chapter/ngày UTC/kind, receipt
+        opt Eligible lần đầu
+            Service->>DB: Cùng transaction tăng view/minute bucket/daily achievement
+        end
+        API-->>UI: counted / duplicate / quarantined
+    end
+    opt Member lưu tiến độ độc lập
+        UI->>API: PUT me/history/workId (chapterId, percent, UUID)
+        Service->>DB: Session, public, GREATEST progress, cursor, receipt
+        API-->>UI: HistoryEntry, percent 100 không tạo thành tích
+    end
+    opt Member bookmark hoặc rating
+        UI->>API: PUT/DELETE bookmark hoặc PUT rating, expectedVersion
+        Service->>DB: Public/state/version, bookmark count và dirty generation
+        API-->>UI: LibraryState hoặc 409
+    end

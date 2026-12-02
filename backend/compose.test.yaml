@@ -1,0 +1,18 @@
+services:
+  postgres-test:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: novelverse_test
+      POSTGRES_USER: novelverse
+      POSTGRES_PASSWORD: ${POSTGRES_TEST_PASSWORD:?Set POSTGRES_TEST_PASSWORD}
+    ports:
+      - '127.0.0.1:5433:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U novelverse -d novelverse_test']
+      interval: 1s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - uc31_test_data:/var/lib/postgresql/data
+volumes:
+  uc31_test_data:

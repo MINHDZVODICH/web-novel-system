@@ -1,0 +1,160 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: UC3.1 private media test resources. Deployment requires separate approval.
+Parameters:
+  BucketName: {Type: String}
+  VerifierCodeBucket: {Type: String}
+  VerifierCodeKey: {Type: String}
+  WebOrigin: {Type: String, Default: 'http://127.0.0.1:3001'}
+Resources:
+  VerifyDlq:
+    Type: AWS::SQS::Queue
+    Properties: {MessageRetentionPeriod: 1209600, SqsManagedSseEnabled: true}
+  ResultDlq:
+    Type: AWS::SQS::Queue
+    Properties: {MessageRetentionPeriod: 1209600, SqsManagedSseEnabled: true}
+  VerifyQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 360
+      MessageRetentionPeriod: 1209600
+      SqsManagedSseEnabled: true
+      RedrivePolicy: {deadLetterTargetArn: !GetAtt VerifyDlq.Arn, maxReceiveCount: 5}
+  ResultQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 120
+      MessageRetentionPeriod: 1209600
+      SqsManagedSseEnabled: true
+      RedrivePolicy: {deadLetterTargetArn: !GetAtt ResultDlq.Arn, maxReceiveCount: 5}
+  UploadQueuePolicy:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      Queues: [!Ref VerifyQueue]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: s3.amazonaws.com}
+            Action: sqs:SendMessage
+            Resource: !GetAtt VerifyQueue.Arn
+            Condition:
+              ArnEquals: {'aws:SourceArn': !Sub 'arn:${AWS::Partition}:s3:::${BucketName}'}
+              StringEquals: {'aws:SourceAccount': !Ref 'AWS::AccountId'}
+  MediaBucket:
+    Type: AWS::S3::Bucket
+    DependsOn: UploadQueuePolicy
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Ref BucketName
+      VersioningConfiguration: {Status: Enabled}
+      OwnershipControls: {Rules: [{ObjectOwnership: BucketOwnerEnforced}]}
+      BucketEncryption: {ServerSideEncryptionConfiguration: [{ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}}]}
+      PublicAccessBlockConfiguration: {BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true}
+      CorsConfiguration:
+        CorsRules: [{AllowedOrigins: [!Ref WebOrigin], AllowedMethods: [POST], AllowedHeaders: ['*'], MaxAge: 300}]
+      NotificationConfiguration:
+        QueueConfigurations:
+          - Event: s3:ObjectCreated:*
+            Queue: !GetAtt VerifyQueue.Arn
+            Filter: {S3Key: {Rules: [{Name: prefix, Value: staging/}]}}
+  TransportPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref MediaBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Deny
+            Principal: '*'
+            Action: s3:*
+            Resource: [!Sub 'arn:${AWS::Partition}:s3:::${BucketName}', !Sub 'arn:${AWS::Partition}:s3:::${BucketName}/*']
+            Condition: {Bool: {'aws:SecureTransport': false}}
+  VerifierRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement: [{Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: sts:AssumeRole}]
+      Policies:
+        - PolicyName: cover-verification
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - {Effect: Allow, Action: s3:GetObjectVersion, Resource: !Sub 'arn:${AWS::Partition}:s3:::${BucketName}/staging/*'}
+              - {Effect: Allow, Action: s3:PutObject, Resource: !Sub 'arn:${AWS::Partition}:s3:::${BucketName}/verified/*'}
+              - {Effect: Allow, Action: [sqs:ReceiveMessage, sqs:DeleteMessage, sqs:GetQueueAttributes], Resource: !GetAtt VerifyQueue.Arn}
+              - {Effect: Allow, Action: sqs:SendMessage, Resource: !GetAtt ResultQueue.Arn}
+              - {Effect: Allow, Action: [logs:CreateLogGroup, logs:CreateLogStream, logs:PutLogEvents], Resource: !Sub 'arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/*'}
+  Verifier:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: nodejs22.x
+      Architectures: [x86_64]
+      Handler: index.handler
+      MemorySize: 1024
+      Timeout: 60
+      ReservedConcurrentExecutions: 2
+      Role: !GetAtt VerifierRole.Arn
+      Code: {S3Bucket: !Ref VerifierCodeBucket, S3Key: !Ref VerifierCodeKey}
+      Environment:
+        Variables: {S3_MEDIA_BUCKET: !Ref MediaBucket, MEDIA_RESULT_QUEUE_URL: !Ref ResultQueue}
+  VerifierEvents:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      EventSourceArn: !GetAtt VerifyQueue.Arn
+      FunctionName: !Ref Verifier
+      BatchSize: 2
+      FunctionResponseTypes: [ReportBatchItemFailures]
+  WorkerPermissions:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - {Effect: Allow, Action: [sqs:ReceiveMessage, sqs:DeleteMessage, sqs:ChangeMessageVisibility, sqs:GetQueueAttributes], Resource: !GetAtt ResultQueue.Arn}
+          - {Effect: Allow, Action: [s3:GetObjectVersion, s3:DeleteObjectVersion], Resource: !Sub 'arn:${AWS::Partition}:s3:::${BucketName}/staging/*'}
+          - {Effect: Allow, Action: s3:DeleteObject, Resource: !Sub 'arn:${AWS::Partition}:s3:::${BucketName}/verified/*'}
+          - {Effect: Allow, Action: s3:DeleteObjectVersion, Resource: !Sub 'arn:${AWS::Partition}:s3:::${BucketName}/verified/*'}
+          - Effect: Allow
+            Action: s3:ListBucketVersions
+            Resource: !Sub 'arn:${AWS::Partition}:s3:::${BucketName}'
+            Condition: {StringLike: {'s3:prefix': [staging/*, verified/*]}}
+          - {Effect: Allow, Action: sqs:SendMessage, Resource: !GetAtt VerifyQueue.Arn}
+  ApiUploadPermissions:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - {Effect: Allow, Action: s3:PutObject, Resource: !Sub 'arn:${AWS::Partition}:s3:::${BucketName}/staging/*'}
+  VerifyDlqAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions: [{Name: QueueName, Value: !GetAtt VerifyDlq.QueueName}]
+      Statistic: Maximum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+  ResultDlqAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions: [{Name: QueueName, Value: !GetAtt ResultDlq.QueueName}]
+      Statistic: Maximum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+Outputs:
+  Bucket: {Value: !Ref MediaBucket}
+  VerifyQueueUrl: {Value: !Ref VerifyQueue}
+  ResultQueueUrl: {Value: !Ref ResultQueue}
+  WorkerPolicyArn: {Value: !Ref WorkerPermissions}
+  UploadPolicyArn: {Value: !Ref ApiUploadPermissions}

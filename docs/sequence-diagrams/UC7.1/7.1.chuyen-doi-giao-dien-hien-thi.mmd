@@ -1,0 +1,125 @@
+sequenceDiagram
+  autonumber
+  actor User as Người dùng (Reader / Author)
+  participant Browser as Trình duyệt
+  participant Web as Next.js (ThemeSettings)
+  participant Edge as CloudFront + WAF
+  participant ALB as ALB
+  participant API as API (MeSettingsController)
+  participant Guard as MemberAuthGuard
+  participant Service as UserSettingsService
+  participant Repo as UserSettingsRepository
+  participant RDS as RDS PostgreSQL
+
+  Note over Browser,Web: Tải trang — chống nháy màu trước khi React hydrate
+  Browser->>Browser: themeBootstrap đọc localStorage["chikari-theme-v2"]<br/>(fallback "chikari-theme"), set data-theme + color-scheme
+  Browser->>Browser: readerBootstrap đọc "chikari-reader-settings",<br/>set --initial-reader-background/foreground
+
+  Web->>Web: readTheme() kiểm version=2, name allowlist, values hợp lệ,<br/>sai/không có thì dùng defaultTheme (Daylight, values=null)
+
+  alt Chưa đăng nhập
+    Web->>Browser: Áp theme local, mọi thay đổi chỉ ghi localStorage
+    Note over Web,Browser: Không gọi API, theme máy này không đồng bộ sang thiết bị khác
+  else Đã đăng nhập
+    Web->>Edge: GET /api/v1/me/settings<br/>Authorization: Bearer <accessToken>
+    Edge->>ALB: HTTPS + WAF
+    ALB->>API: Route tới ECS Fargate API
+    API->>Guard: canActivate(request)
+
+    alt Token thiếu/hết hạn hoặc phiên bị thu hồi
+      Guard-->>API: UnauthorizedException AUTH_401
+      API-->>Browser: 401 {code:"AUTH_401"}
+      Browser->>Browser: Giữ theme local, hiển thị "Sign in to sync"
+    else Phiên hợp lệ
+      Guard-->>API: {sub, role, generation}
+      API->>Service: getSettings(userId)
+      Service->>Repo: findProfileById(userId)
+      Repo->>RDS: SELECT status FROM users WHERE id=$1
+      alt User không tồn tại
+        Service-->>API: NotFoundException USER_404
+        API-->>Browser: 404 {code:"USER_404"}
+      else Tài khoản locked
+        Service-->>API: UnauthorizedException AUTH_401
+        API-->>Browser: 401 {code:"AUTH_401"}
+      else Hợp lệ
+        Service->>Repo: findSettingsByUserId(userId)
+        Repo->>RDS: SELECT reader, appearance, privacy, notifications,<br/>discovery, version FROM user_settings WHERE user_id=$1
+        alt Chưa có row settings
+          Service->>Repo: createDefaultSettings(userId)
+          Repo->>RDS: INSERT user_settings (default, version=1)
+        end
+        RDS-->>Repo: user_settings row
+        Repo-->>Service: UserSettingsRecord
+        Service-->>API: UserSettings {reader, appearance, privacy,<br/>notifications, discovery, version}
+        API-->>Browser: 200 {success:true, data:UserSettings, meta:{requestId}}
+        Browser->>Browser: applySiteTheme(appearance.site),<br/>ghi đè localStorage cache bằng bản server
+        Browser->>Browser: Lưu versionRef = UserSettings.version
+      end
+    end
+  end
+
+  Note over User,RDS: Người dùng đổi Theme toàn site
+  User->>Web: Chọn Light/Dark + preset hoặc Custom (5 slider)
+  Web->>Web: Dựng appearance.site {version:2, name, mode, values}<br/>validate cục bộ trước khi gửi
+  Web->>Browser: Áp dụng ngay (applySiteTheme) + ghi localStorage["chikari-theme-v2"]
+  Web->>Edge: PATCH /api/v1/me/settings<br/>{expectedVersion: versionRef,<br/>appearance:{site:{version:2, name, mode, values}}}
+  Edge->>ALB: HTTPS + WAF
+  ALB->>API: Route tới ECS Fargate API
+  API->>Guard: canActivate(request)
+  alt Token/phiên không hợp lệ
+    Guard-->>API: AUTH_401
+    API-->>Browser: 401 {code:"AUTH_401"}
+    Browser->>Browser: Theme đã áp local, báo chưa đồng bộ server
+  else Phiên hợp lệ
+    Guard-->>API: {sub, generation}
+    API->>Service: updateSettings(userId, patch)
+    Service->>Service: validateSettingsPatch(patch)<br/>whitelist key, site.version=2, name allowlist,<br/>mode light|dark, values null hoặc đúng 5 số
+    alt Payload không hợp lệ
+      Service-->>API: ValidationException VALIDATION_400
+      API-->>Browser: 400 {code:"VALIDATION_400", details:{field, code}}
+      Browser->>Browser: Giữ theme local, hiển thị lỗi cấu hình
+    else Payload hợp lệ
+      Service->>Repo: BEGIN, findProfileByIdForUpdate(userId)<br/>SELECT ... FROM users WHERE id=$1 FOR UPDATE
+      alt User không tồn tại
+        Service->>Repo: ROLLBACK
+        Service-->>API: USER_404
+        API-->>Browser: 404 {code:"USER_404"}
+      else Tài khoản locked
+        Service->>Repo: ROLLBACK
+        Service-->>API: AUTH_401
+        API-->>Browser: 401 {code:"AUTH_401"}
+      else Hợp lệ
+        Service->>Repo: findSettingsByUserIdForUpdate(userId)<br/>SELECT ... FOR UPDATE
+        Repo->>RDS: SELECT user_settings ... FOR UPDATE
+        RDS-->>Repo: settings row hoặc null
+        alt Chưa có settings
+          Service->>Repo: createDefaultSettings(client, userId)
+          Repo->>RDS: INSERT user_settings (version=1)
+        end
+        alt settings.version != expectedVersion
+          Service->>Repo: ROLLBACK
+          Service-->>API: ConflictException VERSION_409
+          API-->>Browser: 409 {code:"VERSION_409"}<br/>(không auto-retry, không ghi đè)
+          Browser->>Browser: Gọi lại GET /me/settings, hiển thị theme server
+        else Version khớp
+          Service->>Service: Merge appearance.site mới với appearance.profile hiện có
+          Service->>Repo: UPDATE user_settings<br/>SET appearance=$appearance, version=version+1,<br/>updated_at=now() WHERE user_id=$id
+          Repo->>RDS: COMMIT
+          Repo-->>Service: UserSettingsRecord mới
+          Service-->>API: UserSettings (version mới)
+          API->>API: X-Request-ID, Cache-Control: no-store
+          API-->>Browser: 200 {success:true, data:UserSettings, meta:{requestId}}
+          Browser->>Browser: versionRef = data.version,<br/>giữ theme đang hiển thị
+        end
+      end
+    end
+  end
+
+  Note over User,Browser: Reader settings — chỉ cục bộ trên trình duyệt
+  User->>Web: Mở Reader settings trong chương
+  Web->>Browser: Đọc localStorage["chikari-reader-settings"]<br/>hoặc default an toàn
+  User->>Web: Đổi nền (Paper/Sepia/Night), màu chữ, font,<br/>cỡ chữ, line-height, strip width, continuous scroll
+  Web->>Web: Validate font/size/line-height/khoảng cách/hex color,<br/>background ảnh, speech, fullscreen, pin là tạm, không lưu DB
+  Web->>Browser: Áp CSS variables ngay vào container đọc
+  Web->>Browser: localStorage.setItem("chikari-reader-settings", JSON.stringify(settings))
+  Note over Web,RDS: Không gọi PATCH /me/settings cho reader<br/>(DATABASE.md:240 — chưa đồng bộ DB)

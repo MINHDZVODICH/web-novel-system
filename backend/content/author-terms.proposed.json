@@ -1,0 +1,11 @@
+{
+  "approved": false,
+  "version": 1,
+  "blocks": [
+    {"tag":"h1","text":"Author terms"},
+    {"tag":"p","text":"Follow the community rules and upload only material you have permission to publish."},
+    {"tag":"p","text":"Describe your novel accurately and select the appropriate content rating and warnings."},
+    {"tag":"p","text":"Draft novels are private. Publishing content makes its published version available to readers."},
+    {"tag":"p","text":"Author restrictions prevent creating new novels and editing existing novels and chapters. Account access may be restricted separately."}
+  ]
+}

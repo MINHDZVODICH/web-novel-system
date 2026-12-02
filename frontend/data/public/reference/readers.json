@@ -1,0 +1,4960 @@
+{
+  "comic:the-boxer:1": {
+    "medium": "comic",
+    "slug": "the-boxer",
+    "seriesTitle": "The Boxer",
+    "title": "Episode 1",
+    "number": 1,
+    "prev": null,
+    "next": 2,
+    "latest": 123,
+    "pages": [
+      "/assets/public/series-278-ch-1-000.webp",
+      "/assets/public/series-278-ch-1-001.webp",
+      "/assets/public/series-278-ch-1-002.webp",
+      "/assets/public/series-278-ch-1-003.webp",
+      "/assets/public/series-278-ch-1-004.webp",
+      "/assets/public/series-278-ch-1-005.webp",
+      "/assets/public/series-278-ch-1-006.webp",
+      "/assets/public/series-278-ch-1-007.webp",
+      "/assets/public/series-278-ch-1-008.webp",
+      "/assets/public/series-278-ch-1-009.webp",
+      "/assets/public/series-278-ch-1-010.webp",
+      "/assets/public/series-278-ch-1-011.webp"
+    ],
+    "pageCount": 106,
+    "preview": true,
+    "comments": [
+      {
+        "id": 4095474,
+        "author": {
+          "username": "Buymytamales",
+          "avatar": "/assets/public/avatars-32975-6eb5ac3d430e5f50.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 135,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "Warmed Up",
+              "group": "streak",
+              "icon": "Flame"
+            }
+          ]
+        },
+        "body": "I'm so excited for this a friend of mine recommended it so here I am",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "I'm so excited for this a friend of mine recommended it so here I am"
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "attrs": {
+                "alt": "Subaru Re Zero Subaru Natsuki",
+                "src": ""
+              }
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-16T12:22:22.001662+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4064883,
+        "author": {
+          "username": "empyreans",
+          "avatar": "/assets/public/avatars-48184-6972a7ef76e8d525.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "'Lora', Georgia, serif",
+          "reputation": 702,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Warmed Up",
+              "group": "streak",
+              "icon": "Flame"
+            },
+            {
+              "label": "Notable",
+              "group": "karma",
+              "icon": "Medal"
+            }
+          ]
+        },
+        "body": "[spoiler]",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Never did i think that j at the start would become such an influence in the end",
+                  "marks": [
+                    {
+                      "type": "spoiler"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-14T19:02:31.132585+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4042723,
+        "author": {
+          "username": "theADHDloner",
+          "avatar": "/assets/public/avatars-177-5f267fd0b31513f3.webp",
+          "color": "#a855f7",
+          "colors": [],
+          "angle": 60,
+          "font": "'Zilla Slab', Rockwell, serif",
+          "reputation": 7192,
+          "followers": null,
+          "following": null,
+          "secondsRead": 819925,
+          "badges": [
+            {
+              "label": "Early Adopter",
+              "group": "stored",
+              "icon": "Astrolabe"
+            },
+            {
+              "label": "Unbroken",
+              "group": "streak",
+              "icon": "Staryu"
+            },
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            }
+          ]
+        },
+        "body": "first-time reader\n\na new journey begins...",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "first-time reader"
+                }
+              ]
+            },
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "a new journey begins..."
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-13T15:45:50.846221+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4006162,
+        "author": {
+          "username": "EREN_YEAGER",
+          "avatar": "/assets/public/avatars-523-2f644a6515354738.webp",
+          "color": "#00ff00",
+          "colors": [],
+          "angle": 120,
+          "font": "'Baloo 2', system-ui, sans-serif",
+          "reputation": 5294,
+          "followers": null,
+          "following": null,
+          "secondsRead": 463104,
+          "badges": [
+            {
+              "label": "Relentless",
+              "group": "streak",
+              "icon": "FireSilhouette"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            },
+            {
+              "label": "Manhwa Specialist",
+              "group": "specialist",
+              "icon": "BookMarked"
+            },
+            {
+              "label": "Trusted",
+              "group": "karma",
+              "icon": "RainbowStar"
+            },
+            {
+              "label": "Popular",
+              "group": "popular",
+              "icon": "Users"
+            }
+          ]
+        },
+        "body": "Okay so many people were taking about this Manhwa and also it got adaptation so here I'm let's give it a try.",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Okay so many people were taking about this Manhwa and also it got adaptation so here I'm let's give it a try."
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-11T12:39:34.427615+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3983635,
+        "author": {
+          "username": "Tao1st",
+          "avatar": "/assets/public/avatars-34564-861ca04b7670304d.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 49,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Manhwa Specialist",
+              "group": "specialist",
+              "icon": "BookMarked"
+            },
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "Relentless",
+              "group": "streak",
+              "icon": "FireSilhouette"
+            }
+          ]
+        },
+        "body": "Let's see if it lives up to the hype ig",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Let's see if it lives up to the hype ig"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-10T06:34:18.696455+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3971156,
+        "author": {
+          "username": "ThievingHeaven",
+          "avatar": "/assets/public/avatars-50-009b02070d81d2b5.webp",
+          "color": "#d357fe",
+          "colors": [
+            "#facc15",
+            "#f5f5f5",
+            "#facc15",
+            "#fb923c"
+          ],
+          "angle": 360,
+          "font": "'UnifrakturCook', 'Times New Roman', serif",
+          "reputation": 17229,
+          "followers": null,
+          "following": null,
+          "secondsRead": 1010756,
+          "badges": []
+        },
+        "body": "ok lets reread it",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "ok lets reread it"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-09T15:07:07.572961+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3961530,
+        "author": {
+          "username": "CrazyReader",
+          "avatar": "/assets/public/avatars-24910-05e5b57471386fe3.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 282,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "On a Roll",
+              "group": "streak",
+              "icon": "FallingBlob"
+            }
+          ]
+        },
+        "body": "I have heard so much about this manwa ...let's goo ..looks promising 🤞🏻",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "I have heard so much about this manwa ...let's goo ..looks promising 🤞🏻"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-09T05:08:03.632263+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3797597,
+        "author": {
+          "username": "Zuna",
+          "avatar": "",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 66,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Manhwa Specialist",
+              "group": "specialist",
+              "icon": "BookMarked"
+            },
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            }
+          ]
+        },
+        "body": "Looks so cool",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Looks so cool "
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 2,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-30T13:54:45.213982+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3674364,
+        "author": {
+          "username": "𐎾亗TheNameless亗𐎿",
+          "avatar": "/assets/public/avatars-67-7d07e6f2bfa836b0.webp",
+          "color": "#f5f5f5",
+          "colors": [
+            "#252628",
+            "#f5f5f5",
+            "#f5f5f5",
+            "#1a1a1a"
+          ],
+          "angle": 101,
+          "font": "'Permanent Marker', Impact, sans-serif",
+          "reputation": 31057,
+          "followers": null,
+          "following": null,
+          "secondsRead": 489388,
+          "badges": [
+            {
+              "label": "Staff",
+              "group": "role",
+              "icon": "Shield"
+            },
+            {
+              "label": "Early Adopter",
+              "group": "stored",
+              "icon": "Astrolabe"
+            },
+            {
+              "label": "Legendary",
+              "group": "karma",
+              "icon": "WarlordHelmet"
+            },
+            {
+              "label": "Oracle",
+              "group": "chatter",
+              "icon": "BrassEye"
+            },
+            {
+              "label": "On a Roll",
+              "group": "streak",
+              "icon": "FallingBlob"
+            }
+          ]
+        },
+        "body": "White and black duo :baby_think:",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "White and black duo "
+                },
+                {
+                  "type": "customEmoji",
+                  "attrs": {
+                    "id": 73
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 3,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-24T02:21:12.999981+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3555175,
+        "author": {
+          "username": "ydk_eman",
+          "avatar": "/assets/public/avatars-42085-4e564d0df792fe10.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 54,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": []
+        },
+        "body": "ts shit trash as fuck asf",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "ts shit trash as fuck asf"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": -11,
+        "replyCount": 2,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-17T13:25:20.967090+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3991519,
+        "author": {
+          "username": "Reviathan",
+          "avatar": "/assets/public/avatars-33241-08d72e4c28bbc913.webp",
+          "color": "#f5f5f5",
+          "colors": [
+            "#0000ff",
+            "#38bdf8"
+          ],
+          "angle": 360,
+          "font": "'UnifrakturCook', 'Times New Roman', serif",
+          "reputation": 22894,
+          "followers": null,
+          "following": null,
+          "secondsRead": 528321,
+          "badges": [
+            {
+              "label": "Influencer",
+              "group": "popular",
+              "icon": "Megaphone"
+            },
+            {
+              "label": "Unbroken",
+              "group": "streak",
+              "icon": "Staryu"
+            },
+            {
+              "label": "Oracle",
+              "group": "chatter",
+              "icon": "BrassEye"
+            },
+            {
+              "label": "Distinguished",
+              "group": "karma",
+              "icon": "StarSwirl"
+            },
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            }
+          ]
+        },
+        "body": "W ragebait",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "W ragebait "
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-10T15:40:48.859186+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3573488,
+        "author": {
+          "username": "Kgaugelo",
+          "avatar": "",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 4,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": []
+        },
+        "body": "Shut the fuck up, I doubt u can write any better of a story, and fix ur Grammer gng",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Shut the fuck up, I doubt u can write any better of a story, and fix ur Grammer gng "
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 4,
+        "replyCount": 1,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-18T17:35:42.166392+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4081257,
+        "author": {
+          "username": "ydk_eman",
+          "avatar": "/assets/public/avatars-42085-4e564d0df792fe10.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 54,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": []
+        },
+        "body": "this might gen be the most clear satire post oat",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "this might gen be the most clear satire post oat"
+                }
+              ]
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-15T17:11:09.166437+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3025598,
+        "author": {
+          "username": "aetherionel",
+          "avatar": "/assets/public/avatars-638-971589b1f31acf6a.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 653,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Notable",
+              "group": "karma",
+              "icon": "Medal"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            }
+          ]
+        },
+        "body": "reading for the first time. lookin good so far",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "reading for the first time. lookin good so far"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 3,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-08-20T07:22:41.429856+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      }
+    ]
+  },
+  "novel:lord-of-the-mysteries:1": {
+    "medium": "novel",
+    "slug": "lord-of-the-mysteries",
+    "seriesTitle": "Lord of the Mysteries",
+    "title": "Chapter 1 - Crimson",
+    "number": 1,
+    "prev": null,
+    "next": 2,
+    "latest": 1432,
+    "pages": [],
+    "pageCount": 0,
+    "preview": true,
+    "paragraphs": [
+      "The room was quiet when he opened the notebook. A few lines of ink, a folded map, and the light from the window were all he had to guide him.",
+      "The quiet room slowly took shape around him. Outside the window, the last light of evening rested on the rooftops, and the city was beginning to settle into its familiar rhythm.",
+      "He paused at the desk and listened. Somewhere beyond the closed door, a clock marked the passing seconds. The sound was ordinary, but it gave him something steady to hold on to.",
+      "There was a notebook on the table. He turned a page, ran his fingers along its edge, and tried to decide what to do next. The answer would have to wait until morning.",
+      "For now, there was only the room, the fading light, and the sense that a new story was about to begin.",
+      "Beyond the glass, a narrow street curved away between the old houses. Lamps appeared one by one along its edges. He watched their reflections move across the window and wondered how far the road would take him.",
+      "He had spent the afternoon looking for a familiar name. Now, with the notebook open before him, the question seemed less urgent. There would be time to ask the right people, to study the map, and to make a careful choice.",
+      "A soft knock sounded at the door. He closed the cover and stood up, leaving the map where the morning light would find it. Whatever waited outside, he would meet it with a clearer mind.",
+      "The hallway was cooler than the room. He followed the sound of voices toward the stairs, counting each step without thinking. At the landing, someone had placed a small pot of flowers beside the railing.",
+      "For a moment he stopped to look at them. Their ordinary shape and color made the unfamiliar house feel a little more welcoming. He took a breath, turned the corner, and continued downstairs."
+    ],
+    "comments": [
+      {
+        "id": 4056235,
+        "author": {
+          "username": "Astorvane",
+          "avatar": "/assets/public/avatars-29696-6117fe9e214308ae.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 20,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": []
+        },
+        "body": "it's been a while but am back and amma pause everything else just for a re read of this master piece",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "it's been a while but am back and amma pause everything else just for a re read of this master piece "
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-14T11:16:12.771366+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4049148,
+        "author": {
+          "username": "TheOneLuffy21",
+          "avatar": "/assets/public/avatars-33377-b7d4bb78c0c7ab4a.webp",
+          "color": "#f5f5f5",
+          "colors": [
+            "#000000",
+            "#ffffff",
+            "#000000"
+          ],
+          "angle": 360,
+          "font": "'Permanent Marker', Impact, sans-serif",
+          "reputation": 14763,
+          "followers": null,
+          "following": null,
+          "secondsRead": 220868,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            }
+          ]
+        },
+        "body": "join me in the slander",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "mention",
+                  "attrs": {
+                    "label": "ABYSS_MONARCH",
+                    "id": 143
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " join me in the slander"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 2,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-14T01:23:09.744023+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4050670,
+        "author": {
+          "username": "Aayush1",
+          "avatar": "",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 26,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": []
+        },
+        "body": "Klein bumetti😭✌🏻",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Klein bumetti😭✌🏻"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-14T03:17:20.794803+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4050657,
+        "author": {
+          "username": "ABYSS_MONARCH",
+          "avatar": "/assets/public/avatars-143-062f65c33ca2c874.webp",
+          "color": "#450000",
+          "colors": [
+            "#f5f5f5",
+            "#660000",
+            "#f5f5f5",
+            "#f5f5f5"
+          ],
+          "angle": 360,
+          "font": "'Dancing Script', cursive",
+          "reputation": 26418,
+          "followers": null,
+          "following": null,
+          "secondsRead": 186008,
+          "badges": [
+            {
+              "label": "Early Adopter",
+              "group": "stored",
+              "icon": "Astrolabe"
+            },
+            {
+              "label": "Legendary",
+              "group": "karma",
+              "icon": "WarlordHelmet"
+            },
+            {
+              "label": "Archivist",
+              "group": "chatter",
+              "icon": "GearHammer"
+            },
+            {
+              "label": "Influencer",
+              "group": "popular",
+              "icon": "Megaphone"
+            },
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            }
+          ]
+        },
+        "body": "",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "image",
+              "attrs": {
+                "alt": "LeBron James and Anthony Davis Dap Up",
+                "src": ""
+              }
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-14T03:16:30.641470+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4049046,
+        "author": {
+          "username": "TheOneLuffy21",
+          "avatar": "/assets/public/avatars-33377-b7d4bb78c0c7ab4a.webp",
+          "color": "#f5f5f5",
+          "colors": [
+            "#000000",
+            "#ffffff",
+            "#000000"
+          ],
+          "angle": 360,
+          "font": "'Permanent Marker', Impact, sans-serif",
+          "reputation": 14763,
+          "followers": null,
+          "following": null,
+          "secondsRead": 220868,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            }
+          ]
+        },
+        "body": "Starting the journey of \nMID",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Starting the journey of "
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "MID"
+                }
+              ],
+              "attrs": {
+                "level": 1
+              }
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-14T01:13:10.347444+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4032039,
+        "author": {
+          "username": "autumnwinterpandora",
+          "avatar": "",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 540,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Notable",
+              "group": "karma",
+              "icon": "Medal"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            }
+          ]
+        },
+        "body": "The last time I read this, before Lotm had ended, I got to around chapter 30.\n\nI don't remember much except for the early parts of the story since I only read Lotm when I was half-asleep, but I'm still very excited to see what I missed since last time I read it.",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The last time I read this, before Lotm had ended, I got to around chapter 30."
+                }
+              ]
+            },
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "I don't remember much except for the early parts of the story since I only read Lotm when I was half-asleep, but I'm still very excited to see what I missed since last time I read it."
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-12T18:44:24.876409+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4021236,
+        "author": {
+          "username": "ThievingHeaven",
+          "avatar": "/assets/public/avatars-50-009b02070d81d2b5.webp",
+          "color": "#d357fe",
+          "colors": [
+            "#facc15",
+            "#f5f5f5",
+            "#facc15",
+            "#fb923c"
+          ],
+          "angle": 360,
+          "font": "'UnifrakturCook', 'Times New Roman', serif",
+          "reputation": 17229,
+          "followers": null,
+          "following": null,
+          "secondsRead": 1010756,
+          "badges": []
+        },
+        "body": "ok now lets reread this shii again",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "ok now lets reread this shii again"
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "attrs": {
+                "alt": "Lotm Lord Of The Mysteries",
+                "src": ""
+              }
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 1,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-12T06:18:42.256738+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4049043,
+        "author": {
+          "username": "TheOneLuffy21",
+          "avatar": "/assets/public/avatars-33377-b7d4bb78c0c7ab4a.webp",
+          "color": "#f5f5f5",
+          "colors": [
+            "#000000",
+            "#ffffff",
+            "#000000"
+          ],
+          "angle": 360,
+          "font": "'Permanent Marker', Impact, sans-serif",
+          "reputation": 14763,
+          "followers": null,
+          "following": null,
+          "secondsRead": 220868,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            }
+          ]
+        },
+        "body": "Bum",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": " Bum"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-14T01:12:54.171202+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3983517,
+        "author": {
+          "username": "faysalmohammed418",
+          "avatar": "",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 0,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": []
+        },
+        "body": "I have finally decided to read lotm hope it does not disappoint",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "I have finally decided to read lotm hope it does not disappoint "
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-10T06:28:55.246790+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3980579,
+        "author": {
+          "username": "Roochel",
+          "avatar": "/assets/public/avatars-24730-e0e76f0d6e20a2f6.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 55,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "Unbroken",
+              "group": "streak",
+              "icon": "Staryu"
+            }
+          ]
+        },
+        "body": "10/10//2026, i heard this is peak, gonna start the journey today after reading SS",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "10/10//2026, i heard this is peak, gonna start the journey today after reading SS"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-10T03:41:58.218792+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3957737,
+        "author": {
+          "username": "SchezwanRice",
+          "avatar": "/assets/public/avatars-168-bc6b23ad34c4a680.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 2070,
+          "followers": null,
+          "following": null,
+          "secondsRead": 20298,
+          "badges": [
+            {
+              "label": "Early Adopter",
+              "group": "stored",
+              "icon": "Astrolabe"
+            },
+            {
+              "label": "Respected",
+              "group": "karma",
+              "icon": "Riposte"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            },
+            {
+              "label": "Popular",
+              "group": "popular",
+              "icon": "Users"
+            }
+          ]
+        },
+        "body": "Finally started reading this peak....",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Finally started reading this peak...."
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-08T20:49:25.189697+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3948649,
+        "author": {
+          "username": "Duck_Monarch",
+          "avatar": "/assets/public/avatars-30328-6e1e74cd5b2d3337.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 2445,
+          "followers": null,
+          "following": null,
+          "secondsRead": 242208,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "Respected",
+              "group": "karma",
+              "icon": "Riposte"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            },
+            {
+              "label": "Popular",
+              "group": "popular",
+              "icon": "Users"
+            }
+          ]
+        },
+        "body": "First time reading this novel\nI'm hyped \nGanna enjoy every line of it",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "First time reading this novel"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "I'm hyped "
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ganna enjoy every line of it"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-08T12:11:30.257734+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3933993,
+        "author": {
+          "username": "Alie",
+          "avatar": "",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 10,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": []
+        },
+        "body": "Rereading this the third or maybe fourth time after I dropped RI\nWish I could wipe everything from my mind every time I re-read",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Rereading this the third or maybe fourth time after I dropped RI"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Wish I could wipe everything from my mind every time I re-read"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-07T11:04:37.947803+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3922639,
+        "author": {
+          "username": "beatoler",
+          "avatar": "/assets/public/avatars-27141-98b6278f4084572b.webp",
+          "color": "#ffe16b",
+          "colors": [],
+          "angle": 90,
+          "font": "'Dancing Script', cursive",
+          "reputation": 7162,
+          "followers": null,
+          "following": null,
+          "secondsRead": 290617,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "Warmed Up",
+              "group": "streak",
+              "icon": "Flame"
+            },
+            {
+              "label": "Trusted",
+              "group": "karma",
+              "icon": "RainbowStar"
+            },
+            {
+              "label": "Conversationalist",
+              "group": "chatter",
+              "icon": "Talk"
+            },
+            {
+              "label": "Popular",
+              "group": "popular",
+              "icon": "Users"
+            }
+          ]
+        },
+        "body": "Time to reread the damn masterpiece and best webnovel in the world",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Time to reread the damn masterpiece and best webnovel in the world"
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "attrs": {
+                "alt": "Klein Moretti: Lord of the Mysteries Dark Visions",
+                "src": ""
+              }
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 2,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-06T16:38:58.672384+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3978746,
+        "author": {
+          "username": "Madpussy",
+          "avatar": "/assets/public/avatars-16159-26e0d00a3020ac78.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "'JetBrains Mono', ui-monospace, monospace",
+          "reputation": 5584,
+          "followers": null,
+          "following": null,
+          "secondsRead": 73804,
+          "badges": []
+        },
+        "body": "Because COTE isn’t included btw. .",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Because COTE isn’t included btw. ."
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-10T00:04:44.971736+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3934002,
+        "author": {
+          "username": "Alie",
+          "avatar": "",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 10,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": []
+        },
+        "body": "",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "image",
+              "attrs": {
+                "alt": "Breaking Bad: You're Goddamn Right",
+                "src": ""
+              }
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-07T11:05:13.138657+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3897550,
+        "author": {
+          "username": "Godswill",
+          "avatar": "",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 2,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": []
+        },
+        "body": "Damm I can't with light novel",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Damm I can't with light novel"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-05T06:14:48.883534+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3811569,
+        "author": {
+          "username": "Public_Enemy",
+          "avatar": "/assets/public/avatars-37824-07ee5773a6dce624.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "'JetBrains Mono', ui-monospace, monospace",
+          "reputation": 2166,
+          "followers": null,
+          "following": null,
+          "secondsRead": 2335287,
+          "badges": [
+            {
+              "label": "Bibliophile",
+              "group": "readtime",
+              "icon": "TiedScroll"
+            },
+            {
+              "label": "Unbroken",
+              "group": "streak",
+              "icon": "Staryu"
+            },
+            {
+              "label": "Respected",
+              "group": "karma",
+              "icon": "Riposte"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            }
+          ]
+        },
+        "body": "",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "image",
+              "attrs": {
+                "alt": "",
+                "src": "/assets/public/uploads-37824-184c7713b108c119.webp"
+              }
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "title": "",
+        "score": 2,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-01T08:56:29.788232+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3768694,
+        "author": {
+          "username": "Blackscythe",
+          "avatar": "/assets/public/avatars-14060-809109adbbc7b263.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 49,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            }
+          ]
+        },
+        "body": "Time to Reread this masterpiece",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Time to Reread this masterpiece "
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-28T21:20:26.646736+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3711917,
+        "author": {
+          "username": "Vectar78",
+          "avatar": "/assets/public/avatars-14970-2f615d8fe16aae85.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 479,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            }
+          ]
+        },
+        "body": "Here we go, taking a break from SS a bit",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Here we go, taking a break from SS a bit"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-25T20:42:38.216196+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3673057,
+        "author": {
+          "username": "Hazfaffal",
+          "avatar": "/assets/public/avatars-26035-c1618f4a7433f279.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 791,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "Notable",
+              "group": "karma",
+              "icon": "Medal"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            }
+          ]
+        },
+        "body": "third novel after SS and tbate, dont know a thing about it, hope its good",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "third novel after SS and tbate, dont know a thing about it, hope its good"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 1,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-23T23:52:33.689349+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3688678,
+        "author": {
+          "username": "Public_Enemy",
+          "avatar": "/assets/public/avatars-37824-07ee5773a6dce624.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "'JetBrains Mono', ui-monospace, monospace",
+          "reputation": 2166,
+          "followers": null,
+          "following": null,
+          "secondsRead": 2335287,
+          "badges": [
+            {
+              "label": "Bibliophile",
+              "group": "readtime",
+              "icon": "TiedScroll"
+            },
+            {
+              "label": "Unbroken",
+              "group": "streak",
+              "icon": "Staryu"
+            },
+            {
+              "label": "Respected",
+              "group": "karma",
+              "icon": "Riposte"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            }
+          ]
+        },
+        "body": "",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "image",
+              "attrs": {
+                "alt": "Kaz Brekker: Hope Is Dangerous",
+                "src": ""
+              }
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 2,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-24T17:52:18.390325+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3689765,
+        "author": {
+          "username": "Hazfaffal",
+          "avatar": "/assets/public/avatars-26035-c1618f4a7433f279.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 791,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "Notable",
+              "group": "karma",
+              "icon": "Medal"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            }
+          ]
+        },
+        "body": "its ok for now",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "its ok for now"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-24T18:37:09.179867+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3840809,
+        "author": {
+          "username": "The_Unknownn",
+          "avatar": "/assets/public/avatars-8676-bf58fdd85acb689a.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 987,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "Notable",
+              "group": "karma",
+              "icon": "Medal"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            }
+          ]
+        },
+        "body": "Grisha verse",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Grisha verse"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-02T16:14:02.996948+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3655646,
+        "author": {
+          "username": "Puaka",
+          "avatar": "",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 0,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": []
+        },
+        "body": "Reread after novelpub gone 😭😭",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Reread after novelpub gone 😭😭"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-23T04:04:34.931898+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3618920,
+        "author": {
+          "username": "ThiefofTime",
+          "avatar": "/assets/public/avatars-189-4c40b3a6e1265e1a.webp",
+          "color": "#56a2d2",
+          "colors": [
+            "#c0c6ce",
+            "#b61b1b",
+            "#2a3d9d"
+          ],
+          "angle": 86,
+          "font": "'Cinzel', Georgia, serif",
+          "reputation": 14157,
+          "followers": null,
+          "following": null,
+          "secondsRead": 179582,
+          "badges": [
+            {
+              "label": "Renowned",
+              "group": "karma",
+              "icon": "CutDiamond"
+            },
+            {
+              "label": "Loremaster",
+              "group": "chatter",
+              "icon": "GiftOfKnowledge"
+            },
+            {
+              "label": "Popular",
+              "group": "popular",
+              "icon": "Users"
+            },
+            {
+              "label": "Early Adopter",
+              "group": "stored",
+              "icon": "Astrolabe"
+            }
+          ]
+        },
+        "body": "chap 1 end, reread 4",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "chap 1 end, reread 4"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-21T07:50:38.817746+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3618007,
+        "author": {
+          "username": "Reverend_Baph_Insanity",
+          "avatar": "/assets/public/avatars-28548-ef77dc1d9babd02c.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "'Lora', Georgia, serif",
+          "reputation": 1624,
+          "followers": null,
+          "following": null,
+          "secondsRead": 510321,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "Relentless",
+              "group": "streak",
+              "icon": "FireSilhouette"
+            },
+            {
+              "label": "Respected",
+              "group": "karma",
+              "icon": "Riposte"
+            },
+            {
+              "label": "Conversationalist",
+              "group": "chatter",
+              "icon": "Talk"
+            }
+          ]
+        },
+        "body": "Yep Im back",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Yep Im back"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-21T06:09:40.421542+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3523354,
+        "author": {
+          "username": "SoulStone",
+          "avatar": "/assets/public/avatars-26482-dd5ad65f6648c4da.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 84,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            }
+          ]
+        },
+        "body": "After catching up with Weapon of Mass Destruction and almost up with SS, here I am. Had this novel in mind for years.",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "After catching up with Weapon of Mass Destruction and almost up with SS, here I am. Had this novel in mind for years."
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-15T15:05:26.599928+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      }
+    ]
+  },
+  "comic:the-boxer:2": {
+    "medium": "comic",
+    "slug": "the-boxer",
+    "seriesTitle": "The Boxer",
+    "title": "Episode 2",
+    "number": 2,
+    "prev": 1,
+    "next": null,
+    "latest": 123,
+    "pages": [
+      "/assets/public/series-278-ch-2-000.webp",
+      "/assets/public/series-278-ch-2-001.webp",
+      "/assets/public/series-278-ch-2-002.webp",
+      "/assets/public/series-278-ch-2-003.webp",
+      "/assets/public/series-278-ch-2-004.webp",
+      "/assets/public/series-278-ch-2-005.webp",
+      "/assets/public/series-278-ch-2-006.webp",
+      "/assets/public/series-278-ch-2-007.webp",
+      "/assets/public/series-278-ch-2-008.webp",
+      "/assets/public/series-278-ch-2-009.webp",
+      "/assets/public/series-278-ch-2-010.webp",
+      "/assets/public/series-278-ch-2-011.webp"
+    ],
+    "pageCount": 61,
+    "preview": true,
+    "comments": [
+      {
+        "id": 4095474,
+        "author": {
+          "username": "Buymytamales",
+          "avatar": "/assets/public/avatars-32975-6eb5ac3d430e5f50.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 135,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "Warmed Up",
+              "group": "streak",
+              "icon": "Flame"
+            }
+          ]
+        },
+        "body": "I'm so excited for this a friend of mine recommended it so here I am",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "I'm so excited for this a friend of mine recommended it so here I am"
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "attrs": {
+                "alt": "Subaru Re Zero Subaru Natsuki",
+                "src": ""
+              }
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-16T12:22:22.001662+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4064883,
+        "author": {
+          "username": "empyreans",
+          "avatar": "/assets/public/avatars-48184-6972a7ef76e8d525.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "'Lora', Georgia, serif",
+          "reputation": 702,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Warmed Up",
+              "group": "streak",
+              "icon": "Flame"
+            },
+            {
+              "label": "Notable",
+              "group": "karma",
+              "icon": "Medal"
+            }
+          ]
+        },
+        "body": "[spoiler]",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Never did i think that j at the start would become such an influence in the end",
+                  "marks": [
+                    {
+                      "type": "spoiler"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-14T19:02:31.132585+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4042723,
+        "author": {
+          "username": "theADHDloner",
+          "avatar": "/assets/public/avatars-177-5f267fd0b31513f3.webp",
+          "color": "#a855f7",
+          "colors": [],
+          "angle": 60,
+          "font": "'Zilla Slab', Rockwell, serif",
+          "reputation": 7192,
+          "followers": null,
+          "following": null,
+          "secondsRead": 819925,
+          "badges": [
+            {
+              "label": "Early Adopter",
+              "group": "stored",
+              "icon": "Astrolabe"
+            },
+            {
+              "label": "Unbroken",
+              "group": "streak",
+              "icon": "Staryu"
+            },
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            }
+          ]
+        },
+        "body": "first-time reader\n\na new journey begins...",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "first-time reader"
+                }
+              ]
+            },
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "a new journey begins..."
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-13T15:45:50.846221+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4006162,
+        "author": {
+          "username": "EREN_YEAGER",
+          "avatar": "/assets/public/avatars-523-2f644a6515354738.webp",
+          "color": "#00ff00",
+          "colors": [],
+          "angle": 120,
+          "font": "'Baloo 2', system-ui, sans-serif",
+          "reputation": 5294,
+          "followers": null,
+          "following": null,
+          "secondsRead": 463104,
+          "badges": [
+            {
+              "label": "Relentless",
+              "group": "streak",
+              "icon": "FireSilhouette"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            },
+            {
+              "label": "Manhwa Specialist",
+              "group": "specialist",
+              "icon": "BookMarked"
+            },
+            {
+              "label": "Trusted",
+              "group": "karma",
+              "icon": "RainbowStar"
+            },
+            {
+              "label": "Popular",
+              "group": "popular",
+              "icon": "Users"
+            }
+          ]
+        },
+        "body": "Okay so many people were taking about this Manhwa and also it got adaptation so here I'm let's give it a try.",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Okay so many people were taking about this Manhwa and also it got adaptation so here I'm let's give it a try."
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-11T12:39:34.427615+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3983635,
+        "author": {
+          "username": "Tao1st",
+          "avatar": "/assets/public/avatars-34564-861ca04b7670304d.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 49,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Manhwa Specialist",
+              "group": "specialist",
+              "icon": "BookMarked"
+            },
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "Relentless",
+              "group": "streak",
+              "icon": "FireSilhouette"
+            }
+          ]
+        },
+        "body": "Let's see if it lives up to the hype ig",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Let's see if it lives up to the hype ig"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-10T06:34:18.696455+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3971156,
+        "author": {
+          "username": "ThievingHeaven",
+          "avatar": "/assets/public/avatars-50-009b02070d81d2b5.webp",
+          "color": "#d357fe",
+          "colors": [
+            "#facc15",
+            "#f5f5f5",
+            "#facc15",
+            "#fb923c"
+          ],
+          "angle": 360,
+          "font": "'UnifrakturCook', 'Times New Roman', serif",
+          "reputation": 17229,
+          "followers": null,
+          "following": null,
+          "secondsRead": 1010756,
+          "badges": []
+        },
+        "body": "ok lets reread it",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "ok lets reread it"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-09T15:07:07.572961+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3961530,
+        "author": {
+          "username": "CrazyReader",
+          "avatar": "/assets/public/avatars-24910-05e5b57471386fe3.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 282,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "On a Roll",
+              "group": "streak",
+              "icon": "FallingBlob"
+            }
+          ]
+        },
+        "body": "I have heard so much about this manwa ...let's goo ..looks promising 🤞🏻",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "I have heard so much about this manwa ...let's goo ..looks promising 🤞🏻"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-09T05:08:03.632263+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3797597,
+        "author": {
+          "username": "Zuna",
+          "avatar": "",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 66,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Manhwa Specialist",
+              "group": "specialist",
+              "icon": "BookMarked"
+            },
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            }
+          ]
+        },
+        "body": "Looks so cool",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Looks so cool "
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 2,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-30T13:54:45.213982+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3674364,
+        "author": {
+          "username": "𐎾亗TheNameless亗𐎿",
+          "avatar": "/assets/public/avatars-67-7d07e6f2bfa836b0.webp",
+          "color": "#f5f5f5",
+          "colors": [
+            "#252628",
+            "#f5f5f5",
+            "#f5f5f5",
+            "#1a1a1a"
+          ],
+          "angle": 101,
+          "font": "'Permanent Marker', Impact, sans-serif",
+          "reputation": 31057,
+          "followers": null,
+          "following": null,
+          "secondsRead": 489388,
+          "badges": [
+            {
+              "label": "Staff",
+              "group": "role",
+              "icon": "Shield"
+            },
+            {
+              "label": "Early Adopter",
+              "group": "stored",
+              "icon": "Astrolabe"
+            },
+            {
+              "label": "Legendary",
+              "group": "karma",
+              "icon": "WarlordHelmet"
+            },
+            {
+              "label": "Oracle",
+              "group": "chatter",
+              "icon": "BrassEye"
+            },
+            {
+              "label": "On a Roll",
+              "group": "streak",
+              "icon": "FallingBlob"
+            }
+          ]
+        },
+        "body": "White and black duo :baby_think:",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "White and black duo "
+                },
+                {
+                  "type": "customEmoji",
+                  "attrs": {
+                    "id": 73
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 3,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-24T02:21:12.999981+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3555175,
+        "author": {
+          "username": "ydk_eman",
+          "avatar": "/assets/public/avatars-42085-4e564d0df792fe10.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 54,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": []
+        },
+        "body": "ts shit trash as fuck asf",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "ts shit trash as fuck asf"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": -11,
+        "replyCount": 2,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-17T13:25:20.967090+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3991519,
+        "author": {
+          "username": "Reviathan",
+          "avatar": "/assets/public/avatars-33241-08d72e4c28bbc913.webp",
+          "color": "#f5f5f5",
+          "colors": [
+            "#0000ff",
+            "#38bdf8"
+          ],
+          "angle": 360,
+          "font": "'UnifrakturCook', 'Times New Roman', serif",
+          "reputation": 22894,
+          "followers": null,
+          "following": null,
+          "secondsRead": 528321,
+          "badges": [
+            {
+              "label": "Influencer",
+              "group": "popular",
+              "icon": "Megaphone"
+            },
+            {
+              "label": "Unbroken",
+              "group": "streak",
+              "icon": "Staryu"
+            },
+            {
+              "label": "Oracle",
+              "group": "chatter",
+              "icon": "BrassEye"
+            },
+            {
+              "label": "Distinguished",
+              "group": "karma",
+              "icon": "StarSwirl"
+            },
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            }
+          ]
+        },
+        "body": "W ragebait",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "W ragebait "
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-10T15:40:48.859186+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3573488,
+        "author": {
+          "username": "Kgaugelo",
+          "avatar": "",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 4,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": []
+        },
+        "body": "Shut the fuck up, I doubt u can write any better of a story, and fix ur Grammer gng",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Shut the fuck up, I doubt u can write any better of a story, and fix ur Grammer gng "
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 4,
+        "replyCount": 1,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-18T17:35:42.166392+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4081257,
+        "author": {
+          "username": "ydk_eman",
+          "avatar": "/assets/public/avatars-42085-4e564d0df792fe10.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 54,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": []
+        },
+        "body": "this might gen be the most clear satire post oat",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "this might gen be the most clear satire post oat"
+                }
+              ]
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-15T17:11:09.166437+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3025598,
+        "author": {
+          "username": "aetherionel",
+          "avatar": "/assets/public/avatars-638-971589b1f31acf6a.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 653,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Notable",
+              "group": "karma",
+              "icon": "Medal"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            }
+          ]
+        },
+        "body": "reading for the first time. lookin good so far",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "reading for the first time. lookin good so far"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 3,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-08-20T07:22:41.429856+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      }
+    ]
+  },
+  "novel:lord-of-the-mysteries:2": {
+    "medium": "novel",
+    "slug": "lord-of-the-mysteries",
+    "seriesTitle": "Lord of the Mysteries",
+    "title": "Chapter 2 - Situation",
+    "number": 2,
+    "prev": 1,
+    "next": null,
+    "latest": 1432,
+    "pages": [],
+    "pageCount": 0,
+    "preview": true,
+    "paragraphs": [
+      "The room was quiet when he opened the notebook. A few lines of ink, a folded map, and the light from the window were all he had to guide him.",
+      "The quiet room slowly took shape around him. Outside the window, the last light of evening rested on the rooftops, and the city was beginning to settle into its familiar rhythm.",
+      "He paused at the desk and listened. Somewhere beyond the closed door, a clock marked the passing seconds. The sound was ordinary, but it gave him something steady to hold on to.",
+      "There was a notebook on the table. He turned a page, ran his fingers along its edge, and tried to decide what to do next. The answer would have to wait until morning.",
+      "For now, there was only the room, the fading light, and the sense that a new story was about to begin.",
+      "Beyond the glass, a narrow street curved away between the old houses. Lamps appeared one by one along its edges. He watched their reflections move across the window and wondered how far the road would take him.",
+      "He had spent the afternoon looking for a familiar name. Now, with the notebook open before him, the question seemed less urgent. There would be time to ask the right people, to study the map, and to make a careful choice.",
+      "A soft knock sounded at the door. He closed the cover and stood up, leaving the map where the morning light would find it. Whatever waited outside, he would meet it with a clearer mind.",
+      "The hallway was cooler than the room. He followed the sound of voices toward the stairs, counting each step without thinking. At the landing, someone had placed a small pot of flowers beside the railing.",
+      "For a moment he stopped to look at them. Their ordinary shape and color made the unfamiliar house feel a little more welcoming. He took a breath, turned the corner, and continued downstairs."
+    ],
+    "comments": [
+      {
+        "id": 4056235,
+        "author": {
+          "username": "Astorvane",
+          "avatar": "/assets/public/avatars-29696-6117fe9e214308ae.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 20,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": []
+        },
+        "body": "it's been a while but am back and amma pause everything else just for a re read of this master piece",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "it's been a while but am back and amma pause everything else just for a re read of this master piece "
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-14T11:16:12.771366+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4049148,
+        "author": {
+          "username": "TheOneLuffy21",
+          "avatar": "/assets/public/avatars-33377-b7d4bb78c0c7ab4a.webp",
+          "color": "#f5f5f5",
+          "colors": [
+            "#000000",
+            "#ffffff",
+            "#000000"
+          ],
+          "angle": 360,
+          "font": "'Permanent Marker', Impact, sans-serif",
+          "reputation": 14763,
+          "followers": null,
+          "following": null,
+          "secondsRead": 220868,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            }
+          ]
+        },
+        "body": "join me in the slander",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "mention",
+                  "attrs": {
+                    "label": "ABYSS_MONARCH",
+                    "id": 143
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " join me in the slander"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 2,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-14T01:23:09.744023+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4050670,
+        "author": {
+          "username": "Aayush1",
+          "avatar": "",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 26,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": []
+        },
+        "body": "Klein bumetti😭✌🏻",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Klein bumetti😭✌🏻"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-14T03:17:20.794803+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4050657,
+        "author": {
+          "username": "ABYSS_MONARCH",
+          "avatar": "/assets/public/avatars-143-062f65c33ca2c874.webp",
+          "color": "#450000",
+          "colors": [
+            "#f5f5f5",
+            "#660000",
+            "#f5f5f5",
+            "#f5f5f5"
+          ],
+          "angle": 360,
+          "font": "'Dancing Script', cursive",
+          "reputation": 26418,
+          "followers": null,
+          "following": null,
+          "secondsRead": 186008,
+          "badges": [
+            {
+              "label": "Early Adopter",
+              "group": "stored",
+              "icon": "Astrolabe"
+            },
+            {
+              "label": "Legendary",
+              "group": "karma",
+              "icon": "WarlordHelmet"
+            },
+            {
+              "label": "Archivist",
+              "group": "chatter",
+              "icon": "GearHammer"
+            },
+            {
+              "label": "Influencer",
+              "group": "popular",
+              "icon": "Megaphone"
+            },
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            }
+          ]
+        },
+        "body": "",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "image",
+              "attrs": {
+                "alt": "LeBron James and Anthony Davis Dap Up",
+                "src": ""
+              }
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-14T03:16:30.641470+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4049046,
+        "author": {
+          "username": "TheOneLuffy21",
+          "avatar": "/assets/public/avatars-33377-b7d4bb78c0c7ab4a.webp",
+          "color": "#f5f5f5",
+          "colors": [
+            "#000000",
+            "#ffffff",
+            "#000000"
+          ],
+          "angle": 360,
+          "font": "'Permanent Marker', Impact, sans-serif",
+          "reputation": 14763,
+          "followers": null,
+          "following": null,
+          "secondsRead": 220868,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            }
+          ]
+        },
+        "body": "Starting the journey of \nMID",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Starting the journey of "
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "MID"
+                }
+              ],
+              "attrs": {
+                "level": 1
+              }
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-14T01:13:10.347444+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4032039,
+        "author": {
+          "username": "autumnwinterpandora",
+          "avatar": "",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 540,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Notable",
+              "group": "karma",
+              "icon": "Medal"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            }
+          ]
+        },
+        "body": "The last time I read this, before Lotm had ended, I got to around chapter 30.\n\nI don't remember much except for the early parts of the story since I only read Lotm when I was half-asleep, but I'm still very excited to see what I missed since last time I read it.",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The last time I read this, before Lotm had ended, I got to around chapter 30."
+                }
+              ]
+            },
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "I don't remember much except for the early parts of the story since I only read Lotm when I was half-asleep, but I'm still very excited to see what I missed since last time I read it."
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-12T18:44:24.876409+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4021236,
+        "author": {
+          "username": "ThievingHeaven",
+          "avatar": "/assets/public/avatars-50-009b02070d81d2b5.webp",
+          "color": "#d357fe",
+          "colors": [
+            "#facc15",
+            "#f5f5f5",
+            "#facc15",
+            "#fb923c"
+          ],
+          "angle": 360,
+          "font": "'UnifrakturCook', 'Times New Roman', serif",
+          "reputation": 17229,
+          "followers": null,
+          "following": null,
+          "secondsRead": 1010756,
+          "badges": []
+        },
+        "body": "ok now lets reread this shii again",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "ok now lets reread this shii again"
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "attrs": {
+                "alt": "Lotm Lord Of The Mysteries",
+                "src": ""
+              }
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 1,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-12T06:18:42.256738+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 4049043,
+        "author": {
+          "username": "TheOneLuffy21",
+          "avatar": "/assets/public/avatars-33377-b7d4bb78c0c7ab4a.webp",
+          "color": "#f5f5f5",
+          "colors": [
+            "#000000",
+            "#ffffff",
+            "#000000"
+          ],
+          "angle": 360,
+          "font": "'Permanent Marker', Impact, sans-serif",
+          "reputation": 14763,
+          "followers": null,
+          "following": null,
+          "secondsRead": 220868,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            }
+          ]
+        },
+        "body": "Bum",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": " Bum"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-14T01:12:54.171202+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3983517,
+        "author": {
+          "username": "faysalmohammed418",
+          "avatar": "",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 0,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": []
+        },
+        "body": "I have finally decided to read lotm hope it does not disappoint",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "I have finally decided to read lotm hope it does not disappoint "
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-10T06:28:55.246790+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3980579,
+        "author": {
+          "username": "Roochel",
+          "avatar": "/assets/public/avatars-24730-e0e76f0d6e20a2f6.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 55,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "Unbroken",
+              "group": "streak",
+              "icon": "Staryu"
+            }
+          ]
+        },
+        "body": "10/10//2026, i heard this is peak, gonna start the journey today after reading SS",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "10/10//2026, i heard this is peak, gonna start the journey today after reading SS"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-10T03:41:58.218792+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3957737,
+        "author": {
+          "username": "SchezwanRice",
+          "avatar": "/assets/public/avatars-168-bc6b23ad34c4a680.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 2070,
+          "followers": null,
+          "following": null,
+          "secondsRead": 20298,
+          "badges": [
+            {
+              "label": "Early Adopter",
+              "group": "stored",
+              "icon": "Astrolabe"
+            },
+            {
+              "label": "Respected",
+              "group": "karma",
+              "icon": "Riposte"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            },
+            {
+              "label": "Popular",
+              "group": "popular",
+              "icon": "Users"
+            }
+          ]
+        },
+        "body": "Finally started reading this peak....",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Finally started reading this peak...."
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-08T20:49:25.189697+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3948649,
+        "author": {
+          "username": "Duck_Monarch",
+          "avatar": "/assets/public/avatars-30328-6e1e74cd5b2d3337.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 2445,
+          "followers": null,
+          "following": null,
+          "secondsRead": 242208,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "Respected",
+              "group": "karma",
+              "icon": "Riposte"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            },
+            {
+              "label": "Popular",
+              "group": "popular",
+              "icon": "Users"
+            }
+          ]
+        },
+        "body": "First time reading this novel\nI'm hyped \nGanna enjoy every line of it",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "First time reading this novel"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "I'm hyped "
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ganna enjoy every line of it"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-08T12:11:30.257734+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3933993,
+        "author": {
+          "username": "Alie",
+          "avatar": "",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 10,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": []
+        },
+        "body": "Rereading this the third or maybe fourth time after I dropped RI\nWish I could wipe everything from my mind every time I re-read",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Rereading this the third or maybe fourth time after I dropped RI"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Wish I could wipe everything from my mind every time I re-read"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-07T11:04:37.947803+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3922639,
+        "author": {
+          "username": "beatoler",
+          "avatar": "/assets/public/avatars-27141-98b6278f4084572b.webp",
+          "color": "#ffe16b",
+          "colors": [],
+          "angle": 90,
+          "font": "'Dancing Script', cursive",
+          "reputation": 7162,
+          "followers": null,
+          "following": null,
+          "secondsRead": 290617,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "Warmed Up",
+              "group": "streak",
+              "icon": "Flame"
+            },
+            {
+              "label": "Trusted",
+              "group": "karma",
+              "icon": "RainbowStar"
+            },
+            {
+              "label": "Conversationalist",
+              "group": "chatter",
+              "icon": "Talk"
+            },
+            {
+              "label": "Popular",
+              "group": "popular",
+              "icon": "Users"
+            }
+          ]
+        },
+        "body": "Time to reread the damn masterpiece and best webnovel in the world",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Time to reread the damn masterpiece and best webnovel in the world"
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "attrs": {
+                "alt": "Klein Moretti: Lord of the Mysteries Dark Visions",
+                "src": ""
+              }
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 2,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-06T16:38:58.672384+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3978746,
+        "author": {
+          "username": "Madpussy",
+          "avatar": "/assets/public/avatars-16159-26e0d00a3020ac78.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "'JetBrains Mono', ui-monospace, monospace",
+          "reputation": 5584,
+          "followers": null,
+          "following": null,
+          "secondsRead": 73804,
+          "badges": []
+        },
+        "body": "Because COTE isn’t included btw. .",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Because COTE isn’t included btw. ."
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-10T00:04:44.971736+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3934002,
+        "author": {
+          "username": "Alie",
+          "avatar": "",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 10,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": []
+        },
+        "body": "",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "image",
+              "attrs": {
+                "alt": "Breaking Bad: You're Goddamn Right",
+                "src": ""
+              }
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-07T11:05:13.138657+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3897550,
+        "author": {
+          "username": "Godswill",
+          "avatar": "",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 2,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": []
+        },
+        "body": "Damm I can't with light novel",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Damm I can't with light novel"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-05T06:14:48.883534+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3811569,
+        "author": {
+          "username": "Public_Enemy",
+          "avatar": "/assets/public/avatars-37824-07ee5773a6dce624.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "'JetBrains Mono', ui-monospace, monospace",
+          "reputation": 2166,
+          "followers": null,
+          "following": null,
+          "secondsRead": 2335287,
+          "badges": [
+            {
+              "label": "Bibliophile",
+              "group": "readtime",
+              "icon": "TiedScroll"
+            },
+            {
+              "label": "Unbroken",
+              "group": "streak",
+              "icon": "Staryu"
+            },
+            {
+              "label": "Respected",
+              "group": "karma",
+              "icon": "Riposte"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            }
+          ]
+        },
+        "body": "",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "image",
+              "attrs": {
+                "alt": "",
+                "src": "/assets/public/uploads-37824-184c7713b108c119.webp"
+              }
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "title": "",
+        "score": 2,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-01T08:56:29.788232+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3768694,
+        "author": {
+          "username": "Blackscythe",
+          "avatar": "/assets/public/avatars-14060-809109adbbc7b263.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 49,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            }
+          ]
+        },
+        "body": "Time to Reread this masterpiece",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Time to Reread this masterpiece "
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-28T21:20:26.646736+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3711917,
+        "author": {
+          "username": "Vectar78",
+          "avatar": "/assets/public/avatars-14970-2f615d8fe16aae85.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 479,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            }
+          ]
+        },
+        "body": "Here we go, taking a break from SS a bit",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Here we go, taking a break from SS a bit"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-25T20:42:38.216196+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3673057,
+        "author": {
+          "username": "Hazfaffal",
+          "avatar": "/assets/public/avatars-26035-c1618f4a7433f279.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 791,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "Notable",
+              "group": "karma",
+              "icon": "Medal"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            }
+          ]
+        },
+        "body": "third novel after SS and tbate, dont know a thing about it, hope its good",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "third novel after SS and tbate, dont know a thing about it, hope its good"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 1,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-23T23:52:33.689349+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3688678,
+        "author": {
+          "username": "Public_Enemy",
+          "avatar": "/assets/public/avatars-37824-07ee5773a6dce624.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "'JetBrains Mono', ui-monospace, monospace",
+          "reputation": 2166,
+          "followers": null,
+          "following": null,
+          "secondsRead": 2335287,
+          "badges": [
+            {
+              "label": "Bibliophile",
+              "group": "readtime",
+              "icon": "TiedScroll"
+            },
+            {
+              "label": "Unbroken",
+              "group": "streak",
+              "icon": "Staryu"
+            },
+            {
+              "label": "Respected",
+              "group": "karma",
+              "icon": "Riposte"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            }
+          ]
+        },
+        "body": "",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "image",
+              "attrs": {
+                "alt": "Kaz Brekker: Hope Is Dangerous",
+                "src": ""
+              }
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 2,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-24T17:52:18.390325+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3689765,
+        "author": {
+          "username": "Hazfaffal",
+          "avatar": "/assets/public/avatars-26035-c1618f4a7433f279.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 791,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "Notable",
+              "group": "karma",
+              "icon": "Medal"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            }
+          ]
+        },
+        "body": "its ok for now",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "its ok for now"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-24T18:37:09.179867+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3840809,
+        "author": {
+          "username": "The_Unknownn",
+          "avatar": "/assets/public/avatars-8676-bf58fdd85acb689a.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 987,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "Notable",
+              "group": "karma",
+              "icon": "Medal"
+            },
+            {
+              "label": "Chatter",
+              "group": "chatter",
+              "icon": "MessageCircle"
+            }
+          ]
+        },
+        "body": "Grisha verse",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Grisha verse"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-10-02T16:14:02.996948+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3655646,
+        "author": {
+          "username": "Puaka",
+          "avatar": "",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 0,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": []
+        },
+        "body": "Reread after novelpub gone 😭😭",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Reread after novelpub gone 😭😭"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-23T04:04:34.931898+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3618920,
+        "author": {
+          "username": "ThiefofTime",
+          "avatar": "/assets/public/avatars-189-4c40b3a6e1265e1a.webp",
+          "color": "#56a2d2",
+          "colors": [
+            "#c0c6ce",
+            "#b61b1b",
+            "#2a3d9d"
+          ],
+          "angle": 86,
+          "font": "'Cinzel', Georgia, serif",
+          "reputation": 14157,
+          "followers": null,
+          "following": null,
+          "secondsRead": 179582,
+          "badges": [
+            {
+              "label": "Renowned",
+              "group": "karma",
+              "icon": "CutDiamond"
+            },
+            {
+              "label": "Loremaster",
+              "group": "chatter",
+              "icon": "GiftOfKnowledge"
+            },
+            {
+              "label": "Popular",
+              "group": "popular",
+              "icon": "Users"
+            },
+            {
+              "label": "Early Adopter",
+              "group": "stored",
+              "icon": "Astrolabe"
+            }
+          ]
+        },
+        "body": "chap 1 end, reread 4",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "chap 1 end, reread 4"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 1,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-21T07:50:38.817746+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3618007,
+        "author": {
+          "username": "Reverend_Baph_Insanity",
+          "avatar": "/assets/public/avatars-28548-ef77dc1d9babd02c.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "'Lora', Georgia, serif",
+          "reputation": 1624,
+          "followers": null,
+          "following": null,
+          "secondsRead": 510321,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            },
+            {
+              "label": "Relentless",
+              "group": "streak",
+              "icon": "FireSilhouette"
+            },
+            {
+              "label": "Respected",
+              "group": "karma",
+              "icon": "Riposte"
+            },
+            {
+              "label": "Conversationalist",
+              "group": "chatter",
+              "icon": "Talk"
+            }
+          ]
+        },
+        "body": "Yep Im back",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Yep Im back"
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-21T06:09:40.421542+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      },
+      {
+        "id": 3523354,
+        "author": {
+          "username": "SoulStone",
+          "avatar": "/assets/public/avatars-26482-dd5ad65f6648c4da.webp",
+          "color": "#d5deeb",
+          "colors": [],
+          "angle": 90,
+          "font": "",
+          "reputation": 84,
+          "followers": null,
+          "following": null,
+          "secondsRead": null,
+          "badges": [
+            {
+              "label": "Bookworm",
+              "group": "readtime",
+              "icon": "BookOpen"
+            }
+          ]
+        },
+        "body": "After catching up with Weapon of Mass Destruction and almost up with SS, here I am. Had this novel in mind for years.",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "After catching up with Weapon of Mass Destruction and almost up with SS, here I am. Had this novel in mind for years."
+                }
+              ]
+            }
+          ]
+        },
+        "title": "",
+        "score": 0,
+        "replyCount": 0,
+        "commentCount": 0,
+        "rating": null,
+        "created": "2026-09-15T15:05:26.599928+00:00",
+        "kind": "comment",
+        "board": "",
+        "boardName": "",
+        "seriesTitle": "",
+        "image": "",
+        "replies": []
+      }
+    ]
+  }
+}

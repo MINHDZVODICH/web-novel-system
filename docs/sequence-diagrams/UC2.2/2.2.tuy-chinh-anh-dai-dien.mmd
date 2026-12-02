@@ -1,0 +1,150 @@
+sequenceDiagram
+  autonumber
+  actor User as Người dùng (Reader / Author)
+  participant Browser as Trình duyệt
+  participant Web as Next.js /u/[username]
+  participant Edge as CloudFront + WAF
+  participant ALB as ALB
+  participant API as API (MediaController)
+  participant Guard as MemberAuthGuard
+  participant Service as MediaService
+  participant Repo as MediaRepository
+  participant RDS as RDS PostgreSQL
+  participant Storage as S3 Presign Adapter
+  participant S3 as Amazon S3
+  participant SQS as Amazon SQS
+  participant Lambda as Lambda Image Verifier
+  participant Worker as Worker Media Result
+  participant CF as CloudFront
+
+  User->>Web: Bấm View avatar / View banner, chọn ảnh
+  Web->>Web: Kiểm tra sơ bộ MIME + dung lượng<br/>avatar <= 2 MiB, banner <= 5 MiB
+
+  Note over Browser,API: Giai đoạn 1 — Xin quyền upload
+  Web->>Edge: POST /api/v1/media/uploads<br/>{purpose, fileName, contentType, sizeBytes}<br/>Authorization: Bearer <accessToken>
+  Edge->>ALB: HTTPS + WAF
+  ALB->>API: Route tới ECS Fargate API
+  API->>Guard: canActivate(request)
+  alt Token thiếu/hết hạn hoặc phiên bị thu hồi
+    Guard-->>API: UnauthorizedException AUTH_401
+    API-->>Browser: 401 {code:"AUTH_401"}
+  else Phiên hợp lệ
+    Guard-->>API: {sub, generation, role}
+    API->>Service: requestUpload(userId, body)
+    Service->>Service: validateUploadInput<br/>purpose, fileName <= 255, MIME allowlist,<br/>avatar <= 2 MiB, global <= 5 MiB
+    alt Input không hợp lệ
+      Service-->>API: ValidationException VALIDATION_400
+      API-->>Browser: 400 {code:"VALIDATION_400", details:{field, code}}
+    else Input hợp lệ
+      Service->>Service: assetId = randomUUID()
+      Service->>Storage: generatePresignedUpload({assetId, userId, purpose,<br/>fileName, contentType, sizeBytes})
+      Storage-->>Service: UploadGrant {method, url, fields, expiresAt=now()+5m}
+      Service->>Repo: createPendingAsset({assetId, ownerId, objectKey,<br/>purpose, mimeType, sizeBytes, expiresAt})
+      Repo->>RDS: INSERT media_assets (state='pending', version=1)
+      alt Insert lỗi
+        RDS-->>Repo: Error
+        Repo-->>Service: Error
+        Service-->>API: SERVICE_503
+        API-->>Browser: 503 {code:"SERVICE_503"} (không trả grant)
+      else Insert thành công
+        RDS-->>Repo: OK
+        Repo-->>Service: MediaAssetRecord
+        API->>API: X-Request-ID, Cache-Control: no-store
+        API-->>ALB: 201 {success:true, data:UploadGrant, meta:{requestId}}
+        ALB-->>Edge: 201
+        Edge-->>Browser: 201 {assetId, upload:{method:"POST", url, fields}, expiresAt}
+      end
+    end
+  end
+
+  Note over Browser,S3: Giai đoạn 2 — Upload trực tiếp lên S3 Staging
+  Browser->>S3: POST multipart/form-data tới upload.url<br/>fields + file (không gửi Bearer token)
+  alt Policy/MIME/kích thước không khớp
+    S3-->>Browser: 400/403 từ S3 policy
+    Browser->>Browser: Hiển thị lỗi upload, không gọi completion
+  else Hợp lệ
+    S3-->>Browser: 204 No Content
+  end
+
+  Note over S3,Worker: Giai đoạn 3 — Xác minh ảnh bất đồng bộ
+  S3->>SQS: ObjectCreated event (bucket, key, versionId)
+  SQS->>Lambda: Trigger media-queue
+  Lambda->>S3: Đọc đúng source version từ staging
+  Lambda->>Lambda: Magic bytes, size, <=20 MP, decode,<br/>strip EXIF/metadata, re-encode JPEG/PNG/WebP
+  alt Ảnh không hợp lệ
+    Lambda->>SQS: Kết quả rejected {assetId, sourceVersionId, reason}
+  else Ảnh hợp lệ
+    Lambda->>S3: PUT media/verified/{assetId}/{sourceVersionId}<br/>private, no-store, immutable
+    Lambda->>SQS: Kết quả ready {assetId, sourceVersionId, verifiedKey,<br/>checksum, width, height}
+  end
+
+  SQS->>Worker: Nhận message media-result
+  Worker->>RDS: SELECT media_assets WHERE id=$assetId
+  alt version/correlation không khớp hoặc event lặp
+    Worker->>SQS: Ack/idempotent skip (không ghi đè state mới hơn)
+  else Ảnh rejected
+    Worker->>RDS: UPDATE media_assets SET state='rejected', version=version+1
+    Worker->>SQS: Delete message sau commit
+  else Ảnh ready
+    Worker->>RDS: UPDATE media_assets SET state='ready',<br/>verified_object_key, checksum, width, height,<br/>source_version_id, version=version+1
+    Worker->>SQS: Delete message sau commit
+  end
+
+  Note over Browser,API: Giai đoạn 4 — Polling completion (đồng bộ theo contract)
+  loop Tối đa 30 lần, cách 2 giây
+    Browser->>API: POST /api/v1/media/uploads/{assetId}/completion<br/>empty body + Bearer token
+    API->>Service: checkCompletion(userId, assetId)
+    Service->>Repo: findAssetById(assetId)
+    Repo->>RDS: SELECT owner_id, state, width, height
+    RDS-->>Repo: asset
+    Repo-->>Service: asset
+    alt Không tồn tại hoặc không phải owner
+      Service-->>API: NotFoundException MEDIA_404
+      API-->>Browser: 404 {code:"MEDIA_404"}
+    else state='pending'
+      Service-->>API: ConflictException MEDIA_409
+      API-->>Browser: 409 {code:"MEDIA_409", details:{retryAfter:2}}
+    else state='rejected'
+      Service-->>API: BadRequestException MEDIA_400
+      API-->>Browser: 400 {code:"MEDIA_400"}
+    else state='ready'
+      Service-->>API: {assetId, state:"ready", width, height}
+      API-->>Browser: 200 {success:true, data:MediaAsset, meta:{requestId}}
+      Browser->>Browser: ready=true, thoát polling
+    end
+  end
+
+  Note over Browser,API: Giai đoạn 5 — Gắn asset vào hồ sơ
+  Browser->>Edge: PATCH /api/v1/me<br/>{avatarId hoặc bannerId: assetId, expectedVersion}<br/>Authorization: Bearer <accessToken>
+  Edge->>ALB: HTTPS
+  ALB->>API: Route tới UsersModule
+  API->>API: MemberAuthGuard + validateUpdateProfileInput
+  API->>RDS: BEGIN, SELECT users ... FOR UPDATE
+  RDS-->>API: user + version
+  alt expectedVersion lệch
+    API->>RDS: ROLLBACK
+    API-->>Browser: 409 {code:"VERSION_409"}
+  else Asset không ready/không đúng owner/purpose
+    API->>RDS: ROLLBACK
+    API-->>Browser: 400 {code:"VALIDATION_400", details:{code:"MEDIA_NOT_READY"}}
+  else Hợp lệ
+    API->>RDS: UPDATE users SET avatar_id=$assetId (hoặc banner_id),<br/>version=version+1, updated_at=now()
+    API->>RDS: COMMIT
+    API-->>Browser: 200 {success:true, data:AuthUser, meta:{requestId}}
+    Browser->>Browser: Cập nhật avatar/banner + version từ response
+  end
+
+  Note over Browser,CF: Giai đoạn 6 — Lấy Signed URL và tải ảnh
+  Browser->>API: GET /api/v1/media/{assetId}/access
+  API->>Repo: findAssetById(assetId)
+  Repo->>RDS: SELECT verified_object_key, state
+  alt Chưa ready hoặc không có verified key
+    API-->>Browser: 404 {code:"MEDIA_404"}
+  else Ready
+    API->>API: Tạo CloudFront Signed URL, TTL <= 300 giây
+    API-->>Browser: 200 {success:true, data:{url, expiresAt}, meta:{requestId}}<br/>Cache-Control: no-store
+    Browser->>CF: GET /media/verified/{assetId}/{sourceVersionId}?Signature=...
+    CF->>S3: Lấy object qua OAC
+    CF-->>Browser: 200 binary JPEG/PNG/WebP<br/>Cache-Control: private, no-store
+    Browser->>Browser: Hiển thị ảnh mới trên hồ sơ/header
+  end

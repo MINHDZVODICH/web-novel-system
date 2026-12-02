@@ -1,0 +1,94 @@
+sequenceDiagram
+  autonumber
+  actor User as Người dùng (Reader / Author)
+  participant Browser as Trình duyệt
+  participant Web as ChangePasswordDialog
+  participant Edge as CloudFront + WAF
+  participant ALB as ALB
+  participant API as API (MeController)
+  participant Guard as MemberAuthGuard
+  participant Service as AuthService
+  participant Repo as UserRepository
+  participant RDS as RDS PostgreSQL
+  participant Cognito as Cognito User Pool
+
+  User->>Web: Mở Account menu, bấm Change password
+  Web->>Web: Kiểm tra confirm khớp, newPassword đúng định dạng
+  User->>Web: Nhập currentPassword/newPassword, bấm Update password
+  Web->>Edge: PATCH /api/v1/me/password {currentPassword, newPassword}<br/>Authorization: Bearer <accessToken>
+  Edge->>ALB: HTTPS
+  ALB->>API: Route tới ECS Fargate API
+  API->>Guard: canActivate(request)
+  alt Thiếu token, token hết hạn hoặc thiếu claim generation
+    Guard-->>API: UnauthorizedException AUTH_401
+    API-->>Browser: 401 {code:"AUTH_401"}
+  else JWT hợp lệ
+    Guard-->>API: {sub, generation, role}
+    API->>API: Validate PasswordInput, thiếu generation -> 401
+    API->>Service: changePassword(sub, generation, body)
+
+    Service->>Repo: findById(userId) (không khóa)
+    Repo->>RDS: SELECT status, identity_state, credential_state,<br/>credential_generation, updated_at
+    RDS-->>Repo: user
+    Repo-->>Service: user
+
+    alt Precheck thất bại
+      opt credential_state='changing' quá 10 phút
+        Service->>Repo: reconcileStaleCredentialChange(userId)
+        Repo->>RDS: UPDATE users SET credential_state='reconcile'<br/>WHERE id=$1 AND credential_state='changing'<br/>AND updated_at < now() - interval '10 minutes'
+        Repo->>RDS: COMMIT
+      end
+      Service-->>API: 401 AUTH_401 hoặc 409 AUTH_409
+      API-->>Browser: 401/409 theo nguyên nhân
+    else Precheck hợp lệ
+      Service->>Cognito: AdminInitiateAuth(ADMIN_USER_PASSWORD_AUTH, currentPassword)
+      alt Sai mật khẩu hiện tại
+        Cognito-->>Service: NotAuthorizedException
+        Service-->>API: 401 AUTH_401 (Current password is incorrect.)
+        API-->>Browser: 401 {code:"AUTH_401"}
+      else Provider lỗi, throttle hoặc timeout
+        Cognito-->>Service: Exception
+        Service-->>API: 503 SERVICE_503
+        API-->>Browser: 503 {code:"SERVICE_503"}
+      else Đúng
+        Cognito-->>Service: AuthenticationResult (bỏ toàn bộ token)
+        Service->>Repo: beginCredentialChange(userId, operationId)
+        Repo->>RDS: BEGIN, SELECT ... FOR UPDATE
+        alt Recheck thất bại
+          Repo->>RDS: ROLLBACK
+          Service-->>API: 401 AUTH_401 hoặc 409 AUTH_409
+          API-->>Browser: 401/409
+        else Recheck hợp lệ
+          Repo->>RDS: UPDATE users SET credential_generation=credential_generation+1,<br/>credential_state='changing', credential_operation_id=$op
+          Repo->>RDS: UPDATE refresh_sessions SET revoked_at=now()<br/>WHERE user_id=$1 AND revoked_at IS NULL
+          Repo->>RDS: COMMIT
+          Repo-->>Service: OK
+
+          Service->>Cognito: AdminSetUserPassword(Permanent=true)
+          alt Provider lỗi hoặc timeout
+            Cognito-->>Service: Exception
+            Service->>Repo: markCredentialReconcile(userId, operationId)
+            Repo->>RDS: UPDATE users SET credential_state='reconcile'<br/>WHERE id=$1 AND credential_operation_id=$op
+            Repo->>RDS: COMMIT
+            Service-->>API: 503 SERVICE_503
+            API-->>Browser: 503 {code:"SERVICE_503"}
+          else Provider thành công
+            Cognito-->>Service: 200 OK
+            Service->>Repo: finalizeCredentialChange(userId, operationId)
+            Repo->>RDS: UPDATE users SET credential_state='ready',<br/>credential_operation_id=NULL<br/>WHERE id=$1 AND credential_operation_id=$op
+            Repo->>RDS: COMMIT
+            alt rowCount = 1
+              Service-->>API: void
+              API->>API: X-Request-ID, Cache-Control: no-store
+              API-->>ALB: 200 {success:true, data:null, meta:{requestId}}<br/>Set-Cookie: __Secure-refresh=, Path=/api/v1/auth, Max-Age=0
+              ALB-->>Browser: 200
+              Browser->>Browser: Xóa trường nhập, báo "Password updated successfully."<br/>Phiên khác phải đăng nhập lại
+            else rowCount = 0
+              Service-->>API: 503 SERVICE_503 (finalize không khớp operation)
+              API-->>Browser: 503 {code:"SERVICE_503"}
+            end
+          end
+        end
+      end
+    end
+  end

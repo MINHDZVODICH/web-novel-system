@@ -1,0 +1,156 @@
+services:
+  data-init:
+    image: ${DATA_IMAGE:-alpine:3.20}
+    restart: "no"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        mkdir -p /data
+        if [ -f /seed/volume-data.tar.gz ] && { [ "$${FORCE_RESTORE:-0}" = "1" ] || { [ ! -d /data/pgdata ] && [ -z "$$(ls -A /data/storage/public/assets 2>/dev/null)" ]; }; }; then
+          echo "Restoring NovelVerse volume data into /data..."
+          tar -xzf /seed/volume-data.tar.gz -C /data
+        fi
+        mkdir -p /data/storage/public/assets /data/storage/uploads
+        chown -R 1000:1000 /data/storage
+    volumes:
+      - novelverse_data:/data
+
+  postgres:
+    image: postgres:17
+    depends_on:
+      data-init:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-novelverse}
+      POSTGRES_USER: novelverse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-CHANGE_ME}
+      PGDATA: /data/pgdata
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - novelverse_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U novelverse -d ${POSTGRES_DB:-novelverse}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  migrate:
+    image: web-novel-system-backend:latest
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: runner
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - path: backend/.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://novelverse:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/${POSTGRES_DB:-novelverse}
+    volumes:
+      - novelverse_data:/data
+    command: ["sh", "-c", "npm run db:migrate && npm run db:seed:taxonomy && npm run db:seed:policies"]
+
+  backend:
+    image: web-novel-system-backend:latest
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: runner
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    env_file:
+      - path: backend/.env
+        required: false
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4000
+      NODE_ENV: ${NODE_ENV:-development}
+      LOCAL_DEMO_PASSWORD: ""
+      WEB_ORIGIN: http://127.0.0.1:${FRONTEND_PORT:-3001}
+      APP_URL: http://127.0.0.1:${FRONTEND_PORT:-3001}
+      DATABASE_URL: postgresql://novelverse:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/${POSTGRES_DB:-novelverse}
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-4000}:4000"
+    volumes:
+      - novelverse_data:/data
+    restart: unless-stopped
+
+  frontend:
+    image: web-novel-system-frontend:latest
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      target: runner
+      args:
+        API_INTERNAL_BASE_URL: http://backend:4000
+        NEXT_PUBLIC_OPENCODE_URL: http://127.0.0.1:4096
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      API_INTERNAL_BASE_URL: http://backend:4000
+      NEXT_PUBLIC_OPENCODE_URL: http://127.0.0.1:4096
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3001}:3001"
+    volumes:
+      - novelverse_data:/data
+    restart: unless-stopped
+
+  postgres-test:
+    profiles: ["test"]
+    image: postgres:17
+    environment:
+      POSTGRES_DB: novelverse_test
+      POSTGRES_USER: novelverse
+      POSTGRES_PASSWORD: ${POSTGRES_TEST_PASSWORD:-CHANGE_ME}
+    ports:
+      - "127.0.0.1:${POSTGRES_TEST_PORT:-5433}:5432"
+    volumes:
+      - novelverse_test_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U novelverse -d novelverse_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  backend-test:
+    profiles: ["test"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: test
+    depends_on:
+      postgres-test:
+        condition: service_healthy
+    env_file:
+      - path: backend/.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://novelverse:${POSTGRES_TEST_PASSWORD:-CHANGE_ME}@postgres-test:5432/novelverse_test
+      TEST_DATABASE_URL: postgresql://novelverse:${POSTGRES_TEST_PASSWORD:-CHANGE_ME}@postgres-test:5432/novelverse_test
+
+  frontend-test:
+    profiles: ["test"]
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      target: test
+    network_mode: "service:frontend"
+    depends_on:
+      frontend:
+        condition: service_healthy
+      postgres-test:
+        condition: service_healthy
+    environment:
+      TEST_DATABASE_URL: postgresql://novelverse:${POSTGRES_TEST_PASSWORD:-CHANGE_ME}@postgres-test:5432/novelverse_test
+    command: ["npm", "test", "--", "\\.spec\\.ts$$"]
+
+volumes:
+  novelverse_data:
+    name: novelverse_data
+  novelverse_test_data:

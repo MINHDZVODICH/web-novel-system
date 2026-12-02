@@ -1,0 +1,34 @@
+sequenceDiagram
+    autonumber
+    actor Author as Tác giả
+    participant UI as Chapters hoặc Comic editor
+    participant API as Chapter import API
+    participant Storage as Private archive storage
+    participant Worker as Import worker
+    participant DB as PostgreSQL
+    Author->>UI: Chọn ZIP
+    UI->>API: POST works/workId/chapter-imports để cấp intent
+    API->>DB: Kiểm owner, policy và tạo job
+    API-->>UI: Upload grant theo job
+    UI->>Storage: Upload ZIP gốc
+    UI->>API: Xác nhận upload hoàn tất
+    API->>Storage: Pin đúng source version
+    Worker->>DB: Claim job với lease/fence
+    Worker->>Storage: Đọc đúng version và kiểm ZIP/actual bytes/entry
+    alt ZIP hoặc một entry lỗi
+        Worker->>DB: Rejected và entry errors, không commit chương
+        API-->>UI: Tên tệp/trang/nguyên nhân và totalErrors
+    else Hợp lệ
+        Worker->>DB: Prepared manifest và assets, trạng thái ready
+        UI->>API: Poll trạng thái job
+        API-->>UI: Ready
+        alt Novel batch hoặc Comic đang chọn ZIP
+            UI->>API: POST chapter-imports/importId/commit với expected version và Idempotency-Key
+            API->>DB: Kiểm lại quyền/version, chèn block Novel hoặc lưu draft Comic nguyên tử
+            DB-->>API: Đã commit
+            API-->>UI: Draft đã lưu
+        else Comic đang chọn Images
+            UI->>UI: Giữ ZIP ready riêng, chưa autosave nguồn không chọn
+        end
+    end
+    Note over API,DB: Không có quota tổng200 chương, max200 là số file trong một batch ZIP Novel

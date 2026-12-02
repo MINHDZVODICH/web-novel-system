@@ -1,0 +1,1468 @@
+{
+  "sections": [
+    {
+      "title": "Trending",
+      "href": "/search?sort=trending",
+      "items": [
+        {
+          "slug": "the-boxer",
+          "title": "The Boxer",
+          "image": "/assets/series-278-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.1,
+          "views": "17.6K",
+          "status": "completed",
+          "chapters": 133,
+          "latestChapter": 123
+        },
+        {
+          "slug": "the-crazy-villain-regains-his-sanity",
+          "title": "The Crazy Villain Regains His Sanity",
+          "image": "/assets/series-4278-cover_400.webp",
+          "type": "manhwa",
+          "rating": 8.9,
+          "views": "1.6K",
+          "status": "releasing",
+          "chapters": 20,
+          "latestChapter": 21
+        },
+        {
+          "slug": "teenage-mercenary",
+          "title": "Teenage Mercenary",
+          "image": "/assets/series-25-cover_400.webp",
+          "type": "manhwa",
+          "rating": 8,
+          "views": "8.5K",
+          "status": "hiatus",
+          "chapters": 280,
+          "latestChapter": 280
+        },
+        {
+          "slug": "the-legendary-hero-is-an-academy-honors-student",
+          "title": "The Legendary Hero is an Academy Honors Student",
+          "image": "/assets/series-66-cover_400.webp",
+          "type": "manhwa",
+          "rating": 8.1,
+          "views": "7.6K",
+          "status": "releasing",
+          "chapters": 92,
+          "latestChapter": 108
+        },
+        {
+          "slug": "the-regressor-and-the-blind-saintess",
+          "title": "The Regressor and the Blind Saintess",
+          "image": "/assets/series-4163-cover_400.webp",
+          "type": "manhwa",
+          "rating": 10,
+          "views": "1.9K",
+          "status": "releasing",
+          "chapters": 20,
+          "latestChapter": 21
+        },
+        {
+          "slug": "fog-land",
+          "title": "FOG LAND",
+          "image": "/assets/series-2343-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.4,
+          "views": "8.2K",
+          "status": "releasing",
+          "chapters": 32,
+          "latestChapter": 60
+        },
+        {
+          "slug": "helmut",
+          "title": "Helmut",
+          "image": "/assets/series-95-cover_400.webp",
+          "type": "manhwa",
+          "rating": 6.1,
+          "views": "2.0K",
+          "status": "hiatus",
+          "chapters": 141,
+          "latestChapter": 136
+        },
+        {
+          "slug": "lookism",
+          "title": "Lookism",
+          "image": "/assets/series-87-cover_400.webp",
+          "type": "manhwa",
+          "rating": 8.4,
+          "views": "13.7K",
+          "status": "releasing",
+          "chapters": 614,
+          "latestChapter": 629
+        },
+        {
+          "slug": "awakening-the-purple-thunder-at-the-beginning",
+          "title": "Awakening the Purple Thunder at the Beginning",
+          "image": "/assets/series-2042-cover_400.webp",
+          "type": "manhua",
+          "rating": 8,
+          "views": "4.2K",
+          "status": "releasing",
+          "chapters": 78,
+          "latestChapter": 94
+        },
+        {
+          "slug": "fight-class-3",
+          "title": "Fight Class 3",
+          "image": "/assets/series-974-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9,
+          "views": "4.7K",
+          "status": "hiatus",
+          "chapters": 259,
+          "latestChapter": 111.4
+        },
+        {
+          "slug": "rebirth-of-the-ultimate-master",
+          "title": "Rebirth Of The Ultimate Master",
+          "image": "/assets/series-140-cover_400.webp",
+          "type": "manhua",
+          "rating": 8.4,
+          "views": "8.6K",
+          "status": "releasing",
+          "chapters": 522,
+          "latestChapter": 574
+        },
+        {
+          "slug": "haimiya-senpai-wa-kowakute-kawaii",
+          "title": "Haimiya Senpai Is Scary but Cute",
+          "image": "/assets/series-1499-cover_400.webp",
+          "type": "manga",
+          "rating": 8.9,
+          "views": "7.4K",
+          "status": "releasing",
+          "chapters": 35,
+          "latestChapter": 44
+        }
+      ]
+    },
+    {
+      "title": "Most Bookmarked",
+      "href": "/search?sort=most_bookmarked",
+      "items": [
+        {
+          "slug": "the-boxer",
+          "title": "The Boxer",
+          "image": "/assets/series-278-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.1,
+          "views": "17.6K",
+          "status": "completed",
+          "chapters": 133,
+          "latestChapter": 123
+        },
+        {
+          "slug": "the-regressor-and-the-blind-saintess",
+          "title": "The Regressor and the Blind Saintess",
+          "image": "/assets/series-4163-cover_400.webp",
+          "type": "manhwa",
+          "rating": 10,
+          "views": "1.9K",
+          "status": "releasing",
+          "chapters": 20,
+          "latestChapter": 21
+        },
+        {
+          "slug": "copy-skills-with-affinity",
+          "title": "Copy Skills With Affinity!",
+          "image": "/assets/series-3984-cover_400.webp",
+          "type": "manhwa",
+          "rating": 8.2,
+          "views": "3.5K",
+          "status": "",
+          "chapters": null,
+          "latestChapter": null
+        },
+        {
+          "slug": "the-crazy-villain-regains-his-sanity",
+          "title": "The Crazy Villain Regains His Sanity",
+          "image": "/assets/series-4278-cover_400.webp",
+          "type": "manhwa",
+          "rating": 8.9,
+          "views": "1.6K",
+          "status": "releasing",
+          "chapters": 20,
+          "latestChapter": 21
+        },
+        {
+          "slug": "omniscient-reader",
+          "title": "Omniscient Reader",
+          "image": "/assets/series-4-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.3,
+          "views": "23.1K",
+          "status": "hiatus",
+          "chapters": 311,
+          "latestChapter": 311
+        },
+        {
+          "slug": "the-stellar-swordmaster",
+          "title": "The Stellar Swordmaster",
+          "image": "/assets/series-14-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.1,
+          "views": "22.1K",
+          "status": "releasing",
+          "chapters": 127,
+          "latestChapter": 142
+        },
+        {
+          "slug": "teenage-mercenary",
+          "title": "Teenage Mercenary",
+          "image": "/assets/series-25-cover_400.webp",
+          "type": "manhwa",
+          "rating": 8,
+          "views": "8.5K",
+          "status": "hiatus",
+          "chapters": 280,
+          "latestChapter": 280
+        },
+        {
+          "slug": "the-legendary-hero-is-an-academy-honors-student",
+          "title": "The Legendary Hero is an Academy Honors Student",
+          "image": "/assets/series-66-cover_400.webp",
+          "type": "manhwa",
+          "rating": 8.1,
+          "views": "7.6K",
+          "status": "releasing",
+          "chapters": 92,
+          "latestChapter": 108
+        },
+        {
+          "slug": "sss-class-revival-hunter",
+          "title": "SSS-Class Revival Hunter",
+          "image": "/assets/series-11-cover_400.webp",
+          "type": "manhwa",
+          "rating": 8.9,
+          "views": "27.9K",
+          "status": "releasing",
+          "chapters": 151,
+          "latestChapter": 156
+        },
+        {
+          "slug": "solo-swordmaster",
+          "title": "Solo Swordmaster",
+          "image": "/assets/series-4000-cover_400.webp",
+          "type": "manhwa",
+          "rating": 4,
+          "views": "2.5K",
+          "status": "",
+          "chapters": null,
+          "latestChapter": null
+        },
+        {
+          "slug": "the-legend-of-the-northern-blade",
+          "title": "The Legend of the Northern Blade",
+          "image": "/assets/series-32-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.3,
+          "views": "29.1K",
+          "status": "completed",
+          "chapters": 202,
+          "latestChapter": 202.2
+        },
+        {
+          "slug": "return-of-the-blossoming-blade",
+          "title": "Return of the Blossoming Blade",
+          "image": "/assets/series-29-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.2,
+          "views": "20.1K",
+          "status": "releasing",
+          "chapters": 169,
+          "latestChapter": 184
+        }
+      ]
+    },
+    {
+      "title": "Popular",
+      "href": "/search?sort=popular",
+      "items": [
+        {
+          "slug": "the-bastard-of-swordborne",
+          "title": "The Bastard of Swordborne",
+          "image": "/assets/series-33-cover_400.webp",
+          "type": "manhwa",
+          "rating": 7.4,
+          "views": "38.3K",
+          "status": "releasing",
+          "chapters": 101,
+          "latestChapter": 116
+        },
+        {
+          "slug": "the-greatest-estate-developer",
+          "title": "The Greatest Estate Developer",
+          "image": "/assets/series-3-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.4,
+          "views": "33.9K",
+          "status": "completed",
+          "chapters": 223,
+          "latestChapter": 223
+        },
+        {
+          "slug": "the-legend-of-the-northern-blade",
+          "title": "The Legend of the Northern Blade",
+          "image": "/assets/series-32-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.3,
+          "views": "29.1K",
+          "status": "completed",
+          "chapters": 202,
+          "latestChapter": 202.2
+        },
+        {
+          "slug": "2-hoecha-hwangwani-namseongeul-doechajeum",
+          "title": "Eunuch Regains His Manhood",
+          "image": "/assets/series-540-cover_400.webp",
+          "type": "manhwa",
+          "rating": 7.3,
+          "views": "28.3K",
+          "status": "releasing",
+          "chapters": 88,
+          "latestChapter": 105
+        },
+        {
+          "slug": "sss-class-revival-hunter",
+          "title": "SSS-Class Revival Hunter",
+          "image": "/assets/series-11-cover_400.webp",
+          "type": "manhwa",
+          "rating": 8.9,
+          "views": "27.9K",
+          "status": "releasing",
+          "chapters": 151,
+          "latestChapter": 156
+        },
+        {
+          "slug": "lucky-me-i-secretly-cultivated-for-1000-years",
+          "title": "Lucky Me: I Secretly Cultivated for 1,000 Years",
+          "image": "/assets/series-83-cover_400.webp",
+          "type": "manhua",
+          "rating": 8.5,
+          "views": "24.2K",
+          "status": "releasing",
+          "chapters": 267,
+          "latestChapter": 281
+        },
+        {
+          "slug": "omniscient-reader",
+          "title": "Omniscient Reader",
+          "image": "/assets/series-4-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.3,
+          "views": "23.1K",
+          "status": "hiatus",
+          "chapters": 311,
+          "latestChapter": 311
+        },
+        {
+          "slug": "the-stellar-swordmaster",
+          "title": "The Stellar Swordmaster",
+          "image": "/assets/series-14-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.1,
+          "views": "22.1K",
+          "status": "releasing",
+          "chapters": 127,
+          "latestChapter": 142
+        },
+        {
+          "slug": "all-class-awakening-god-slayer",
+          "title": "All-Class Awakening: God Slayer",
+          "image": "/assets/series-787-cover_400.webp",
+          "type": "manhua",
+          "rating": 8,
+          "views": "21.2K",
+          "status": "releasing",
+          "chapters": 125,
+          "latestChapter": 166
+        },
+        {
+          "slug": "return-of-the-blossoming-blade",
+          "title": "Return of the Blossoming Blade",
+          "image": "/assets/series-29-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.2,
+          "views": "20.1K",
+          "status": "releasing",
+          "chapters": 169,
+          "latestChapter": 184
+        },
+        {
+          "slug": "pick-me-up",
+          "title": "Pick Me Up",
+          "image": "/assets/series-6-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.1,
+          "views": "19.0K",
+          "status": "releasing",
+          "chapters": 208,
+          "latestChapter": 223
+        },
+        {
+          "slug": "the-knight-only-lives-today",
+          "title": "The Knight Only Lives Today",
+          "image": "/assets/series-30-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9,
+          "views": "18.8K",
+          "status": "hiatus",
+          "chapters": 112,
+          "latestChapter": 112.7
+        }
+      ]
+    },
+    {
+      "title": "Top Rated",
+      "href": "/search?sort=top_rated",
+      "items": [
+        {
+          "slug": "the-greatest-estate-developer",
+          "title": "The Greatest Estate Developer",
+          "image": "/assets/series-3-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.4,
+          "views": "33.9K",
+          "status": "completed",
+          "chapters": 223,
+          "latestChapter": 223
+        },
+        {
+          "slug": "the-legend-of-the-northern-blade",
+          "title": "The Legend of the Northern Blade",
+          "image": "/assets/series-32-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.3,
+          "views": "29.1K",
+          "status": "completed",
+          "chapters": 202,
+          "latestChapter": 202.2
+        },
+        {
+          "slug": "omniscient-reader",
+          "title": "Omniscient Reader",
+          "image": "/assets/series-4-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.3,
+          "views": "23.1K",
+          "status": "hiatus",
+          "chapters": 311,
+          "latestChapter": 311
+        },
+        {
+          "slug": "vagabond",
+          "title": "Vagabond",
+          "image": "/assets/series-176-cover_400.webp",
+          "type": "manga",
+          "rating": 9.8,
+          "views": "2.0K",
+          "status": "hiatus",
+          "chapters": 327,
+          "latestChapter": 327
+        },
+        {
+          "slug": "return-of-the-blossoming-blade",
+          "title": "Return of the Blossoming Blade",
+          "image": "/assets/series-29-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.2,
+          "views": "20.1K",
+          "status": "releasing",
+          "chapters": 169,
+          "latestChapter": 184
+        },
+        {
+          "slug": "dungeon-eul-geurineun-hwaga",
+          "title": "Dungeon-eul Geurineun Hwaga",
+          "image": "/assets/series-1261-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.5,
+          "views": "4.5K",
+          "status": "releasing",
+          "chapters": 16,
+          "latestChapter": 28
+        },
+        {
+          "slug": "eleceed",
+          "title": "Eleceed",
+          "image": "/assets/series-37-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.3,
+          "views": "14.9K",
+          "status": "releasing",
+          "chapters": 408,
+          "latestChapter": 422
+        },
+        {
+          "slug": "the-boxer",
+          "title": "The Boxer",
+          "image": "/assets/series-278-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.1,
+          "views": "17.6K",
+          "status": "completed",
+          "chapters": 133,
+          "latestChapter": 123
+        },
+        {
+          "slug": "got-dropped-into-a-ghost-story-still-gotta-work",
+          "title": "Got Dropped into a Ghost Story, Still Gotta Work",
+          "image": "/assets/series-1265-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.5,
+          "views": "5.0K",
+          "status": "releasing",
+          "chapters": 26,
+          "latestChapter": 40
+        },
+        {
+          "slug": "pick-me-up",
+          "title": "Pick Me Up",
+          "image": "/assets/series-6-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.1,
+          "views": "19.0K",
+          "status": "releasing",
+          "chapters": 208,
+          "latestChapter": 223
+        },
+        {
+          "slug": "the-stellar-swordmaster",
+          "title": "The Stellar Swordmaster",
+          "image": "/assets/series-14-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.1,
+          "views": "22.1K",
+          "status": "releasing",
+          "chapters": 127,
+          "latestChapter": 142
+        },
+        {
+          "slug": "tokyo-ghoul",
+          "title": "TOKYO GHOUL",
+          "image": "/assets/series-326-cover_400.webp",
+          "type": "manga",
+          "rating": 9.2,
+          "views": "3.7K",
+          "status": "completed",
+          "chapters": 144,
+          "latestChapter": 143
+        }
+      ]
+    },
+    {
+      "title": "Complete & Bingeable",
+      "href": "/search?sort=bingeable",
+      "items": [
+        {
+          "slug": "the-greatest-estate-developer",
+          "title": "The Greatest Estate Developer",
+          "image": "/assets/series-3-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.4,
+          "views": "33.9K",
+          "status": "completed",
+          "chapters": 223,
+          "latestChapter": 223
+        },
+        {
+          "slug": "the-legend-of-the-northern-blade",
+          "title": "The Legend of the Northern Blade",
+          "image": "/assets/series-32-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.3,
+          "views": "29.1K",
+          "status": "completed",
+          "chapters": 202,
+          "latestChapter": 202.2
+        },
+        {
+          "slug": "the-god-of-high-school",
+          "title": "The God of High School",
+          "image": "/assets/series-465-cover_400.webp",
+          "type": "manhwa",
+          "rating": 8.9,
+          "views": "10.1K",
+          "status": "completed",
+          "chapters": 570,
+          "latestChapter": 570
+        },
+        {
+          "slug": "the-boxer",
+          "title": "The Boxer",
+          "image": "/assets/series-278-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.1,
+          "views": "17.6K",
+          "status": "completed",
+          "chapters": 133,
+          "latestChapter": 123
+        },
+        {
+          "slug": "the-spark-in-your-eyes",
+          "title": "The Spark in Your Eyes",
+          "image": "/assets/series-754-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9,
+          "views": "8.3K",
+          "status": "completed",
+          "chapters": 231,
+          "latestChapter": 232
+        },
+        {
+          "slug": "heavenly-demon-reborn",
+          "title": "Heavenly Demon Reborn!",
+          "image": "/assets/series-130-cover_400.webp",
+          "type": "manhwa",
+          "rating": 8.2,
+          "views": "15.9K",
+          "status": "completed",
+          "chapters": 253,
+          "latestChapter": 252
+        },
+        {
+          "slug": "player",
+          "title": "Player",
+          "image": "/assets/series-136-cover_400.webp",
+          "type": "manhwa",
+          "rating": 7.8,
+          "views": "14.3K",
+          "status": "completed",
+          "chapters": 264,
+          "latestChapter": 264
+        },
+        {
+          "slug": "king-of-the-octagon",
+          "title": "King of the Octagon",
+          "image": "/assets/series-1167-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.4,
+          "views": "8.5K",
+          "status": "completed",
+          "chapters": 192,
+          "latestChapter": 186
+        },
+        {
+          "slug": "tomb-raider-king",
+          "title": "Tomb Raider King",
+          "image": "/assets/series-164-cover_400.webp",
+          "type": "manhwa",
+          "rating": 7.8,
+          "views": "9.2K",
+          "status": "completed",
+          "chapters": 412,
+          "latestChapter": 411
+        },
+        {
+          "slug": "solo-leveling",
+          "title": "Solo Leveling",
+          "image": "/assets/series-5-cover_400.webp",
+          "type": "manhwa",
+          "rating": 8.2,
+          "views": "10.7K",
+          "status": "completed",
+          "chapters": 201,
+          "latestChapter": 200
+        },
+        {
+          "slug": "a-returners-magic-should-be-special",
+          "title": "A Returner's Magic Should Be Special",
+          "image": "/assets/series-77-cover_400.webp",
+          "type": "manhwa",
+          "rating": 7.8,
+          "views": "8.6K",
+          "status": "completed",
+          "chapters": 269,
+          "latestChapter": 268.5
+        },
+        {
+          "slug": "leviathan",
+          "title": "Leviathan",
+          "image": "/assets/series-172-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9.1,
+          "views": "3.3K",
+          "status": "completed",
+          "chapters": 220,
+          "latestChapter": 220
+        }
+      ]
+    },
+    {
+      "title": "Recently Updated",
+      "href": "/search?sort=updated",
+      "items": [
+        {
+          "slug": "my-disciples-cultivate-while-i-slack-off",
+          "title": "My Disciples Cultivate, While I Slack Off!",
+          "image": "/assets/series-1868-cover_400.webp",
+          "type": "manhua",
+          "rating": 652,
+          "views": "0",
+          "status": "releasing",
+          "chapters": 253,
+          "latestChapter": 200
+        },
+        {
+          "slug": "i-possessed-a-villainess-but-i-wanna-raise-cats",
+          "title": "I Possessed a Villainess, but I Wanna Raise Cats!",
+          "image": "/assets/series-3171-cover_400.webp",
+          "type": "manhwa",
+          "rating": 5,
+          "views": "89",
+          "status": "releasing",
+          "chapters": 95,
+          "latestChapter": 97
+        },
+        {
+          "slug": "the-glutton-devourer-of-kings",
+          "title": "The Glutton: Devourer of Kings",
+          "image": "/assets/series-2675-cover_400.webp",
+          "type": "manhua",
+          "rating": 8.4,
+          "views": "8.8K",
+          "status": "releasing",
+          "chapters": 36,
+          "latestChapter": 53
+        },
+        {
+          "slug": "who-let-him-cultivate",
+          "title": "Who Let Him Cultivate",
+          "image": "/assets/series-4247-cover_400.webp",
+          "type": "manhua",
+          "rating": 77,
+          "views": "0",
+          "status": "releasing",
+          "chapters": 17,
+          "latestChapter": 33
+        },
+        {
+          "slug": "phantom-whispers",
+          "title": "Phantom Whispers",
+          "image": "/assets/series-3584-cover_400.webp",
+          "type": "manhwa",
+          "rating": 69,
+          "views": "0",
+          "status": "hiatus",
+          "chapters": 63,
+          "latestChapter": 70
+        },
+        {
+          "slug": "myriad-realms-gatekeeper",
+          "title": "Myriad Realms Gatekeeper",
+          "image": "/assets/series-482-cover_400.webp",
+          "type": "manhua",
+          "rating": 7.7,
+          "views": "1.3K",
+          "status": "releasing",
+          "chapters": 168,
+          "latestChapter": 203
+        },
+        {
+          "slug": "i-shall-seal-the-heavens-2025",
+          "title": "I Shall Seal the Heavens 2025",
+          "image": "/assets/series-4387-cover_400.webp",
+          "type": "manhua",
+          "rating": 8,
+          "views": "104",
+          "status": "releasing",
+          "chapters": 46,
+          "latestChapter": 53
+        },
+        {
+          "slug": "nina-the-starry-bride",
+          "title": "Nina the Starry Bride",
+          "image": "/assets/series-4452-cover_400.webp",
+          "type": "manga",
+          "rating": 1,
+          "views": "0",
+          "status": "releasing",
+          "chapters": 76,
+          "latestChapter": 75
+        },
+        {
+          "slug": "tougen-anki-legend-of-the-cursed-blood",
+          "title": "Tougen Anki: Legend of the Cursed Blood",
+          "image": "/assets/series-925-cover_400.webp",
+          "type": "manga",
+          "rating": 254,
+          "views": "0",
+          "status": "releasing",
+          "chapters": 278,
+          "latestChapter": 287
+        },
+        {
+          "slug": "the-god-of-improv",
+          "title": "The God of Improv",
+          "image": "/assets/series-3607-cover_400.webp",
+          "type": "manhwa",
+          "rating": 9,
+          "views": "361",
+          "status": "releasing",
+          "chapters": 34,
+          "latestChapter": 40
+        },
+        {
+          "slug": "the-frozen-player-returns",
+          "title": "The Frozen Player Returns",
+          "image": "/assets/series-93-cover_400.webp",
+          "type": "manhwa",
+          "rating": 8,
+          "views": "3.9K",
+          "status": "releasing",
+          "chapters": 217,
+          "latestChapter": 230
+        },
+        {
+          "slug": "operation-true-love",
+          "title": "Operation: True Love",
+          "image": "/assets/series-4052-cover_400.webp",
+          "type": "manhwa",
+          "rating": 4,
+          "views": "356",
+          "status": "releasing",
+          "chapters": 143,
+          "latestChapter": 145
+        }
+      ]
+    },
+    {
+      "title": "Recently Added",
+      "href": "/search?sort=added",
+      "items": [
+        {
+          "slug": "nina-the-starry-bride",
+          "title": "Nina the Starry Bride",
+          "image": "/assets/series-4452-cover_400.webp",
+          "type": "manga",
+          "rating": 1,
+          "views": "0",
+          "status": "releasing",
+          "chapters": 76,
+          "latestChapter": 75
+        },
+        {
+          "slug": "tokyo-these-days",
+          "title": "Tokyo These Days",
+          "image": "/assets/series-4451-cover_400.webp",
+          "type": "manga",
+          "rating": 0,
+          "views": "0",
+          "status": "completed",
+          "chapters": 24,
+          "latestChapter": 24
+        },
+        {
+          "slug": "usotoki-rhetoric",
+          "title": "Usotoki Rhetoric",
+          "image": "/assets/series-4450-cover_400.webp",
+          "type": "manga",
+          "rating": 0,
+          "views": "0",
+          "status": "completed",
+          "chapters": 50,
+          "latestChapter": 50
+        },
+        {
+          "slug": "lonely-professor-and-robot-girls-despair-like-utopia",
+          "title": "Lonely Professor and Robot Girl's Despair-Like Utopia",
+          "image": "/assets/series-4449-cover_400.webp",
+          "type": "manga",
+          "rating": 2,
+          "views": "0",
+          "status": "completed",
+          "chapters": 33,
+          "latestChapter": 33
+        },
+        {
+          "slug": "mermaid-prince",
+          "title": "Mermaid Prince",
+          "image": "/assets/series-4448-cover_400.webp",
+          "type": "manga",
+          "rating": 3,
+          "views": "0",
+          "status": "completed",
+          "chapters": 6,
+          "latestChapter": 6
+        },
+        {
+          "slug": "gyeouri-jinaganeun-sigan",
+          "title": "The Time When Winter Passes",
+          "image": "/assets/series-4447-cover_400.webp",
+          "type": "manhwa",
+          "rating": 3,
+          "views": "0",
+          "status": "releasing",
+          "chapters": null,
+          "latestChapter": 5
+        },
+        {
+          "slug": "bye-bye-earth",
+          "title": "Bye Bye, Earth",
+          "image": "/assets/series-4446-cover_400.webp",
+          "type": "manga",
+          "rating": 8,
+          "views": "0",
+          "status": "completed",
+          "chapters": 20,
+          "latestChapter": 20
+        },
+        {
+          "slug": "the-golden-world-to-you",
+          "title": "The Golden World to You",
+          "image": "/assets/series-4445-cover_400.webp",
+          "type": "manhwa",
+          "rating": 10,
+          "views": "0",
+          "status": "completed",
+          "chapters": 75,
+          "latestChapter": 63
+        },
+        {
+          "slug": "cute-war",
+          "title": "Cute War",
+          "image": "/assets/series-4444-cover_400.webp",
+          "type": "manhwa",
+          "rating": 6,
+          "views": "0",
+          "status": "releasing",
+          "chapters": 47,
+          "latestChapter": 24
+        },
+        {
+          "slug": "the-pale-horse",
+          "title": "The Pale Horse",
+          "image": "/assets/series-4443-cover_400.webp",
+          "type": "manhwa",
+          "rating": 10,
+          "views": "0",
+          "status": "completed",
+          "chapters": 310,
+          "latestChapter": 284
+        },
+        {
+          "slug": "witchriv",
+          "title": "WITCHRIV",
+          "image": "/assets/series-4442-cover_400.webp",
+          "type": "manga",
+          "rating": 10,
+          "views": "32",
+          "status": "releasing",
+          "chapters": 43,
+          "latestChapter": 43
+        },
+        {
+          "slug": "boundary-labyrinth-and-magician-of-alien-world",
+          "title": "Boundary Labyrinth and Magician of Alien World",
+          "image": "/assets/series-4441-cover_400.webp",
+          "type": "manga",
+          "rating": 20,
+          "views": "0",
+          "status": "releasing",
+          "chapters": 96,
+          "latestChapter": 96.1
+        }
+      ]
+    }
+  ],
+  "lists": [
+    {
+      "title": "Latest Lists",
+      "items": [
+        {
+          "href": "/lists/3122-fav",
+          "title": "fav",
+          "creator": "Vien",
+          "counts": [
+            "34",
+            "1",
+            "4"
+          ],
+          "images": [
+            "/assets/series-2398-cover_200.webp",
+            "/assets/series-727-cover_200.webp",
+            "/assets/series-1968-cover_200.webp",
+            "/assets/series-981-cover_200.webp"
+          ]
+        },
+        {
+          "href": "/lists/3119-horrors-for-you",
+          "title": "Horrors for you",
+          "creator": "ThiefofTime",
+          "counts": [
+            "181",
+            "2",
+            "6"
+          ],
+          "images": [
+            "/assets/novels-66-cover_200.webp",
+            "/assets/novels-117-cover_200.webp",
+            "/assets/novels-80-cover_200.webp",
+            "/assets/series-1265-cover_200.webp",
+            "/assets/novels-76-cover_200.webp",
+            "/assets/novels-282-cover_200.webp",
+            "/assets/avatars-189-4c40b3a6e1265e1a.webp"
+          ]
+        },
+        {
+          "href": "/lists/3111-read-later",
+          "title": "Read later",
+          "creator": "DanZellas",
+          "counts": [
+            "174",
+            "1",
+            "8"
+          ],
+          "images": [
+            "/assets/series-319-cover_200.webp",
+            "/assets/series-25-cover_200.webp",
+            "/assets/series-44-cover_200.webp",
+            "/assets/series-31-cover_200.webp",
+            "/assets/series-138-cover_200.webp",
+            "/assets/series-419-cover_200.webp",
+            "/assets/series-384-cover_200.webp",
+            "/assets/series-312-cover_200.webp"
+          ]
+        },
+        {
+          "href": "/lists/3110-serenity-station",
+          "title": "Serenity Station",
+          "creator": "bread4",
+          "counts": [
+            "110",
+            "2",
+            "25"
+          ],
+          "images": [
+            "/assets/series-1058-cover_200.webp",
+            "/assets/series-4091-cover_200.webp",
+            "/assets/series-4094-cover_200.webp",
+            "/assets/series-2024-cover_200.webp",
+            "/assets/series-4098-cover_200.webp",
+            "/assets/novels-80-cover_200.webp",
+            "/assets/series-4020-cover_200.webp",
+            "/assets/series-3533-cover_200.webp",
+            "/assets/avatars-47764-e98255004eae1eb2.webp"
+          ]
+        },
+        {
+          "href": "/lists/3107-wanna",
+          "title": "Wanna",
+          "creator": "Saddestmoth",
+          "counts": [
+            "59",
+            "1",
+            "4"
+          ],
+          "images": [
+            "/assets/series-3-cover_200.webp",
+            "/assets/series-13-cover_200.webp",
+            "/assets/series-2784-cover_200.webp",
+            "/assets/series-3310-cover_200.webp"
+          ]
+        },
+        {
+          "href": "/lists/3106-v",
+          "title": "V",
+          "creator": "Vpere",
+          "counts": [
+            "46",
+            "1",
+            "3"
+          ],
+          "images": [
+            "/assets/series-843-cover_200.webp",
+            "/assets/series-1654-cover_200.webp",
+            "/assets/series-983-cover_200.webp"
+          ]
+        },
+        {
+          "href": "/lists/3105-finished-reading",
+          "title": "Finished reading",
+          "creator": "SaltNotS0ur",
+          "counts": [
+            "3",
+            "1",
+            "3"
+          ],
+          "images": [
+            "/assets/series-2667-cover_200.webp",
+            "/assets/series-68-cover_200.webp",
+            "/assets/series-25-cover_200.webp",
+            "/assets/avatars-32143-de83b620abbec957.webp"
+          ]
+        },
+        {
+          "href": "/lists/3099-good-storiesmanga-manhwa-novel",
+          "title": "good stories(manga, manhwa, novel)",
+          "creator": "hc23",
+          "counts": [
+            "271",
+            "3",
+            "26"
+          ],
+          "images": [
+            "/assets/novels-1261-cover_200.webp",
+            "/assets/novels-9-cover_200.webp",
+            "/assets/novels-78-cover_200.webp",
+            "/assets/novels-53-cover_200.webp",
+            "/assets/novels-59-cover_200.webp",
+            "/assets/novels-63-cover_200.webp",
+            "/assets/novels-13-cover_200.webp",
+            "/assets/novels-58-cover_200.webp",
+            "/assets/avatars-28001-4c0caab29000d30a.webp"
+          ]
+        },
+        {
+          "href": "/lists/3091-romanceshi",
+          "title": "RomanceShi",
+          "creator": "ohnoxx1",
+          "counts": [
+            "207",
+            "2",
+            "17"
+          ],
+          "images": [
+            "/assets/series-754-cover_200.webp",
+            "/assets/series-165-cover_200.webp",
+            "/assets/series-2061-cover_200.webp",
+            "/assets/series-510-cover_200.webp",
+            "/assets/series-2038-cover_200.webp",
+            "/assets/series-1262-cover_200.webp",
+            "/assets/series-2408-cover_200.webp",
+            "/assets/series-1501-cover_200.webp",
+            "/assets/avatars-38270-102141520d0e2934.webp"
+          ]
+        },
+        {
+          "href": "/lists/3088-peak-manhwa",
+          "title": "Peak Manhwa 🔥",
+          "creator": "Dj30",
+          "counts": [
+            "127",
+            "0",
+            "7"
+          ],
+          "images": [
+            "/assets/series-30-cover_200.webp",
+            "/assets/series-2-cover_200.webp",
+            "/assets/series-5-cover_200.webp",
+            "/assets/series-14-cover_200.webp",
+            "/assets/series-33-cover_200.webp",
+            "/assets/series-8-cover_200.webp",
+            "/assets/series-53-cover_200.webp",
+            "/assets/avatars-47545-feb37d130be23f07.webp"
+          ]
+        },
+        {
+          "href": "/lists/3079-op-mc",
+          "title": "OP MC",
+          "creator": "Achintyan",
+          "counts": [
+            "220",
+            "3",
+            "20"
+          ],
+          "images": [
+            "/assets/novels-23-cover_200.webp",
+            "/assets/novels-464-cover_200.webp",
+            "/assets/novels-18-cover_200.webp",
+            "/assets/novels-99-cover_200.webp",
+            "/assets/novels-276-cover_200.webp",
+            "/assets/series-94-cover_200.webp",
+            "/assets/novels-382-cover_200.webp",
+            "/assets/novels-863-cover_200.webp",
+            "/assets/avatars-420-58b5a96ea650f9a0.webp"
+          ]
+        },
+        {
+          "href": "/lists/3068-regression",
+          "title": "Regression",
+          "creator": "Yuriko_Weise",
+          "counts": [
+            "49",
+            "0",
+            "3"
+          ],
+          "images": [
+            "/assets/series-918-cover_200.webp",
+            "/assets/novels-933-cover_200.webp",
+            "/assets/novels-14304-cover_200.webp",
+            "/assets/avatars-48140-1075a26d8c2650cf.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Popular Lists",
+      "items": [
+        {
+          "href": "/lists/1-peakmust-read",
+          "title": "Peak(must read)",
+          "creator": "Javier_Asrahan",
+          "counts": [
+            "6.0K",
+            "45",
+            "18"
+          ],
+          "images": [
+            "/assets/series-6-cover_200.webp",
+            "/assets/series-4-cover_200.webp",
+            "/assets/series-14-cover_200.webp",
+            "/assets/series-3-cover_200.webp",
+            "/assets/series-13-cover_200.webp",
+            "/assets/series-11-cover_200.webp",
+            "/assets/series-47-cover_200.webp",
+            "/assets/series-32-cover_200.webp",
+            "/assets/avatars-51-39dd768eec67df8f.webp"
+          ]
+        },
+        {
+          "href": "/lists/4-goopies",
+          "title": "Goopies~",
+          "creator": "LazyEmperor",
+          "counts": [
+            "5.0K",
+            "30",
+            "35"
+          ],
+          "images": [
+            "/assets/series-4-cover_200.webp",
+            "/assets/series-11-cover_200.webp",
+            "/assets/series-3-cover_200.webp",
+            "/assets/series-5-cover_200.webp",
+            "/assets/series-50-cover_200.webp",
+            "/assets/series-29-cover_200.webp",
+            "/assets/series-19-cover_200.webp",
+            "/assets/series-102-cover_200.webp",
+            "/assets/avatars-53-bd8a135bbf720624.webp"
+          ]
+        },
+        {
+          "href": "/lists/32-sevens-list",
+          "title": "Sevens List",
+          "creator": "SEVEN",
+          "counts": [
+            "3.2K",
+            "11",
+            "100"
+          ],
+          "images": [
+            "/assets/series-32-cover_200.webp",
+            "/assets/series-29-cover_200.webp",
+            "/assets/series-17-cover_200.webp",
+            "/assets/series-176-cover_200.webp",
+            "/assets/series-57-cover_200.webp",
+            "/assets/series-236-cover_200.webp",
+            "/assets/series-223-cover_200.webp",
+            "/assets/series-50-cover_200.webp",
+            "/assets/avatars-87-ca497a736671e349.webp"
+          ]
+        },
+        {
+          "href": "/lists/46-read",
+          "title": "read",
+          "creator": "Felippe",
+          "counts": [
+            "2.9K",
+            "2",
+            "3"
+          ],
+          "images": [
+            "/assets/series-815-cover_200.webp",
+            "/assets/novels-75-cover_200.webp",
+            "/assets/novels-53-cover_200.webp",
+            "/assets/avatars-163-3d0dd95f46634863.webp"
+          ]
+        },
+        {
+          "href": "/lists/3-goop",
+          "title": "Goop",
+          "creator": "LazyEmperor",
+          "counts": [
+            "2.3K",
+            "15",
+            "40"
+          ],
+          "images": [
+            "/assets/series-12-cover_200.webp",
+            "/assets/series-8-cover_200.webp",
+            "/assets/series-6-cover_200.webp",
+            "/assets/series-75-cover_200.webp",
+            "/assets/series-58-cover_200.webp",
+            "/assets/series-40-cover_200.webp",
+            "/assets/series-34-cover_200.webp",
+            "/assets/series-86-cover_200.webp",
+            "/assets/avatars-53-bd8a135bbf720624.webp"
+          ]
+        },
+        {
+          "href": "/lists/5-not-goop",
+          "title": "Not Goop",
+          "creator": "LazyEmperor",
+          "counts": [
+            "2.0K",
+            "14",
+            "56"
+          ],
+          "images": [
+            "/assets/series-2-cover_200.webp",
+            "/assets/series-10-cover_200.webp",
+            "/assets/series-9-cover_200.webp",
+            "/assets/series-78-cover_200.webp",
+            "/assets/series-35-cover_200.webp",
+            "/assets/series-98-cover_200.webp",
+            "/assets/series-106-cover_200.webp",
+            "/assets/series-164-cover_200.webp",
+            "/assets/avatars-53-bd8a135bbf720624.webp"
+          ]
+        },
+        {
+          "href": "/lists/39-peak-romance",
+          "title": "Peak romance",
+          "creator": "Charum",
+          "counts": [
+            "2.0K",
+            "19",
+            "68"
+          ],
+          "images": [
+            "/assets/series-332-cover_200.webp",
+            "/assets/series-43-cover_200.webp",
+            "/assets/series-165-cover_200.webp",
+            "/assets/series-117-cover_200.webp",
+            "/assets/series-306-cover_200.webp",
+            "/assets/series-215-cover_200.webp",
+            "/assets/series-553-cover_200.webp",
+            "/assets/series-541-cover_200.webp",
+            "/assets/avatars-14-c89210136f4220c2.webp"
+          ]
+        },
+        {
+          "href": "/lists/61-recommendations-for-anyone-new-to-manhwamangamanhua",
+          "title": "Recommendations For anyone new to Manhwa/Manga/Manhua",
+          "creator": "Zxg",
+          "counts": [
+            "1.7K",
+            "9",
+            "96"
+          ],
+          "images": [
+            "/assets/series-3-cover_200.webp",
+            "/assets/series-4-cover_200.webp",
+            "/assets/series-5-cover_200.webp",
+            "/assets/series-1-cover_200.webp",
+            "/assets/series-6-cover_200.webp",
+            "/assets/series-11-cover_200.webp",
+            "/assets/series-29-cover_200.webp",
+            "/assets/series-50-cover_200.webp",
+            "/assets/avatars-362-a330c3125c8aba05.webp"
+          ]
+        },
+        {
+          "href": "/lists/932-part-14-list-of-stuff-that-i-will-read-by-rolling-some-dice-and-reading-whatever-it-chooses-3",
+          "title": "(Part 1/4) List of stuff that I will read by rolling some dice and reading whatever it chooses :3",
+          "creator": "LazyEmperor",
+          "counts": [
+            "1.7K",
+            "15",
+            "100"
+          ],
+          "images": [
+            "/assets/series-29-cover_200.webp",
+            "/assets/series-2208-cover_200.webp",
+            "/assets/series-1205-cover_200.webp",
+            "/assets/series-123-cover_200.webp",
+            "/assets/series-53-cover_200.webp",
+            "/assets/series-2424-cover_200.webp",
+            "/assets/series-2343-cover_200.webp",
+            "/assets/series-2505-cover_200.webp",
+            "/assets/avatars-53-bd8a135bbf720624.webp"
+          ]
+        },
+        {
+          "href": "/lists/925-fangys-manhua-picks",
+          "title": "Fangy’s Manhua Picks.",
+          "creator": "Fangy",
+          "counts": [
+            "1.1K",
+            "16",
+            "59"
+          ],
+          "images": [
+            "/assets/series-56-cover_200.webp",
+            "/assets/series-815-cover_200.webp",
+            "/assets/series-451-cover_200.webp",
+            "/assets/series-787-cover_200.webp",
+            "/assets/series-140-cover_200.webp",
+            "/assets/series-524-cover_200.webp",
+            "/assets/series-308-cover_200.webp",
+            "/assets/series-495-cover_200.webp",
+            "/assets/avatars-1-b29093da7db354cf.webp"
+          ]
+        },
+        {
+          "href": "/lists/1351-fangys-manhwa-picks",
+          "title": "Fangy’s Manhwa Picks.",
+          "creator": "Fangy",
+          "counts": [
+            "992",
+            "12",
+            "93"
+          ],
+          "images": [
+            "/assets/series-3-cover_200.webp",
+            "/assets/series-4-cover_200.webp",
+            "/assets/series-5-cover_200.webp",
+            "/assets/series-11-cover_200.webp",
+            "/assets/series-50-cover_200.webp",
+            "/assets/series-29-cover_200.webp",
+            "/assets/series-14-cover_200.webp",
+            "/assets/series-9-cover_200.webp",
+            "/assets/avatars-1-b29093da7db354cf.webp"
+          ]
+        },
+        {
+          "href": "/lists/6-fav-510-bl",
+          "title": "Fav 5/10 bl",
+          "creator": "Kaito_sena",
+          "counts": [
+            "913",
+            "2",
+            "3"
+          ],
+          "images": [
+            "/assets/series-4-cover_200.webp",
+            "/assets/series-58-cover_200.webp",
+            "/assets/series-276-cover_200.webp",
+            "/assets/avatars-6-cf12c77f68b2c218.webp"
+          ]
+        }
+      ]
+    }
+  ],
+  "chat": [
+    {
+      "name": "reklawykS7",
+      "message": "I'm bored, you filthy commoners, entertain me",
+      "avatar": "/assets/avatars-22944-026f8348c467b320.webp"
+    },
+    {
+      "name": "Froggy_San",
+      "message": "No ❌❌❌",
+      "avatar": "/assets/avatars-176-01c54c3d3bfb28be.webp"
+    },
+    {
+      "name": "Valerius",
+      "message": "Granny u can't even think straight 😭☝🏻",
+      "avatar": "/assets/avatars-674-9b1ff7ccfb0e18dc.webp"
+    },
+    {
+      "name": "Monarch",
+      "message": "Y’all stay safe doe",
+      "avatar": "/assets/avatars-39350-b6781ceb245db4f1.webp"
+    }
+  ]
+}

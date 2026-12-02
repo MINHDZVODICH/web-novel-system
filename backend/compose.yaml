@@ -1,0 +1,23 @@
+name: postgres
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-novelverse}
+      POSTGRES_USER: novelverse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your environment}
+      PGDATA: /data/pgdata
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - novelverse_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U novelverse -d ${POSTGRES_DB:-novelverse}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  novelverse_data:
+    name: novelverse_data

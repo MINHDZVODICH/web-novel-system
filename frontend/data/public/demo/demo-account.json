@@ -1,0 +1,29 @@
+{
+  "username": "DemoReader",
+  "email": "demo@local.test",
+  "passwordDigest": "588c55f3ce2b8569b153c5abbf13f9f74308b88a20017cc699b835cc93195d16",
+  "profile": {
+    "username": "DemoReader",
+    "avatar": "",
+    "banner": "",
+    "color": "#d5deeb",
+    "colors": [],
+    "angle": 90,
+    "font": "",
+    "reputation": 0,
+    "followers": 0,
+    "following": 0,
+    "secondsRead": 0,
+    "badges": [],
+    "bio": "",
+    "bioDoc": null,
+    "joined": "2026-10-17T00:00:00Z",
+    "views": 0,
+    "stats": {
+      "chapters_read": 0,
+      "series_read": 0,
+      "comments": 0
+    },
+    "history": []
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "rules": [
+    {
+      "tag": "h1",
+      "text": "Rules"
+    },
+    {
+      "tag": "p",
+      "text": "These are the ground rules for taking part on NovelVerse, mostly what's fine to post in\n\t\t\tcomments, and what happens when it isn't. They apply everywhere on the site. Reading and\n\t\t\tbrowsing don't require much; the guidelines below are about the parts where you post. By\n\t\t\tcommenting or otherwise contributing, you agree to follow them."
+    },
+    {
+      "tag": "h2",
+      "text": "The basics"
+    },
+    {
+      "tag": "li",
+      "text": "Be decent to other people. No harassment, targeted abuse, or threats."
+    },
+    {
+      "tag": "li",
+      "text": "No spam, ads, scams, malicious links, or mass-posting."
+    },
+    {
+      "tag": "li",
+      "text": "Don't post other people's private information, and don't impersonate other users or\n\t\t\t\t\tstaff."
+    },
+    {
+      "tag": "li",
+      "text": "Use spoiler tags for anything ahead of the chapter you're commenting under."
+    },
+    {
+      "tag": "h2",
+      "text": "Comment sections and images"
+    },
+    {
+      "tag": "p",
+      "text": "Images in comments are held to different standards depending on where you're\n\t\t\t\tposting. There are three surfaces, from strictest to most permissive:"
+    },
+    {
+      "tag": "h3",
+      "text": "1. The general comment section"
+    },
+    {
+      "tag": "p",
+      "text": "The site-wide feed on the front page. Because it's front and center and everyone\n\t\t\t\t\t\tsees it, it's the most strictly moderated surface on the site. No lewd, borderline, or NSFW images at all, regardless of the site content mode you have toggled. Keep images here\n\t\t\t\t\t\tsafe-for-work. Breaking this can cost you your image-posting permissions or, in\n\t\t\t\t\t\tclear or repeated cases, your account."
+    },
+    {
+      "tag": "h3",
+      "text": "2. Safe / suggestive series & chapter comments"
+    },
+    {
+      "tag": "p",
+      "text": "The comment sections attached to individual non-erotica series and their chapters.\n\t\t\t\t\t\tThese are more relaxed. Lewd and suggestive images are allowed here, including\n\t\t\t\t\t\timages pulled directly from the series you're commenting under. Full-on explicit / pornographic imagery is not. That belongs on the erotica surface below. Keep it to suggestive, not\n\t\t\t\t\t\texplicit."
+    },
+    {
+      "tag": "h3",
+      "text": "3. Erotica / pornographic series & chapter comments"
+    },
+    {
+      "tag": "p",
+      "text": "The comment sections on adult (18+) series and their chapters. Fully explicit images\n\t\t\t\t\t\tare allowed here, but they should stay on-topic: relevant to the series\n\t\t\t\t\t\tyou're posting under, or to closely related series on the site. Random, unrelated porn images or gifs are not allowed and can cost you your image permissions or your account."
+    },
+    {
+      "tag": "h2",
+      "text": "What counts as lewd"
+    },
+    {
+      "tag": "p",
+      "text": "The rule is a single test: would a reasonable person say this image exists to be arousing, rather than to depict a\n\t\t\t\t\tcharacter or a scene? If yes, it's lewd. It's judged by intent and framing, not by body type or how much skin\n\t\t\t\thappens to be visible."
+    },
+    {
+      "tag": "p",
+      "text": "The examples below are just illustrations of that test, not a checklist to be lawyered.\n\t\t\t\tSomething can tick an example box and still be fine, or tick none and still fail the test."
+    },
+    {
+      "tag": "p",
+      "text": "Typically lewd:"
+    },
+    {
+      "tag": "li",
+      "text": "Nudity or partial nudity (exposed genitals, breasts; sheer or see-through clothing)."
+    },
+    {
+      "tag": "li",
+      "text": "Underwear, lingerie, or swimwear presented as the point of the image rather than incidental to a scene."
+    },
+    {
+      "tag": "li",
+      "text": "Clothing depicted as wet, torn, or slipping to reveal."
+    },
+    {
+      "tag": "li",
+      "text": "Poses, expressions, or acts staged to be arousing: arched backs, spread legs, suggestive\n\t\t\t\t\texpressions, implied arousal."
+    },
+    {
+      "tag": "li",
+      "text": "Framing that isolates and emphasizes sexual body parts (camera focused on chest or crotch,\n\t\t\t\t\tcropped to that region)."
+    },
+    {
+      "tag": "p",
+      "text": "Typically fine:"
+    },
+    {
+      "tag": "li",
+      "text": "Fully clothed characters, regardless of body proportions or how form-fitting the outfit is."
+    },
+    {
+      "tag": "li",
+      "text": "Incidental or tasteful cleavage on a character in a non-sexual context."
+    },
+    {
+      "tag": "li",
+      "text": "Screenshots and art where the pose, expression, and framing aren't there to titillate."
+    },
+    {
+      "tag": "p",
+      "text": "In short: revealing or curvy isn't the same as lewd. What matters is whether the image is\n\t\t\t\tthere to arouse."
+    },
+    {
+      "tag": "h2",
+      "text": "Karma and alternate accounts"
+    },
+    {
+      "tag": "p",
+      "text": "Karma is meant to reflect real contributions from real people. Farming karma with alternate accounts is not allowed. This includes upvoting yourself, running voting rings, or otherwise using\n\t\t\t\tmultiple accounts to inflate your own (or a friend's) karma or standing."
+    },
+    {
+      "tag": "p",
+      "text": "Depending on severity and history, we may reduce or reset the karma involved, remove the\n\t\t\t\talternate accounts, and, for repeat or egregious offenders, permanently ban your main\n\t\t\t\taccount."
+    },
+    {
+      "tag": "h2",
+      "text": "How we enforce"
+    },
+    {
+      "tag": "p",
+      "text": "Moderation isn't one-size-fits-all. Depending on what happened, how bad it was, and your\n\t\t\t\thistory, actions can include any of:"
+    },
+    {
+      "tag": "li",
+      "text": "A warning or removal of the offending content."
+    },
+    {
+      "tag": "li",
+      "text": "Temporary restriction of specific\n\t\t\t\t\tpermissions, most commonly the ability to post images in comments."
+    },
+    {
+      "tag": "li",
+      "text": "Permanent removal of image-posting permissions."
+    },
+    {
+      "tag": "li",
+      "text": "A reduction or reset of karma."
+    },
+    {
+      "tag": "li",
+      "text": "A temporary suspension of your account."
+    },
+    {
+      "tag": "li",
+      "text": "A permanent ban, including for repeat offenses."
+    },
+    {
+      "tag": "p",
+      "text": "We enforce at our discretion and don't have to escalate in order. Clear-cut or severe\n\t\t\t\tviolations (illegal content, CSAM, coordinated abuse) can result in\n\t\t\t\tan immediate permanent ban. Evading a ban or restriction with a new account is itself a\n\t\t\t\tviolation."
+    },
+    {
+      "tag": "h2",
+      "text": "Reporting and appeals"
+    },
+    {
+      "tag": "p",
+      "text": "If you see something that breaks these rules, report it so a moderator can take a look. If\n\t\t\t\tyou think an action against your account was a mistake, you can reach us through the contact page."
+    }
+  ],
+  "privacy": [
+    {
+      "tag": "h1",
+      "text": "Privacy policy"
+    },
+    {
+      "tag": "p",
+      "text": "Last updated June 2026."
+    },
+    {
+      "tag": "p",
+      "text": "NovelVerse is a manga/manhwa/manhua reader. This page explains what we collect, why,\n\t\t\tand who we share it with. We keep it short because we collect little: we don't sell\n\t\t\tdata, and we don't run third-party advertising or tracking."
+    },
+    {
+      "tag": "h2",
+      "text": "What we collect"
+    },
+    {
+      "tag": "li",
+      "text": "Account information. When you sign\n\t\t\t\t\tup we store your username, email address, and a securely hashed password (we never\n\t\t\t\t\tstore the password itself). If you sign in with Google, we receive the verified\n\t\t\t\t\temail address associated with your Google account and link it to your account."
+    },
+    {
+      "tag": "li",
+      "text": "Profile content. Anything you\n\t\t\t\t\tchoose to add (display avatar, banner, bio, and username color), plus reading-related\n\t\t\t\t\tstats tied to your account (e.g. chapters read)."
+    },
+    {
+      "tag": "li",
+      "text": "Preferences. Your content-visibility\n\t\t\t\t\tsettings (e.g. which content ratings and genres to show or hide)."
+    },
+    {
+      "tag": "li",
+      "text": "Messages you send us. If you use the\n\t\t\t\t\tcontact form, we receive the message and any optional name/email you include so we\n\t\t\t\t\tcan reply."
+    },
+    {
+      "tag": "li",
+      "text": "Technical data. Your IP address is\n\t\t\t\t\tused transiently for security and rate limiting (limiting abusive sign-in, sign-up,\n\t\t\t\t\tpassword-reset, and contact requests). We don't build advertising profiles from it."
+    },
+    {
+      "tag": "h2",
+      "text": "Cookies"
+    },
+    {
+      "tag": "p",
+      "text": "We use a small number of first-party cookies, all functional:"
+    },
+    {
+      "tag": "li",
+      "text": "Session cookie: keeps you logged in.\n\t\t\t\t\tIt's long-lived (about 90 days) so you don't have to sign in constantly."
+    },
+    {
+      "tag": "li",
+      "text": "CSRF cookie: a security token that\n\t\t\t\t\tprotects form submissions from cross-site request forgery."
+    },
+    {
+      "tag": "li",
+      "text": "Content-mode cookie: remembers your\n\t\t\t\t\tSafe / 18+ content toggle."
+    },
+    {
+      "tag": "p",
+      "text": "We don't use advertising or analytics cookies. Clearing these cookies simply logs you\n\t\t\t\tout and resets your content toggle."
+    },
+    {
+      "tag": "h2",
+      "text": "Who we share data with"
+    },
+    {
+      "tag": "p",
+      "text": "We don't sell your data. We rely on a few service providers to run the site, and share\n\t\t\t\tonly what each needs to do its job:"
+    },
+    {
+      "tag": "li",
+      "text": "Google: only if you choose \"Continue\n\t\t\t\t\twith Google,\" to verify your identity and email for sign-in."
+    },
+    {
+      "tag": "li",
+      "text": "Cloudflare: powers our bot/abuse\n\t\t\t\t\tchallenge on the sign-in, sign-up, and contact forms."
+    },
+    {
+      "tag": "li",
+      "text": "Email delivery: sends our\n\t\t\t\t\ttransactional emails, such as email verification and password resets."
+    },
+    {
+      "tag": "li",
+      "text": "Image hosting: we host images you\n\t\t\t\t\tupload, such as your avatar and banner, with infrastructure providers."
+    },
+    {
+      "tag": "h2",
+      "text": "Your choices"
+    },
+    {
+      "tag": "li",
+      "text": "You can view and update your profile, email, and password in your account settings."
+    },
+    {
+      "tag": "li",
+      "text": "You can remove your avatar or banner at any time."
+    },
+    {
+      "tag": "li",
+      "text": "You can request deletion of your account and associated personal data by contacting\n\t\t\t\t\tus (see below)."
+    },
+    {
+      "tag": "h2",
+      "text": "Data retention"
+    },
+    {
+      "tag": "p",
+      "text": "We keep account data for as long as your account exists. If you delete your account, we\n\t\t\t\tremove the associated personal data, except where we're required to retain something for\n\t\t\t\tlegal or security reasons."
+    },
+    {
+      "tag": "h2",
+      "text": "Children"
+    },
+    {
+      "tag": "p",
+      "text": "NovelVerse is not intended for children under 13 (or the minimum age of digital consent\n\t\t\t\tin your country). Some content is age-restricted and gated behind an explicit toggle."
+    },
+    {
+      "tag": "h2",
+      "text": "Changes"
+    },
+    {
+      "tag": "p",
+      "text": "We may update this policy from time to time. When we do, we'll revise the \"last updated\"\n\t\t\t\tdate above. Significant changes will be communicated on the site."
+    },
+    {
+      "tag": "h2",
+      "text": "Contact"
+    },
+    {
+      "tag": "p",
+      "text": "Questions about this policy or your data? Reach us through the contact page."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "opencode-ssm-sync",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test sync-token.test.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-ssm": "^3.1175.0"
+  }
+}

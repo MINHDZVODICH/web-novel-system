@@ -1,0 +1,39 @@
+sequenceDiagram
+    autonumber
+    actor Author as Tác giả
+    participant UI as Details
+    participant API as API và Session Guard
+    participant Catalog as WorkDetailsService
+    participant Media as Media ports
+    participant DB as PostgreSQL
+    UI->>API: GET works/workId/manuscript
+    API-->>UI: OwnedWork và version
+    Author->>UI: Sửa title, synopsis, cover, genres và warnings
+    Author->>UI: Save
+    UI->>UI: Kiểm toàn bộ form
+    opt Chọn bìa mới
+        UI->>Media: Upload và xác minh bìa như UC3.1
+        Media-->>UI: coverId ready hoặc lỗi ảnh
+    end
+    UI->>API: PATCH works/workId với metadata và expectedVersion
+    API->>Catalog: updateDetails principal và payload
+    Catalog->>DB: BEGIN, khóa user rồi work, kiểm owner, lock, version
+    alt Quyền hoặc version không đạt
+        Catalog->>DB: ROLLBACK
+        API-->>UI: 401,403,404 hoặc409, giữ form
+    else Được sửa
+        Catalog->>Media: lockReadyCover với owner và coverId
+        Catalog->>DB: Kiểm metadata sau merge và taxonomy
+        alt Có dữ liệu không hợp lệ
+            Catalog->>DB: ROLLBACK cả metadata và genres
+            API-->>UI: Lỗi từng trường
+        else Hợp lệ
+            Catalog->>DB: Lưu metadata, genres, warnings và effective rating
+            Catalog->>DB: Cập nhật reference bìa, version, Updated và COMMIT
+            API-->>UI: 200 OwnedWork mới
+            UI-->>Author: Saved tại Details
+        end
+    end
+    Note over Catalog,DB: Giữ medium/type, slug, status, visibility và chapter revisions
+    Note over API,DB: GET public sau commit thấy metadata mới, không cần cùng phiên đăng nhập
+    Note over Media,DB: PATCH lỗi giữ bìa cũ, bìa mới không gắn được sẽ được GC dọn

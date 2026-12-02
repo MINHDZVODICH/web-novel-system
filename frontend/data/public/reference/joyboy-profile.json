@@ -1,0 +1,35 @@
+{
+  "username": "Joyboy00766",
+  "avatar": "/assets/public/avatars-32399-56cbfd2adc93b85a.webp",
+  "banner": "/assets/public/banners-32399-557335c415f25833.webp",
+  "color": "#0f172a",
+  "colors": [],
+  "angle": 90,
+  "font": "'Cinzel', Georgia, serif",
+  "reputation": 3858,
+  "followers": 80,
+  "following": 80,
+  "secondsRead": 208716,
+  "badges": [
+    {
+      "label": "Unbroken",
+      "group": "streak",
+      "icon": "Staryu"
+    },
+    {
+      "label": "Bookworm",
+      "group": "readtime",
+      "icon": "BookOpen"
+    }
+  ],
+  "bio": "Sharing reading recommendations and meeting fellow readers.",
+  "bioDoc": null,
+  "joined": "2026-08-11T21:06:51.566338+00:00",
+  "views": 53,
+  "stats": {
+    "chapters_read": 803,
+    "series_read": 7,
+    "comments": 3130
+  },
+  "history": []
+}

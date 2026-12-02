@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Production / Build
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Debug
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# Local frontend verification artifacts
+frontend/.impeccable/review/
+frontend/research/implementation/
+
+# Tool & agent caches
+.playwright-mcp/
+.superpowers/
+.codegraph/
+.agents/
+frontend/.playwright-mcp/
+frontend/.codegraph/
+
+# AI agent / CLI installs (local only — never commit or push)
+/superpowers/
+/.agents/
+/.claude/
+/.codex/
+/.opencode/
+/.cursor/
+/.impeccable/
+
+/infra/data-volume/volume-data.tar.gz

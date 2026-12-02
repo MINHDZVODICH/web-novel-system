@@ -1,0 +1,7 @@
+ALTER TABLE media_references ADD CONSTRAINT media_references_work_id_fkey FOREIGN KEY(work_id) REFERENCES works(id);
+ALTER TABLE media_assets ADD CONSTRAINT media_assets_owner_id_fkey FOREIGN KEY(owner_id) REFERENCES users(id);
+ALTER TABLE works ADD CONSTRAINT work_state_check CHECK(status IN ('draft','releasing','hiatus','completed') AND visibility IN ('private','public','hidden') AND (status<>'draft' OR visibility='private') AND chapter_count>=published_chapter_count AND published_chapter_count>=0 AND version>0);
+ALTER TABLE works ADD CONSTRAINT work_rating_check CHECK(declared_content_rating IN ('safe','mature') AND effective_content_rating IN ('safe','mature') AND (admin_content_rating_floor IS NULL OR admin_content_rating_floor IN ('safe','mature')));
+ALTER TABLE taxonomies ADD CONSTRAINT taxonomy_check CHECK(kind IN ('genre','tag','warning') AND minimum_content_rating IN ('safe','mature') AND version>0);
+ALTER TABLE media_assets ADD CONSTRAINT media_state_check CHECK(state IN ('pending','ready','rejected','pending_delete','deleted') AND declared_size BETWEEN 1 AND 5242880 AND (state<>'ready' OR (checksum IS NOT NULL AND verified_object_key IS NOT NULL AND source_version_id IS NOT NULL AND width>=600 AND height>=800 AND width::bigint*height<=40000000)));
+ALTER TABLE create_receipts ADD CONSTRAINT receipt_window_check CHECK(created_at<retry_until AND retry_until<=retain_until);

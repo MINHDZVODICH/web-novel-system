@@ -1,0 +1,1 @@
+CREATE TABLE status_warning_preferences(user_id uuid NOT NULL REFERENCES users(id),status varchar(12) NOT NULL CHECK(status IN ('completed','hiatus')),dismissed boolean NOT NULL DEFAULT false,updated_at timestamptz(3) NOT NULL DEFAULT now(),PRIMARY KEY(user_id,status));

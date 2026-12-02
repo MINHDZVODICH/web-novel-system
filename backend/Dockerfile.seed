@@ -1,0 +1,12 @@
+# syntax=docker/dockerfile:1
+
+ARG BASE_IMAGE=web-novel-system-backend:latest
+FROM ${BASE_IMAGE}
+
+COPY --chown=node:node storage/public/assets /app/storage/public/assets
+COPY --chown=node:node frontend/data /app/frontend/data
+
+WORKDIR /app/backend
+USER node
+
+CMD ["npm", "run", "db:seed:cloud"]

@@ -1,0 +1,2 @@
+ALTER TABLE chapter_imports ADD COLUMN declared_size INTEGER, ADD COLUMN file_name VARCHAR(255), ADD COLUMN started_at TIMESTAMPTZ(3), ADD COLUMN total_errors INTEGER NOT NULL DEFAULT 0, ADD COLUMN source_deleted_at TIMESTAMPTZ(3);
+ALTER TABLE chapter_imports ADD CONSTRAINT import_upload_size CHECK(declared_size IS NULL OR declared_size BETWEEN 1 AND 209715200), ADD CONSTRAINT import_error_count CHECK(total_errors>=0);

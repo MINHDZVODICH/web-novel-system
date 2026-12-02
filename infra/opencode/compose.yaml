@@ -1,0 +1,51 @@
+name: novel-ai-engine
+
+services:
+  opencode:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: novel-ai-engine-opencode:2.2.6
+    container_name: novel-ai-engine-opencode-1
+    init: true
+    read_only: true
+    user: "10001:10001"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:4096:4096"
+    volumes:
+      - opencode-state:/home/opencode
+      - opencode-workspace:/workspace:ro
+    tmpfs:
+      - /tmp:rw,nosuid,size=64m
+    command:
+      - serve
+      - --service
+      - --hostname
+      - 0.0.0.0
+      - --port
+      - "4096"
+      - --cors
+      - http://127.0.0.1:3001
+      - --cors
+      - http://localhost:3001
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1024M
+          pids: 256
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:4096/ || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  opencode-state:
+  opencode-workspace:

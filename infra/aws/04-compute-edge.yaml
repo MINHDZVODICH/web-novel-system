@@ -1,0 +1,1578 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: NovelVerse Stack 04 - Hybrid ECS Fargate + EC2 ASG/EBS compute, Cloud Map, Public ALB with X-Origin-Verify, CloudFront OAC + Signed URLs, Secrets Manager, CloudWatch, CloudTrail, and AWS Budgets.
+
+Parameters:
+  Prefix:
+    Type: String
+    Default: novelverse
+    AllowedPattern: '^[a-z0-9-]+$'
+  OpsAlertEmail:
+    Type: String
+    Default: ''
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+  PublicSubnetA:
+    Type: AWS::EC2::Subnet::Id
+  PublicSubnetB:
+    Type: AWS::EC2::Subnet::Id
+  PrivateAppSubnetA:
+    Type: AWS::EC2::Subnet::Id
+  PrivateAppSubnetB:
+    Type: AWS::EC2::Subnet::Id
+  AlbSGId:
+    Type: AWS::EC2::SecurityGroup::Id
+  AppFargateSGId:
+    Type: AWS::EC2::SecurityGroup::Id
+  WorkerEc2SGId:
+    Type: AWS::EC2::SecurityGroup::Id
+  RdsEndpoint:
+    Type: String
+  RdsPort:
+    Type: String
+    Default: '5432'
+  RdsInstanceId:
+    Type: String
+  DbSecretArn:
+    Type: String
+    Default: ''
+  DatabaseUrl:
+    Type: String
+    NoEcho: true
+    Default: ''
+  RedisEndpoint:
+    Type: String
+  RedisPort:
+    Type: String
+    Default: '6379'
+  RedisSecretArn:
+    Type: String
+    Default: ''
+  RedisUrl:
+    Type: String
+    NoEcho: true
+    Default: ''
+  MediaBucketName:
+    Type: String
+  MediaBucketRegionalDomainName:
+    Type: String
+  VerifyQueueUrl:
+    Type: String
+  ResultQueueUrl:
+    Type: String
+  OpsAlertTopicArn:
+    Type: String
+  UploadPolicyArn:
+    Type: String
+  WorkerMediaPolicyArn:
+    Type: String
+  CloudSeedPolicyArn:
+    Type: String
+  SesSendPolicyArn:
+    Type: String
+  FrontendImage:
+    Type: String
+  BackendImage:
+    Type: String
+  OpenCodeImage:
+    Type: String
+  SsmSyncImage:
+    Type: String
+  SeedImage:
+    Type: String
+    Default: ''
+  WebOrigin:
+    Type: String
+    Default: ''
+  SesFromEmail:
+    Type: String
+  OriginVerifySecret:
+    Type: String
+    NoEcho: true
+    MinLength: 16
+  CloudFrontPublicKeyPem:
+    Type: String
+  CloudFrontPrivateKeyPem:
+    Type: String
+    NoEcho: true
+  JwtSigningKey:
+    Type: String
+    NoEcho: true
+    MinLength: 32
+  ResetTokenOutboxKey:
+    Type: String
+    NoEcho: true
+    MinLength: 64
+    MaxLength: 64
+  RankingsCursorSecret:
+    Type: String
+    NoEcho: true
+    MinLength: 32
+  InternalProxySecret:
+    Type: String
+    NoEcho: true
+    MinLength: 16
+  OpenAiApiKey:
+    Type: String
+    NoEcho: true
+    Default: ''
+  GoogleClientId:
+    Type: String
+    NoEcho: true
+    Default: ''
+  GoogleClientSecret:
+    Type: String
+    NoEcho: true
+    Default: ''
+  SeedAdminPassword:
+    Type: String
+    NoEcho: true
+    Default: ''
+  SeedDemoPassword:
+    Type: String
+    NoEcho: true
+    Default: ''
+  SmtpSecretArn:
+    Type: String
+    Default: ''
+  FrontendDesiredCount:
+    Type: Number
+    Default: 1
+  BackendDesiredCount:
+    Type: Number
+    Default: 1
+  WorkerDesiredCount:
+    Type: Number
+    Default: 1
+  OpenCodeDesiredCount:
+    Type: Number
+    Default: 1
+  Ec2InstanceType:
+    Type: String
+    Default: t3.small
+  Ec2AsgMinSize:
+    Type: Number
+    Default: 1
+  Ec2AsgMaxSize:
+    Type: Number
+    Default: 2
+  Ec2AsgDesiredCapacity:
+    Type: Number
+    Default: 1
+  EcsAmiId:
+    Type: 'AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>'
+    Default: /aws/service/ecs/optimized-ami/amazon-linux-2023/recommended/image_id
+
+Conditions:
+  HasOpsAlertEmail: !Not [!Equals [!Ref OpsAlertEmail, '']]
+  HasDbSecretArn: !Not [!Equals [!Ref DbSecretArn, '']]
+  NoDbSecretArn: !Equals [!Ref DbSecretArn, '']
+  HasRedisSecretArn: !Not [!Equals [!Ref RedisSecretArn, '']]
+  NoRedisSecretArn: !Equals [!Ref RedisSecretArn, '']
+  HasRedisUrlParam: !Not [!Equals [!Ref RedisUrl, '']]
+  HasSeedImage: !Not [!Equals [!Ref SeedImage, '']]
+  HasWebOrigin: !Not [!Equals [!Ref WebOrigin, '']]
+  HasOpenAiApiKey: !Not [!Equals [!Ref OpenAiApiKey, '']]
+  HasGoogleOAuth: !And [!Not [!Equals [!Ref GoogleClientId, '']], !Not [!Equals [!Ref GoogleClientSecret, '']]]
+  HasSeedAdminPassword: !Not [!Equals [!Ref SeedAdminPassword, '']]
+  HasSeedDemoPassword: !Not [!Equals [!Ref SeedDemoPassword, '']]
+  HasSmtpSecret: !Not [!Equals [!Ref SmtpSecretArn, '']]
+
+Resources:
+  JwtSigningKeySecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: !Sub '${Prefix}/jwt-signing-key'
+      SecretString: !Ref JwtSigningKey
+
+  ResetTokenOutboxKeySecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: !Sub '${Prefix}/reset-token-outbox-key'
+      SecretString: !Ref ResetTokenOutboxKey
+
+  RankingsCursorKeySecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: !Sub '${Prefix}/rankings-cursor-secret'
+      SecretString: !Ref RankingsCursorSecret
+
+  InternalProxyKeySecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: !Sub '${Prefix}/internal-proxy-secret'
+      SecretString: !Ref InternalProxySecret
+
+  CloudFrontPrivateKeySecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: !Sub '${Prefix}/cloudfront-private-key'
+      SecretString: !Ref CloudFrontPrivateKeyPem
+
+  OpenAiApiKeySecret:
+    Type: AWS::SecretsManager::Secret
+    Condition: HasOpenAiApiKey
+    Properties:
+      Name: !Sub '${Prefix}/openai-api-key'
+      SecretString: !Ref OpenAiApiKey
+
+  GoogleOAuthSecret:
+    Type: AWS::SecretsManager::Secret
+    Condition: HasGoogleOAuth
+    Properties:
+      Name: !Sub '${Prefix}/google-oauth'
+      SecretString: !Sub '{"clientId":"${GoogleClientId}","clientSecret":"${GoogleClientSecret}"}'
+
+  SeedAdminPasswordSecret:
+    Type: AWS::SecretsManager::Secret
+    Condition: HasSeedAdminPassword
+    Properties:
+      Name: !Sub '${Prefix}/seed-admin-password'
+      SecretString: !Ref SeedAdminPassword
+
+  SeedDemoPasswordSecret:
+    Type: AWS::SecretsManager::Secret
+    Condition: HasSeedDemoPassword
+    Properties:
+      Name: !Sub '${Prefix}/seed-demo-password'
+      SecretString: !Ref SeedDemoPassword
+
+  FallbackDatabaseUrlSecret:
+    Type: AWS::SecretsManager::Secret
+    Condition: NoDbSecretArn
+    Properties:
+      Name: !Sub '${Prefix}/database-url'
+      SecretString: !Ref DatabaseUrl
+
+  FallbackRedisUrlSecret:
+    Type: AWS::SecretsManager::Secret
+    Condition: NoRedisSecretArn
+    Properties:
+      Name: !Sub '${Prefix}/redis-url'
+      SecretString: !If [HasRedisUrlParam, !Ref RedisUrl, !Sub 'redis://${RedisEndpoint}:${RedisPort}']
+
+  OpenCodeActiveModelParam:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: !Sub '/${Prefix}/opencode/active-model'
+      Type: String
+      Value: '{"providerID":"openai","id":"gpt-4o-mini","variant":""}'
+      Description: Active AI translation/advisor model selected by admin for NovelVerse.
+
+  EcsTaskExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy
+      Policies:
+        - PolicyName: read-app-secrets
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:${Prefix}/*'
+                  - !If [HasDbSecretArn, !Ref DbSecretArn, !Ref 'AWS::NoValue']
+                  - !If [HasRedisSecretArn, !Ref RedisSecretArn, !Ref 'AWS::NoValue']
+
+  FrontendTaskRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: opencode-ssm-access
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - ssm:GetParameter
+                  - ssm:GetParameters
+                Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${Prefix}/opencode/*'
+              - Effect: Allow
+                Action: ssm:PutParameter
+                Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${Prefix}/opencode/active-model'
+
+  BackendTaskRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Ref UploadPolicyArn
+        - !Ref WorkerMediaPolicyArn
+
+  WorkerTaskRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Ref WorkerMediaPolicyArn
+        - !Ref SesSendPolicyArn
+
+  OpenCodeTaskRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: ssm-token-sync
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - ssm:PutParameter
+                  - ssm:GetParameter
+                Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${Prefix}/opencode/token'
+
+  SeedTaskRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Ref CloudSeedPolicyArn
+
+  EcsEc2InstanceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AmazonEC2ContainerServiceforEC2Role
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+
+  EcsEc2InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+        - !Ref EcsEc2InstanceRole
+
+  CloudMapNamespace:
+    Type: AWS::ServiceDiscovery::PrivateDnsNamespace
+    Properties:
+      Name: !Sub '${Prefix}.local'
+      Vpc: !Ref VpcId
+
+  BackendServiceDiscovery:
+    Type: AWS::ServiceDiscovery::Service
+    Properties:
+      Name: backend
+      DnsConfig:
+        NamespaceId: !GetAtt CloudMapNamespace.Id
+        DnsRecords:
+          - Type: A
+            TTL: 10
+      HealthCheckCustomConfig:
+        FailureThreshold: 1
+
+  OpenCodeServiceDiscovery:
+    Type: AWS::ServiceDiscovery::Service
+    Properties:
+      Name: opencode
+      DnsConfig:
+        NamespaceId: !GetAtt CloudMapNamespace.Id
+        DnsRecords:
+          - Type: A
+            TTL: 10
+      HealthCheckCustomConfig:
+        FailureThreshold: 1
+
+  EcsCluster:
+    Type: AWS::ECS::Cluster
+    Properties:
+      ClusterName: !Sub '${Prefix}-cluster'
+      ClusterSettings:
+        - Name: containerInsights
+          Value: enabled
+
+  Ec2LaunchTemplate:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateName: !Sub '${Prefix}-ecs-ec2-lt'
+      LaunchTemplateData:
+        ImageId: !Ref EcsAmiId
+        InstanceType: !Ref Ec2InstanceType
+        IamInstanceProfile:
+          Arn: !GetAtt EcsEc2InstanceProfile.Arn
+        SecurityGroupIds:
+          - !Ref WorkerEc2SGId
+        MetadataOptions:
+          HttpTokens: required
+          HttpEndpoint: enabled
+          HttpPutResponseHopLimit: 2
+        BlockDeviceMappings:
+          - DeviceName: /dev/xvda
+            Ebs:
+              VolumeSize: 30
+              VolumeType: gp3
+              Encrypted: true
+              DeleteOnTermination: true
+        UserData:
+          Fn::Base64: !Sub |
+            #!/bin/bash
+            set -euxo pipefail
+            echo "ECS_CLUSTER=${EcsCluster}" >> /etc/ecs/ecs.config
+            mkdir -p /mnt/ebs/opencode/.config/opencode /mnt/ebs/opencode/.local/share/opencode
+            if [ ! -f /mnt/ebs/opencode/.config/opencode/opencode.json ]; then
+              cat << 'EOF' > /mnt/ebs/opencode/.config/opencode/opencode.json
+            {"$schema":"https://opencode.ai/config.json","permissions":[{"action":"*","resource":"*","effect":"deny"}]}
+            EOF
+            fi
+            chown -R 10001:10001 /mnt/ebs/opencode
+            chmod 750 /mnt/ebs/opencode
+
+  Ec2AutoScalingGroup:
+    Type: AWS::AutoScaling::AutoScalingGroup
+    Properties:
+      AutoScalingGroupName: !Sub '${Prefix}-ecs-ec2-asg'
+      VPCZoneIdentifier:
+        - !Ref PrivateAppSubnetA
+        - !Ref PrivateAppSubnetB
+      LaunchTemplate:
+        LaunchTemplateId: !Ref Ec2LaunchTemplate
+        Version: !GetAtt Ec2LaunchTemplate.LatestVersionNumber
+      MinSize: !Ref Ec2AsgMinSize
+      MaxSize: !Ref Ec2AsgMaxSize
+      DesiredCapacity: !Ref Ec2AsgDesiredCapacity
+      HealthCheckType: EC2
+      HealthCheckGracePeriod: 300
+      NewInstancesProtectedFromScaleIn: false
+      Tags:
+        - Key: Name
+          Value: !Sub '${Prefix}-ecs-ec2'
+          PropagateAtLaunch: true
+
+  Ec2CapacityProvider:
+    Type: AWS::ECS::CapacityProvider
+    Properties:
+      Name: !Sub '${Prefix}-ec2-cp'
+      AutoScalingGroupProvider:
+        AutoScalingGroupArn: !Ref Ec2AutoScalingGroup
+        ManagedScaling:
+          Status: ENABLED
+          TargetCapacity: 100
+          MinimumScalingStepSize: 1
+          MaximumScalingStepSize: 1
+        ManagedTerminationProtection: DISABLED
+
+  EcsClusterCapacityProviderAssociation:
+    Type: AWS::ECS::ClusterCapacityProviderAssociations
+    Properties:
+      Cluster: !Ref EcsCluster
+      CapacityProviders:
+        - FARGATE
+        - !Ref Ec2CapacityProvider
+      DefaultCapacityProviderStrategy:
+        - CapacityProvider: FARGATE
+          Weight: 1
+
+  Alb:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Name: !Sub '${Prefix}-alb'
+      Scheme: internet-facing
+      Type: application
+      IpAddressType: ipv4
+      Subnets:
+        - !Ref PublicSubnetA
+        - !Ref PublicSubnetB
+      SecurityGroups:
+        - !Ref AlbSGId
+
+  FrontendTargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      Name: !Sub '${Prefix}-frontend-tg'
+      Port: 3001
+      Protocol: HTTP
+      TargetType: ip
+      VpcId: !Ref VpcId
+      HealthCheckPath: /
+      Matcher:
+        HttpCode: '200-399'
+      HealthCheckIntervalSeconds: 30
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 3
+      TargetGroupAttributes:
+        - Key: deregistration_delay.timeout_seconds
+          Value: '30'
+
+  BackendTargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      Name: !Sub '${Prefix}-backend-tg'
+      Port: 4000
+      Protocol: HTTP
+      TargetType: ip
+      VpcId: !Ref VpcId
+      HealthCheckPath: /health/ready
+      Matcher:
+        HttpCode: '200'
+      HealthCheckIntervalSeconds: 30
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 3
+      TargetGroupAttributes:
+        - Key: deregistration_delay.timeout_seconds
+          Value: '30'
+
+  HttpListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref Alb
+      Port: 80
+      Protocol: HTTP
+      DefaultActions:
+        - Type: fixed-response
+          FixedResponseConfig:
+            StatusCode: '403'
+            ContentType: text/plain
+            MessageBody: Forbidden
+
+  BackendApiListenerRule:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Properties:
+      ListenerArn: !Ref HttpListener
+      Priority: 10
+      Conditions:
+        - Field: http-header
+          HttpHeaderConfig:
+            HttpHeaderName: X-Origin-Verify
+            Values:
+              - !Ref OriginVerifySecret
+        - Field: path-pattern
+          PathPatternConfig:
+            Values:
+              - /api/v1/*
+      Actions:
+        - Type: forward
+          TargetGroupArn: !Ref BackendTargetGroup
+
+  BackendHealthListenerRule:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Properties:
+      ListenerArn: !Ref HttpListener
+      Priority: 20
+      Conditions:
+        - Field: http-header
+          HttpHeaderConfig:
+            HttpHeaderName: X-Origin-Verify
+            Values:
+              - !Ref OriginVerifySecret
+        - Field: path-pattern
+          PathPatternConfig:
+            Values:
+              - /health/*
+      Actions:
+        - Type: forward
+          TargetGroupArn: !Ref BackendTargetGroup
+
+  FrontendListenerRule:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Properties:
+      ListenerArn: !Ref HttpListener
+      Priority: 100
+      Conditions:
+        - Field: http-header
+          HttpHeaderConfig:
+            HttpHeaderName: X-Origin-Verify
+            Values:
+              - !Ref OriginVerifySecret
+        - Field: path-pattern
+          PathPatternConfig:
+            Values:
+              - /*
+      Actions:
+        - Type: forward
+          TargetGroupArn: !Ref FrontendTargetGroup
+
+  CloudFrontPublicKey:
+    Type: AWS::CloudFront::PublicKey
+    Properties:
+      PublicKeyConfig:
+        CallerReference: !Sub '${Prefix}-media-key-v1'
+        Name: !Sub '${Prefix}-media-public-key'
+        EncodedKey: !Ref CloudFrontPublicKeyPem
+
+  CloudFrontKeyGroup:
+    Type: AWS::CloudFront::KeyGroup
+    Properties:
+      KeyGroupConfig:
+        Name: !Sub '${Prefix}-media-key-group'
+        Items:
+          - !Ref CloudFrontPublicKey
+
+  MediaOac:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${Prefix}-s3-oac'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  CloudFrontDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: !Sub '${Prefix} edge CDN and signed media gateway'
+        HttpVersion: http2
+        PriceClass: PriceClass_200
+        ViewerCertificate:
+          CloudFrontDefaultCertificate: true
+        Origins:
+          - Id: AlbOrigin
+            DomainName: !GetAtt Alb.DNSName
+            CustomOriginConfig:
+              HTTPPort: 80
+              OriginProtocolPolicy: http-only
+              OriginReadTimeout: 60
+            OriginCustomHeaders:
+              - HeaderName: X-Origin-Verify
+                HeaderValue: !Ref OriginVerifySecret
+          - Id: S3MediaOrigin
+            DomainName: !Ref MediaBucketRegionalDomainName
+            OriginAccessControlId: !Ref MediaOac
+            S3OriginConfig:
+              OriginAccessIdentity: ''
+        CacheBehaviors:
+          - PathPattern: /verified/*
+            TargetOriginId: S3MediaOrigin
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD]
+            CachedMethods: [GET, HEAD]
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+            TrustedKeyGroups:
+              - !Ref CloudFrontKeyGroup
+            Compress: true
+          - PathPattern: /_next/static/*
+            TargetOriginId: AlbOrigin
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD]
+            CachedMethods: [GET, HEAD]
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+            Compress: true
+          - PathPattern: /api/*
+            TargetOriginId: AlbOrigin
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+            CachedMethods: [GET, HEAD]
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+            OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+            Compress: true
+          - PathPattern: /opencode/*
+            TargetOriginId: AlbOrigin
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+            CachedMethods: [GET, HEAD]
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+            OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+            Compress: false
+        DefaultCacheBehavior:
+          TargetOriginId: AlbOrigin
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+          CachedMethods: [GET, HEAD]
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+          OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+          Compress: true
+
+  FrontendLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/ecs/${Prefix}/frontend'
+      RetentionInDays: 14
+
+  BackendLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/ecs/${Prefix}/backend'
+      RetentionInDays: 14
+
+  WorkerLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/ecs/${Prefix}/worker'
+      RetentionInDays: 14
+
+  OpenCodeLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/ecs/${Prefix}/opencode'
+      RetentionInDays: 14
+
+  MigrateLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/ecs/${Prefix}/db-migrate'
+      RetentionInDays: 14
+
+  SeedLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/ecs/${Prefix}/db-seed'
+      RetentionInDays: 14
+
+  FrontendTaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: !Sub '${Prefix}-frontend'
+      RequiresCompatibilities: [FARGATE]
+      NetworkMode: awsvpc
+      Cpu: '512'
+      Memory: '1024'
+      ExecutionRoleArn: !GetAtt EcsTaskExecutionRole.Arn
+      TaskRoleArn: !GetAtt FrontendTaskRole.Arn
+      ContainerDefinitions:
+        - Name: frontend
+          Image: !Ref FrontendImage
+          Essential: true
+          PortMappings:
+            - ContainerPort: 3001
+              Protocol: tcp
+          Environment:
+            - Name: PORT
+              Value: '3001'
+            - Name: NODE_ENV
+              Value: production
+            - Name: API_INTERNAL_BASE_URL
+              Value: !Sub 'http://backend.${Prefix}.local:4000'
+            - Name: OPENCODE_INTERNAL_URL
+              Value: !Sub 'http://opencode.${Prefix}.local:4096'
+            - Name: OPENCODE_TOKEN_SSM_PARAM
+              Value: !Sub '/${Prefix}/opencode/token'
+            - Name: OPENCODE_ACTIVE_MODEL_SSM_PARAM
+              Value: !Sub '/${Prefix}/opencode/active-model'
+            - Name: AWS_REGION
+              Value: !Ref 'AWS::Region'
+            - Name: TRUST_PROXY_HOPS
+              Value: '2'
+          Secrets:
+            - Name: INTERNAL_PROXY_SECRET
+              ValueFrom: !Ref InternalProxyKeySecret
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group: !Ref FrontendLogGroup
+              awslogs-region: !Ref 'AWS::Region'
+              awslogs-stream-prefix: frontend
+
+  BackendTaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: !Sub '${Prefix}-backend'
+      RequiresCompatibilities: [FARGATE]
+      NetworkMode: awsvpc
+      Cpu: '512'
+      Memory: '1024'
+      ExecutionRoleArn: !GetAtt EcsTaskExecutionRole.Arn
+      TaskRoleArn: !GetAtt BackendTaskRole.Arn
+      ContainerDefinitions:
+        - Name: backend
+          Image: !Ref BackendImage
+          Essential: true
+          PortMappings:
+            - ContainerPort: 4000
+              Protocol: tcp
+          Environment:
+            - Name: PORT
+              Value: '4000'
+            - Name: NODE_ENV
+              Value: production
+            - Name: WEB_ORIGIN
+              Value: !If [HasWebOrigin, !Ref WebOrigin, !Sub 'https://${CloudFrontDistribution.DomainName}']
+            - Name: APP_URL
+              Value: !If [HasWebOrigin, !Ref WebOrigin, !Sub 'https://${CloudFrontDistribution.DomainName}']
+            - Name: TRUST_PROXY_HOPS
+              Value: '2'
+            - Name: S3_MEDIA_BUCKET
+              Value: !Ref MediaBucketName
+            - Name: CLOUDFRONT_MEDIA_DOMAIN
+              Value: !GetAtt CloudFrontDistribution.DomainName
+            - Name: CLOUDFRONT_KEY_PAIR_ID
+              Value: !Ref CloudFrontPublicKey
+            - Name: MEDIA_VERIFY_QUEUE_URL
+              Value: !Ref VerifyQueueUrl
+            - Name: MEDIA_RESULT_QUEUE_URL
+              Value: !Ref ResultQueueUrl
+            - Name: AWS_REGION
+              Value: !Ref 'AWS::Region'
+            - Name: SES_FROM_EMAIL
+              Value: !Ref SesFromEmail
+          Secrets:
+            - Name: DATABASE_URL
+              ValueFrom: !If [HasDbSecretArn, !Sub '${DbSecretArn}:url::', !Ref FallbackDatabaseUrlSecret]
+            - Name: REDIS_URL
+              ValueFrom: !If [HasRedisSecretArn, !Sub '${RedisSecretArn}:url::', !Ref FallbackRedisUrlSecret]
+            - Name: JWT_SIGNING_KEY
+              ValueFrom: !Ref JwtSigningKeySecret
+            - Name: RESET_TOKEN_OUTBOX_KEY
+              ValueFrom: !Ref ResetTokenOutboxKeySecret
+            - Name: RANKINGS_CURSOR_SECRET
+              ValueFrom: !Ref RankingsCursorKeySecret
+            - Name: INTERNAL_PROXY_SECRET
+              ValueFrom: !Ref InternalProxyKeySecret
+            - Name: CLOUDFRONT_PRIVATE_KEY
+              ValueFrom: !Ref CloudFrontPrivateKeySecret
+            - !If
+              - HasGoogleOAuth
+              - Name: GOOGLE_CLIENT_ID
+                ValueFrom: !Sub '${GoogleOAuthSecret}:clientId::'
+              - !Ref 'AWS::NoValue'
+            - !If
+              - HasGoogleOAuth
+              - Name: GOOGLE_CLIENT_SECRET
+                ValueFrom: !Sub '${GoogleOAuthSecret}:clientSecret::'
+              - !Ref 'AWS::NoValue'
+            - !If
+              - HasSmtpSecret
+              - Name: SMTP_HOST
+                ValueFrom: !Sub '${SmtpSecretArn}:host::'
+              - !Ref 'AWS::NoValue'
+            - !If
+              - HasSmtpSecret
+              - Name: SMTP_PORT
+                ValueFrom: !Sub '${SmtpSecretArn}:port::'
+              - !Ref 'AWS::NoValue'
+            - !If
+              - HasSmtpSecret
+              - Name: SMTP_USER
+                ValueFrom: !Sub '${SmtpSecretArn}:user::'
+              - !Ref 'AWS::NoValue'
+            - !If
+              - HasSmtpSecret
+              - Name: SMTP_PASS
+                ValueFrom: !Sub '${SmtpSecretArn}:pass::'
+              - !Ref 'AWS::NoValue'
+            - !If
+              - HasSmtpSecret
+              - Name: SMTP_FROM_EMAIL
+                ValueFrom: !Sub '${SmtpSecretArn}:fromEmail::'
+              - !Ref 'AWS::NoValue'
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group: !Ref BackendLogGroup
+              awslogs-region: !Ref 'AWS::Region'
+              awslogs-stream-prefix: backend
+
+  WorkerTaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: !Sub '${Prefix}-worker'
+      RequiresCompatibilities: [EC2]
+      NetworkMode: awsvpc
+      Cpu: '1024'
+      Memory: '1120'
+      ExecutionRoleArn: !GetAtt EcsTaskExecutionRole.Arn
+      TaskRoleArn: !GetAtt WorkerTaskRole.Arn
+      ContainerDefinitions:
+        - Name: worker
+          Image: !Ref BackendImage
+          Essential: true
+          Command: [npm, run, 'workers:all']
+          Environment:
+            - Name: NODE_ENV
+              Value: production
+            - Name: NODE_OPTIONS
+              Value: '--max-old-space-size=192'
+            - Name: WEB_ORIGIN
+              Value: !If [HasWebOrigin, !Ref WebOrigin, !Sub 'https://${CloudFrontDistribution.DomainName}']
+            - Name: APP_URL
+              Value: !If [HasWebOrigin, !Ref WebOrigin, !Sub 'https://${CloudFrontDistribution.DomainName}']
+            - Name: TRUST_PROXY_HOPS
+              Value: '2'
+            - Name: S3_MEDIA_BUCKET
+              Value: !Ref MediaBucketName
+            - Name: CLOUDFRONT_MEDIA_DOMAIN
+              Value: !GetAtt CloudFrontDistribution.DomainName
+            - Name: CLOUDFRONT_KEY_PAIR_ID
+              Value: !Ref CloudFrontPublicKey
+            - Name: MEDIA_VERIFY_QUEUE_URL
+              Value: !Ref VerifyQueueUrl
+            - Name: MEDIA_RESULT_QUEUE_URL
+              Value: !Ref ResultQueueUrl
+            - Name: AWS_REGION
+              Value: !Ref 'AWS::Region'
+            - Name: SES_FROM_EMAIL
+              Value: !Ref SesFromEmail
+          Secrets:
+            - Name: DATABASE_URL
+              ValueFrom: !If [HasDbSecretArn, !Sub '${DbSecretArn}:url::', !Ref FallbackDatabaseUrlSecret]
+            - Name: REDIS_URL
+              ValueFrom: !If [HasRedisSecretArn, !Sub '${RedisSecretArn}:url::', !Ref FallbackRedisUrlSecret]
+            - Name: JWT_SIGNING_KEY
+              ValueFrom: !Ref JwtSigningKeySecret
+            - Name: RESET_TOKEN_OUTBOX_KEY
+              ValueFrom: !Ref ResetTokenOutboxKeySecret
+            - Name: RANKINGS_CURSOR_SECRET
+              ValueFrom: !Ref RankingsCursorKeySecret
+            - Name: INTERNAL_PROXY_SECRET
+              ValueFrom: !Ref InternalProxyKeySecret
+            - Name: CLOUDFRONT_PRIVATE_KEY
+              ValueFrom: !Ref CloudFrontPrivateKeySecret
+            - !If
+              - HasSmtpSecret
+              - Name: SMTP_HOST
+                ValueFrom: !Sub '${SmtpSecretArn}:host::'
+              - !Ref 'AWS::NoValue'
+            - !If
+              - HasSmtpSecret
+              - Name: SMTP_PORT
+                ValueFrom: !Sub '${SmtpSecretArn}:port::'
+              - !Ref 'AWS::NoValue'
+            - !If
+              - HasSmtpSecret
+              - Name: SMTP_USER
+                ValueFrom: !Sub '${SmtpSecretArn}:user::'
+              - !Ref 'AWS::NoValue'
+            - !If
+              - HasSmtpSecret
+              - Name: SMTP_PASS
+                ValueFrom: !Sub '${SmtpSecretArn}:pass::'
+              - !Ref 'AWS::NoValue'
+            - !If
+              - HasSmtpSecret
+              - Name: SMTP_FROM_EMAIL
+                ValueFrom: !Sub '${SmtpSecretArn}:fromEmail::'
+              - !Ref 'AWS::NoValue'
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group: !Ref WorkerLogGroup
+              awslogs-region: !Ref 'AWS::Region'
+              awslogs-stream-prefix: worker
+
+  OpenCodeTaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: !Sub '${Prefix}-opencode'
+      RequiresCompatibilities: [EC2]
+      NetworkMode: awsvpc
+      Cpu: '512'
+      Memory: '576'
+      ExecutionRoleArn: !GetAtt EcsTaskExecutionRole.Arn
+      TaskRoleArn: !GetAtt OpenCodeTaskRole.Arn
+      Volumes:
+        - Name: opencode-home
+          Host:
+            SourcePath: /mnt/ebs/opencode
+      ContainerDefinitions:
+        - Name: opencode
+          Image: !Ref OpenCodeImage
+          Essential: true
+          Cpu: 384
+          Memory: 448
+          EntryPoint: [/usr/local/bin/docker-entrypoint-cloud.sh]
+          PortMappings:
+            - ContainerPort: 4096
+              Protocol: tcp
+          Environment:
+            - Name: AI_PROVIDER_ID
+              Value: openai
+            - Name: OPENCODE_TOKEN_FILE
+              Value: /home/opencode/.local/share/opencode/server-token.txt
+          Secrets: !If
+            - HasOpenAiApiKey
+            - - Name: OPENAI_API_KEY
+                ValueFrom: !Ref OpenAiApiKeySecret
+            - !Ref 'AWS::NoValue'
+          MountPoints:
+            - SourceVolume: opencode-home
+              ContainerPath: /home/opencode
+              ReadOnly: false
+          HealthCheck:
+            Command:
+              - CMD-SHELL
+              - "wget -S -T 3 -O /dev/null http://127.0.0.1:4096/api/info 2>&1 | grep -q 'HTTP/' || exit 1"
+            Interval: 15
+            Timeout: 5
+            Retries: 5
+            StartPeriod: 45
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group: !Ref OpenCodeLogGroup
+              awslogs-region: !Ref 'AWS::Region'
+              awslogs-stream-prefix: opencode
+        - Name: ssm-sync
+          Image: !Ref SsmSyncImage
+          Essential: true
+          Cpu: 128
+          Memory: 128
+          Environment:
+            - Name: TOKEN_FILE_PATH
+              Value: /home/opencode/.local/share/opencode/server-token.txt
+            - Name: OPENCODE_TOKEN_SSM_PARAM
+              Value: !Sub '/${Prefix}/opencode/token'
+            - Name: AWS_REGION
+              Value: !Ref 'AWS::Region'
+          MountPoints:
+            - SourceVolume: opencode-home
+              ContainerPath: /home/opencode
+              ReadOnly: true
+          DependsOn:
+            - ContainerName: opencode
+              Condition: START
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group: !Ref OpenCodeLogGroup
+              awslogs-region: !Ref 'AWS::Region'
+              awslogs-stream-prefix: ssm-sync
+
+  DbMigrateTaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: !Sub '${Prefix}-db-migrate'
+      RequiresCompatibilities: [FARGATE]
+      NetworkMode: awsvpc
+      Cpu: '512'
+      Memory: '1024'
+      ExecutionRoleArn: !GetAtt EcsTaskExecutionRole.Arn
+      TaskRoleArn: !GetAtt BackendTaskRole.Arn
+      ContainerDefinitions:
+        - Name: db-migrate
+          Image: !Ref BackendImage
+          Essential: true
+          Command: [sh, -c, 'npm run db:migrate && npm run db:seed:taxonomy && npm run db:seed:policies']
+          Environment:
+            - Name: NODE_ENV
+              Value: production
+          Secrets:
+            - Name: DATABASE_URL
+              ValueFrom: !If [HasDbSecretArn, !Sub '${DbSecretArn}:url::', !Ref FallbackDatabaseUrlSecret]
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group: !Ref MigrateLogGroup
+              awslogs-region: !Ref 'AWS::Region'
+              awslogs-stream-prefix: migrate
+
+  DbSeedTaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: !Sub '${Prefix}-db-seed'
+      RequiresCompatibilities: [FARGATE]
+      NetworkMode: awsvpc
+      Cpu: '1024'
+      Memory: '2048'
+      ExecutionRoleArn: !GetAtt EcsTaskExecutionRole.Arn
+      TaskRoleArn: !GetAtt SeedTaskRole.Arn
+      ContainerDefinitions:
+        - Name: db-seed
+          Image: !If [HasSeedImage, !Ref SeedImage, !Ref BackendImage]
+          Essential: true
+          Command: [npm, run, 'db:seed:cloud']
+          Environment:
+            - Name: ALLOW_CLOUD_SEED
+              Value: 'true'
+            - Name: S3_MEDIA_BUCKET
+              Value: !Ref MediaBucketName
+            - Name: AWS_REGION
+              Value: !Ref 'AWS::Region'
+          Secrets:
+            - Name: DATABASE_URL
+              ValueFrom: !If [HasDbSecretArn, !Sub '${DbSecretArn}:url::', !Ref FallbackDatabaseUrlSecret]
+            - !If
+              - HasSeedAdminPassword
+              - Name: SEED_ADMIN_PASSWORD
+                ValueFrom: !Ref SeedAdminPasswordSecret
+              - !Ref 'AWS::NoValue'
+            - !If
+              - HasSeedDemoPassword
+              - Name: SEED_DEMO_PASSWORD
+                ValueFrom: !Ref SeedDemoPasswordSecret
+              - !Ref 'AWS::NoValue'
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group: !Ref SeedLogGroup
+              awslogs-region: !Ref 'AWS::Region'
+              awslogs-stream-prefix: seed
+
+  FrontendService:
+    Type: AWS::ECS::Service
+    DependsOn:
+      - FrontendListenerRule
+    Properties:
+      ServiceName: !Sub '${Prefix}-frontend'
+      Cluster: !Ref EcsCluster
+      TaskDefinition: !Ref FrontendTaskDefinition
+      LaunchType: FARGATE
+      DesiredCount: !Ref FrontendDesiredCount
+      HealthCheckGracePeriodSeconds: 60
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          AssignPublicIp: DISABLED
+          Subnets:
+            - !Ref PrivateAppSubnetA
+            - !Ref PrivateAppSubnetB
+          SecurityGroups:
+            - !Ref AppFargateSGId
+      LoadBalancers:
+        - ContainerName: frontend
+          ContainerPort: 3001
+          TargetGroupArn: !Ref FrontendTargetGroup
+
+  BackendService:
+    Type: AWS::ECS::Service
+    DependsOn:
+      - BackendApiListenerRule
+      - BackendHealthListenerRule
+    Properties:
+      ServiceName: !Sub '${Prefix}-backend'
+      Cluster: !Ref EcsCluster
+      TaskDefinition: !Ref BackendTaskDefinition
+      LaunchType: FARGATE
+      DesiredCount: !Ref BackendDesiredCount
+      HealthCheckGracePeriodSeconds: 60
+      ServiceRegistries:
+        - RegistryArn: !GetAtt BackendServiceDiscovery.Arn
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          AssignPublicIp: DISABLED
+          Subnets:
+            - !Ref PrivateAppSubnetA
+            - !Ref PrivateAppSubnetB
+          SecurityGroups:
+            - !Ref AppFargateSGId
+      LoadBalancers:
+        - ContainerName: backend
+          ContainerPort: 4000
+          TargetGroupArn: !Ref BackendTargetGroup
+
+  WorkerService:
+    Type: AWS::ECS::Service
+    DependsOn:
+      - EcsClusterCapacityProviderAssociation
+    Properties:
+      ServiceName: !Sub '${Prefix}-worker'
+      Cluster: !Ref EcsCluster
+      TaskDefinition: !Ref WorkerTaskDefinition
+      DesiredCount: !Ref WorkerDesiredCount
+      CapacityProviderStrategy:
+        - CapacityProvider: !Ref Ec2CapacityProvider
+          Weight: 1
+      DeploymentConfiguration:
+        MinimumHealthyPercent: 0
+        MaximumPercent: 100
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          AssignPublicIp: DISABLED
+          Subnets:
+            - !Ref PrivateAppSubnetA
+            - !Ref PrivateAppSubnetB
+          SecurityGroups:
+            - !Ref WorkerEc2SGId
+
+  OpenCodeService:
+    Type: AWS::ECS::Service
+    DependsOn:
+      - EcsClusterCapacityProviderAssociation
+    Properties:
+      ServiceName: !Sub '${Prefix}-opencode'
+      Cluster: !Ref EcsCluster
+      TaskDefinition: !Ref OpenCodeTaskDefinition
+      DesiredCount: !Ref OpenCodeDesiredCount
+      CapacityProviderStrategy:
+        - CapacityProvider: !Ref Ec2CapacityProvider
+          Weight: 1
+      DeploymentConfiguration:
+        MinimumHealthyPercent: 0
+        MaximumPercent: 100
+      ServiceRegistries:
+        - RegistryArn: !GetAtt OpenCodeServiceDiscovery.Arn
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          AssignPublicIp: DISABLED
+          Subnets:
+            - !Ref PrivateAppSubnetA
+            - !Ref PrivateAppSubnetB
+          SecurityGroups:
+            - !Ref WorkerEc2SGId
+
+  FrontendScalableTarget:
+    Type: AWS::ApplicationAutoScaling::ScalableTarget
+    Properties:
+      MaxCapacity: 4
+      MinCapacity: 1
+      ResourceId: !Sub 'service/${EcsCluster}/${FrontendService.Name}'
+      RoleARN: !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService'
+      ScalableDimension: ecs:service:DesiredCount
+      ServiceNamespace: ecs
+
+  FrontendCpuScalingPolicy:
+    Type: AWS::ApplicationAutoScaling::ScalingPolicy
+    Properties:
+      PolicyName: !Sub '${Prefix}-frontend-cpu-60'
+      PolicyType: TargetTrackingScaling
+      ScalingTargetId: !Ref FrontendScalableTarget
+      TargetTrackingScalingPolicyConfiguration:
+        PredefinedMetricSpecification:
+          PredefinedMetricType: ECSServiceAverageCPUUtilization
+        TargetValue: 60.0
+        ScaleInCooldown: 120
+        ScaleOutCooldown: 60
+
+  BackendScalableTarget:
+    Type: AWS::ApplicationAutoScaling::ScalableTarget
+    Properties:
+      MaxCapacity: 4
+      MinCapacity: 1
+      ResourceId: !Sub 'service/${EcsCluster}/${BackendService.Name}'
+      RoleARN: !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService'
+      ScalableDimension: ecs:service:DesiredCount
+      ServiceNamespace: ecs
+
+  BackendCpuScalingPolicy:
+    Type: AWS::ApplicationAutoScaling::ScalingPolicy
+    Properties:
+      PolicyName: !Sub '${Prefix}-backend-cpu-60'
+      PolicyType: TargetTrackingScaling
+      ScalingTargetId: !Ref BackendScalableTarget
+      TargetTrackingScalingPolicyConfiguration:
+        PredefinedMetricSpecification:
+          PredefinedMetricType: ECSServiceAverageCPUUtilization
+        TargetValue: 60.0
+        ScaleInCooldown: 120
+        ScaleOutCooldown: 60
+
+  Alb5xxRateAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub '${Prefix}-alb-5xx-over-1pct'
+      AlarmDescription: Alert when ALB target 5xx rate exceeds 1%
+      EvaluationPeriods: 2
+      Threshold: 1
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      Metrics:
+        - Id: m1
+          ReturnData: false
+          MetricStat:
+            Metric:
+              Namespace: AWS/ApplicationELB
+              MetricName: RequestCount
+              Dimensions:
+                - Name: LoadBalancer
+                  Value: !GetAtt Alb.LoadBalancerFullName
+            Period: 60
+            Stat: Sum
+        - Id: m2
+          ReturnData: false
+          MetricStat:
+            Metric:
+              Namespace: AWS/ApplicationELB
+              MetricName: HTTPCode_Target_5XX_Count
+              Dimensions:
+                - Name: LoadBalancer
+                  Value: !GetAtt Alb.LoadBalancerFullName
+            Period: 60
+            Stat: Sum
+        - Id: e1
+          Expression: 'IF(m1 > 0, (m2 / m1) * 100, 0)'
+          Label: Target5xxErrorRatePercent
+          ReturnData: true
+      AlarmActions:
+        - !Ref OpsAlertTopicArn
+
+  AlbLatencyP95Alarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub '${Prefix}-alb-latency-p95-over-1s'
+      AlarmDescription: Alert when ALB p95 target response time exceeds 1 second
+      Namespace: AWS/ApplicationELB
+      MetricName: TargetResponseTime
+      Dimensions:
+        - Name: LoadBalancer
+          Value: !GetAtt Alb.LoadBalancerFullName
+      ExtendedStatistic: p95
+      Period: 60
+      EvaluationPeriods: 2
+      Threshold: 1.0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref OpsAlertTopicArn
+
+  Ec2HighCpuAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub '${Prefix}-ec2-asg-cpu-over-75pct'
+      AlarmDescription: Alert when EC2 worker/OpenCode ASG average CPU exceeds 75%
+      Namespace: AWS/EC2
+      MetricName: CPUUtilization
+      Dimensions:
+        - Name: AutoScalingGroupName
+          Value: !Ref Ec2AutoScalingGroup
+      Statistic: Average
+      Period: 60
+      EvaluationPeriods: 2
+      Threshold: 75
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref OpsAlertTopicArn
+
+  RdsLowStorageAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub '${Prefix}-rds-free-storage-under-2gb'
+      AlarmDescription: Alert when RDS PostgreSQL free storage drops below 2 GB
+      Namespace: AWS/RDS
+      MetricName: FreeStorageSpace
+      Dimensions:
+        - Name: DBInstanceIdentifier
+          Value: !Ref RdsInstanceId
+      Statistic: Minimum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 2147483648
+      ComparisonOperator: LessThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref OpsAlertTopicArn
+
+  OpsDashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName: !Sub '${Prefix}-operations'
+      DashboardBody: !Sub |
+        {
+          "widgets": [
+            {
+              "type": "metric",
+              "x": 0, "y": 0, "width": 12, "height": 6,
+              "properties": {
+                "title": "ALB Requests & Target 5XX",
+                "region": "${AWS::Region}",
+                "metrics": [
+                  ["AWS/ApplicationELB", "RequestCount", "LoadBalancer", "${Alb.LoadBalancerFullName}", {"stat": "Sum"}],
+                  [".", "HTTPCode_Target_5XX_Count", ".", ".", {"stat": "Sum"}],
+                  [".", "TargetResponseTime", ".", ".", {"stat": "p95"}]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 12, "y": 0, "width": 12, "height": 6,
+              "properties": {
+                "title": "ECS Fargate & EC2 CPU Utilization",
+                "region": "${AWS::Region}",
+                "metrics": [
+                  ["AWS/ECS", "CPUUtilization", "ClusterName", "${EcsCluster}", "ServiceName", "${FrontendService.Name}"],
+                  [".", "CPUUtilization", ".", ".", ".", "${BackendService.Name}"],
+                  ["AWS/EC2", "CPUUtilization", "AutoScalingGroupName", "${Ec2AutoScalingGroup}"]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 0, "y": 6, "width": 12, "height": 6,
+              "properties": {
+                "title": "RDS PostgreSQL CPU, Connections & Storage",
+                "region": "${AWS::Region}",
+                "metrics": [
+                  ["AWS/RDS", "CPUUtilization", "DBInstanceIdentifier", "${RdsInstanceId}"],
+                  [".", "DatabaseConnections", ".", "."],
+                  [".", "FreeStorageSpace", ".", "."]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 12, "y": 6, "width": 12, "height": 6,
+              "properties": {
+                "title": "CloudFront Requests & Cache Hit Rate",
+                "region": "us-east-1",
+                "metrics": [
+                  ["AWS/CloudFront", "Requests", "DistributionId", "${CloudFrontDistribution}", "Region", "Global"],
+                  [".", "BytesDownloaded", ".", ".", ".", "."],
+                  [".", "5xxErrorRate", ".", ".", ".", "."]
+                ]
+              }
+            }
+          ]
+        }
+
+  CloudTrailBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub '${Prefix}-cloudtrail-${AWS::AccountId}-${AWS::Region}'
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpireCloudTrailLogs
+            Prefix: ''
+            Status: Enabled
+            ExpirationInDays: 90
+
+  CloudTrailBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref CloudTrailBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource:
+              - !GetAtt CloudTrailBucket.Arn
+              - !Sub '${CloudTrailBucket.Arn}/*'
+            Condition:
+              Bool:
+                'aws:SecureTransport': false
+          - Sid: AWSCloudTrailAclCheck
+            Effect: Allow
+            Principal:
+              Service: cloudtrail.amazonaws.com
+            Action: s3:GetBucketAcl
+            Resource: !GetAtt CloudTrailBucket.Arn
+            Condition:
+              StringEquals:
+                'AWS:SourceAccount': !Ref 'AWS::AccountId'
+          - Sid: AWSCloudTrailWrite
+            Effect: Allow
+            Principal:
+              Service: cloudtrail.amazonaws.com
+            Action: s3:PutObject
+            Resource: !Sub '${CloudTrailBucket.Arn}/AWSLogs/${AWS::AccountId}/*'
+            Condition:
+              StringEquals:
+                's3:x-amz-acl': bucket-owner-full-control
+                'AWS:SourceAccount': !Ref 'AWS::AccountId'
+
+  AuditTrail:
+    Type: AWS::CloudTrail::Trail
+    DependsOn: CloudTrailBucketPolicy
+    Properties:
+      TrailName: !Sub '${Prefix}-trail'
+      S3BucketName: !Ref CloudTrailBucket
+      IsLogging: true
+      IncludeGlobalServiceEvents: true
+      IsMultiRegionTrail: false
+      EventSelectors:
+        - IncludeManagementEvents: true
+          ReadWriteType: All
+
+  MonthlyCostBudget:
+    Type: AWS::Budgets::Budget
+    Condition: HasOpsAlertEmail
+    Properties:
+      Budget:
+        BudgetName: !Sub '${Prefix}-monthly-budget'
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit:
+          Amount: 30
+          Unit: USD
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 33.33
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref OpsAlertEmail
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 66.67
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref OpsAlertEmail
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 100
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref OpsAlertEmail
+
+Outputs:
+  CloudFrontDistributionId:
+    Value: !Ref CloudFrontDistribution
+  CloudFrontDistributionArn:
+    Value: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${CloudFrontDistribution}'
+  CloudFrontDomainName:
+    Value: !GetAtt CloudFrontDistribution.DomainName
+  CloudFrontOrigin:
+    Value: !Sub 'https://${CloudFrontDistribution.DomainName}'
+  CloudFrontKeyPairId:
+    Value: !Ref CloudFrontPublicKey
+  AlbDnsName:
+    Value: !GetAtt Alb.DNSName
+  EcsClusterName:
+    Value: !Ref EcsCluster
+  FrontendServiceName:
+    Value: !GetAtt FrontendService.Name
+  BackendServiceName:
+    Value: !GetAtt BackendService.Name
+  WorkerServiceName:
+    Value: !GetAtt WorkerService.Name
+  OpenCodeServiceName:
+    Value: !GetAtt OpenCodeService.Name
+  Ec2AutoScalingGroupName:
+    Value: !Ref Ec2AutoScalingGroup
+  DbMigrateTaskDefinitionArn:
+    Value: !Ref DbMigrateTaskDefinition
+  DbSeedTaskDefinitionArn:
+    Value: !Ref DbSeedTaskDefinition

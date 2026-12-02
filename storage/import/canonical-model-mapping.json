@@ -1,0 +1,782 @@
+{
+  "novel:weapons-of-mass-destruction": {
+    "workId": "4d6d15b3-9669-55c4-aa46-eb3b81696331",
+    "serverSlug": "weapons-of-mass-destruction",
+    "medium": "novel",
+    "title": "Weapons of Mass Destruction"
+  },
+  "novel:lord-of-the-mysteries": {
+    "workId": "7d1ab96b-0af3-568a-abe4-75151166ad15",
+    "serverSlug": "lord-of-the-mysteries",
+    "medium": "novel",
+    "title": "Lord of the Mysteries"
+  },
+  "novel:shadow-slave": {
+    "workId": "06d48e8c-9d9c-527f-adff-68794b847689",
+    "serverSlug": "shadow-slave",
+    "medium": "novel",
+    "title": "Shadow Slave"
+  },
+  "novel:reverend-insanity": {
+    "workId": "4b4e174b-6f8a-5555-a408-6a38736f9758",
+    "serverSlug": "reverend-insanity",
+    "medium": "novel",
+    "title": "Reverend Insanity"
+  },
+  "novel:genetic-ascension": {
+    "workId": "7dc77907-f6d1-5eb7-acf4-fdcfffb565d0",
+    "serverSlug": "genetic-ascension",
+    "medium": "novel",
+    "title": "Genetic Ascension"
+  },
+  "novel:journey-of-the-fate-destroying-emperor": {
+    "workId": "4dec18cd-b3a8-51da-a85d-59ce84c2ca54",
+    "serverSlug": "journey-of-the-fate-destroying-emperor",
+    "medium": "novel",
+    "title": "Journey of the Fate Destroying Emperor"
+  },
+  "novel:a-regressors-tale-of-cultivation": {
+    "workId": "30d3eb62-6b8a-50fe-a2ce-d8107927114c",
+    "serverSlug": "a-regressors-tale-of-cultivation",
+    "medium": "novel",
+    "title": "A Regressor’s Tale of Cultivation"
+  },
+  "novel:young-masters-pov-woke-up-as-a-villain-in-a-game-one-day": {
+    "workId": "baf3a58c-8f24-5bf1-a6ef-59ac054fb4fb",
+    "serverSlug": "young-masters-pov-woke-up-as-a-villain-in-a-game-one-day",
+    "medium": "novel",
+    "title": "Young Master's PoV: Woke Up As A Villain In A Game One Day"
+  },
+  "novel:the-mirror-legacy": {
+    "workId": "3b5bd2e4-3dc5-5a65-ae9b-e412bbd283b5",
+    "serverSlug": "the-mirror-legacy",
+    "medium": "novel",
+    "title": "The Mirror Legacy"
+  },
+  "novel:the-innkeeper": {
+    "workId": "ed60ea88-58c3-561b-a301-c0fb6f6e6d85",
+    "serverSlug": "the-innkeeper",
+    "medium": "novel",
+    "title": "The Innkeeper"
+  },
+  "novel:omniscient-readers-viewpoint": {
+    "workId": "d9b35353-bb50-5deb-a12c-9e237f619e6e",
+    "serverSlug": "omniscient-readers-viewpoint",
+    "medium": "novel",
+    "title": "Omniscient Reader's Viewpoint"
+  },
+  "novel:transmigrated-into-the-gacha-game-i-abandoned-for-10-years": {
+    "workId": "b696de91-7a7f-56f4-a115-24e60029469b",
+    "serverSlug": "transmigrated-into-the-gacha-game-i-abandoned-for-10-years",
+    "medium": "novel",
+    "title": "Transmigrated into the Gacha Game I Abandoned for 10 Years"
+  },
+  "novel:got-dropped-into-a-ghost-story-still-gotta-work": {
+    "workId": "87f77800-db76-529a-a21d-28cf23ff0612",
+    "serverSlug": "got-dropped-into-a-ghost-story-still-gotta-work",
+    "medium": "novel",
+    "title": "Got Dropped into a Ghost Story, Still Gotta Work"
+  },
+  "novel:the-broken-halo": {
+    "workId": "ea5c5397-90da-5a5e-a7cb-23fb16785a68",
+    "serverSlug": "the-broken-halo",
+    "medium": "novel",
+    "title": "The Broken Halo"
+  },
+  "novel:tribulation-of-myriad-races": {
+    "workId": "ec87165c-28df-57d9-af9a-3ef2ab0577dd",
+    "serverSlug": "tribulation-of-myriad-races",
+    "medium": "novel",
+    "title": "Tribulation of Myriad Races"
+  },
+  "novel:i-arrived-at-wizard-world-while-cultivating-immortality": {
+    "workId": "c84693b1-79af-5644-a1a8-c0e655fce5e9",
+    "serverSlug": "i-arrived-at-wizard-world-while-cultivating-immortality",
+    "medium": "novel",
+    "title": "I Arrived At Wizard World While Cultivating Immortality"
+  },
+  "novel:radiant-blade-of-the-wilderness": {
+    "workId": "1e9812fd-055b-5acd-a589-b3ce0bca0eb0",
+    "serverSlug": "radiant-blade-of-the-wilderness",
+    "medium": "novel",
+    "title": "Radiant Blade of the Wilderness"
+  },
+  "novel:cultivation-online-novel": {
+    "workId": "ca4182ae-7169-5c1c-ae3d-b61985c1ea40",
+    "serverSlug": "cultivation-online-novel",
+    "medium": "novel",
+    "title": "Cultivation Online"
+  },
+  "novel:advent-of-the-three-calamities": {
+    "workId": "b8ecd811-1781-5aa5-a290-64e6bf84887b",
+    "serverSlug": "advent-of-the-three-calamities",
+    "medium": "novel",
+    "title": "Advent of the Three Calamities"
+  },
+  "novel:the-primal-hunter": {
+    "workId": "ebe76d7f-8cd1-5267-a8fd-a7511c04b933",
+    "serverSlug": "the-primal-hunter",
+    "medium": "novel",
+    "title": "The Primal Hunter"
+  },
+  "novel:how-to-survive-as-the-second-son-of-a-mage-family": {
+    "workId": "49c09418-6cbc-56d8-a4ff-79a10f9f4739",
+    "serverSlug": "how-to-survive-as-the-second-son-of-a-mage-family",
+    "medium": "novel",
+    "title": "How to Survive as the Second Son of a Mage Family"
+  },
+  "novel:greatest-legacy-of-the-magus-universe": {
+    "workId": "be73c665-e277-56cf-a240-2a3595ff33b5",
+    "serverSlug": "greatest-legacy-of-the-magus-universe",
+    "medium": "novel",
+    "title": "Greatest Legacy of the Magus Universe"
+  },
+  "novel:the-authors-pov": {
+    "workId": "37858ab4-b003-519d-a1d0-48ad2fb51992",
+    "serverSlug": "the-authors-pov",
+    "medium": "novel",
+    "title": "The Author's POV"
+  },
+  "novel:evolving-my-undead-legion-in-a-game-like-world": {
+    "workId": "695f83e7-fada-5e32-a4a6-4be83a21741b",
+    "serverSlug": "evolving-my-undead-legion-in-a-game-like-world",
+    "medium": "novel",
+    "title": "Evolving My Undead Legion In A Game-Like World"
+  },
+  "novel:mushoku-tensei": {
+    "workId": "0815fca3-9626-5680-a6b0-455d25c97a3b",
+    "serverSlug": "mushoku-tensei",
+    "medium": "novel",
+    "title": "Mushoku Tensei"
+  },
+  "novel:the-beginning-after-the-end": {
+    "workId": "4a025c8e-8913-55d5-ad59-73bbc0dbaadc",
+    "serverSlug": "the-beginning-after-the-end",
+    "medium": "novel",
+    "title": "The Beginning After The End"
+  },
+  "novel:investing-in-my-crippled-wife-every-return-makes-me-stronger": {
+    "workId": "34620881-4f83-5981-ae14-40d078cb2485",
+    "serverSlug": "investing-in-my-crippled-wife-every-return-makes-me-stronger",
+    "medium": "novel",
+    "title": "Investing in My Crippled Wife: Every Return Makes Me Stronger"
+  },
+  "novel:the-perfect-run": {
+    "workId": "359e4172-f5ba-553b-a189-a4da6a91bf99",
+    "serverSlug": "the-perfect-run",
+    "medium": "novel",
+    "title": "The Perfect Run"
+  },
+  "novel:second-genesis": {
+    "workId": "83893d94-81e6-5a2c-a8c3-8dcf6119393a",
+    "serverSlug": "second-genesis",
+    "medium": "novel",
+    "title": "Second Genesis"
+  },
+  "novel:im-an-infinite-regressor-but-ive-got-stories-to-tell": {
+    "workId": "02dc4217-b990-51a3-abc7-dab72f31aa34",
+    "serverSlug": "im-an-infinite-regressor-but-ive-got-stories-to-tell",
+    "medium": "novel",
+    "title": "I’m an Infinite Regressor, But I’ve Got Stories to Tell"
+  },
+  "novel:paragon-of-sin": {
+    "workId": "67f0b236-9f22-5d7f-a0ac-a21893b0f6e6",
+    "serverSlug": "paragon-of-sin",
+    "medium": "novel",
+    "title": "Paragon Of Sin"
+  },
+  "novel:kill-the-sun": {
+    "workId": "65c3ed76-0978-505a-a542-b0dfc963af43",
+    "serverSlug": "kill-the-sun",
+    "medium": "novel",
+    "title": "Kill the Sun"
+  },
+  "novel:rezero-kara-hajimeru-isekai-seikatsu": {
+    "workId": "1a57a944-cc91-5291-ab28-5e4554c78f92",
+    "serverSlug": "rezero-kara-hajimeru-isekai-seikatsu",
+    "medium": "novel",
+    "title": "Re:Zero Kara Hajimeru Isekai Seikatsu"
+  },
+  "novel:lord-of-mysteries-2-circle-of-inevitability": {
+    "workId": "a1080ee1-912f-5f2a-abe0-9f59684f6cd7",
+    "serverSlug": "lord-of-mysteries-2-circle-of-inevitability",
+    "medium": "novel",
+    "title": "Lord of Mysteries 2: Circle of Inevitability"
+  },
+  "novel:return-of-the-mount-hua-sect": {
+    "workId": "ea8536b2-031b-5265-add7-d13f82825f6a",
+    "serverSlug": "return-of-the-mount-hua-sect",
+    "medium": "novel",
+    "title": "Return of the Mount Hua Sect"
+  },
+  "novel:surviving-as-a-mage-in-a-magic-academy": {
+    "workId": "277e668a-f9a5-5503-aefa-0cd1f98ee915",
+    "serverSlug": "surviving-as-a-mage-in-a-magic-academy",
+    "medium": "novel",
+    "title": "Surviving as a Mage in a Magic Academy"
+  },
+  "novel:horror-game-developer-my-games-arent-that-scary": {
+    "workId": "9c59a2d3-8971-5141-ad90-a64d3378db05",
+    "serverSlug": "horror-game-developer-my-games-arent-that-scary",
+    "medium": "novel",
+    "title": "Horror Game Developer: My games aren't that scary!"
+  },
+  "novel:supreme-magus-novel": {
+    "workId": "ffac5557-5949-5ea2-a5a0-4634f911bae8",
+    "serverSlug": "supreme-magus-novel",
+    "medium": "novel",
+    "title": "Supreme Magus"
+  },
+  "novel:the-gamers-pov": {
+    "workId": "b94d68aa-acda-55b7-abc6-5401932d4afd",
+    "serverSlug": "the-gamers-pov",
+    "medium": "novel",
+    "title": "The Gamer's POV"
+  },
+  "novel:lord-of-the-truth": {
+    "workId": "c2efd688-660b-5738-a664-a59a6539b88d",
+    "serverSlug": "lord-of-the-truth",
+    "medium": "novel",
+    "title": "Lord of the Truth"
+  },
+  "novel:renegade-immortal": {
+    "workId": "a3f59bef-2b5c-55b5-a605-dd8e15fe592c",
+    "serverSlug": "renegade-immortal",
+    "medium": "novel",
+    "title": "Renegade Immortal"
+  },
+  "novel:my-sss-rank-clone-talent-i-level-up-endlessly": {
+    "workId": "9f44ff62-ce45-53bb-a090-a61e16362ff2",
+    "serverSlug": "my-sss-rank-clone-talent-i-level-up-endlessly",
+    "medium": "novel",
+    "title": "My SSS-Rank Clone Talent: I Level Up Endlessly!"
+  },
+  "novel:extras-path-the-eternal-frost-monarch": {
+    "workId": "b899b310-045c-51b8-a6c7-699fc120074a",
+    "serverSlug": "extras-path-the-eternal-frost-monarch",
+    "medium": "novel",
+    "title": "Extra's Path: The Eternal Frost Monarch"
+  },
+  "novel:turns-out-im-in-a-villain-clan": {
+    "workId": "4bcf3a62-dc44-559b-ae0a-f8b39cdca2c9",
+    "serverSlug": "turns-out-im-in-a-villain-clan",
+    "medium": "novel",
+    "title": "Turns Out, I’m In A Villain Clan!"
+  },
+  "novel:academys-villain-professor": {
+    "workId": "c8c1f612-b4eb-51ee-a356-99bf09856f13",
+    "serverSlug": "academys-villain-professor",
+    "medium": "novel",
+    "title": "Academy’s Villain Professor"
+  },
+  "novel:magus-infinite": {
+    "workId": "a3e283b7-f5fb-5244-a0c2-ada207270c90",
+    "serverSlug": "magus-infinite",
+    "medium": "novel",
+    "title": "MAGUS INFINITE"
+  },
+  "novel:the-warriors-ballad": {
+    "workId": "47ed272e-96ff-50ae-a455-eba94a4fda46",
+    "serverSlug": "the-warriors-ballad",
+    "medium": "novel",
+    "title": "The Warrior’s Ballad"
+  },
+  "novel:shadow-slave-not-a-very-laid-back-life": {
+    "workId": "4b53f39e-ac7a-531b-a081-b0d33472eddd",
+    "serverSlug": "shadow-slave-not-a-very-laid-back-life",
+    "medium": "novel",
+    "title": "Shadow Slave: Not a very laid back life."
+  },
+  "novel:reincarnated-as-the-final-villains-vessel": {
+    "workId": "f3d3edde-ae20-5c4b-a867-758b24e0aeb7",
+    "serverSlug": "reincarnated-as-the-final-villains-vessel",
+    "medium": "novel",
+    "title": "Reincarnated as the Final Villain's Vessel"
+  },
+  "novel:the-academys-weapon-replicator": {
+    "workId": "e3b4182c-1e28-5e3c-a135-0d0fe98ba6fe",
+    "serverSlug": "the-academys-weapon-replicator",
+    "medium": "novel",
+    "title": "The Academy’s Weapon Replicator"
+  },
+  "novel:i-am-god": {
+    "workId": "da030701-eca6-5a8e-a1db-69d049998d2f",
+    "serverSlug": "i-am-god",
+    "medium": "novel",
+    "title": "I Am God"
+  },
+  "novel:last-gun-alchemist": {
+    "workId": "aa640ced-2946-5f6f-ac50-254f0a183bb2",
+    "serverSlug": "last-gun-alchemist",
+    "medium": "novel",
+    "title": "Last Gun Alchemist"
+  },
+  "novel:red-rising": {
+    "workId": "a03c9ffc-c7de-5b7c-aefb-a70bac92157d",
+    "serverSlug": "red-rising",
+    "medium": "novel",
+    "title": "Red Rising"
+  },
+  "novel:i-became-the-student-council-president-of-academy-city": {
+    "workId": "fdb27794-bc32-5465-aaf1-e84237b1fb7f",
+    "serverSlug": "i-became-the-student-council-president-of-academy-city",
+    "medium": "novel",
+    "title": "I Became the Student Council President of Academy City"
+  },
+  "novel:pursuit-of-the-truth": {
+    "workId": "4d2f7aa5-df08-58a2-aa00-6f88f7e8d12d",
+    "serverSlug": "pursuit-of-the-truth",
+    "medium": "novel",
+    "title": "Pursuit of the Truth"
+  },
+  "novel:world-evolution-apocalypse-i-possess-the-extraction-ability": {
+    "workId": "4d33dbe8-ecfb-5794-a07f-c7197feac299",
+    "serverSlug": "world-evolution-apocalypse-i-possess-the-extraction-ability",
+    "medium": "novel",
+    "title": "World Evolution Apocalypse: I Possess The Extraction Ability"
+  },
+  "novel:who-let-him-cultivate": {
+    "workId": "02315522-350f-5b80-a996-03155fad4feb",
+    "serverSlug": "who-let-him-cultivate",
+    "medium": "novel",
+    "title": "Who Let Him Cultivate?!"
+  },
+  "novel:the-glorious-evolution": {
+    "workId": "33657e5a-be05-5e3c-a049-d70219832d2e",
+    "serverSlug": "the-glorious-evolution",
+    "medium": "novel",
+    "title": "The Glorious Evolution"
+  },
+  "novel:martial-arts-masochist": {
+    "workId": "c916af5a-eb02-59c0-ab63-4c067aad909f",
+    "serverSlug": "martial-arts-masochist",
+    "medium": "novel",
+    "title": "Martial Arts Masochist"
+  },
+  "novel:sss-awakening-i-can-class-change-at-will": {
+    "workId": "bd18a6d2-1f1d-55bc-a077-f7c73596b1e3",
+    "serverSlug": "sss-awakening-i-can-class-change-at-will",
+    "medium": "novel",
+    "title": "SSS Awakening: I Can Class Change at will"
+  },
+  "novel:i-became-a-genius-swordsman-in-the-pretty-girl-game": {
+    "workId": "fefb185b-eba6-5fa6-ac42-e24db7c0dc65",
+    "serverSlug": "i-became-a-genius-swordsman-in-the-pretty-girl-game",
+    "medium": "novel",
+    "title": "I Became a Genius Swordsman in the Pretty Girl Game"
+  },
+  "novel:rock-falls-everyone-dies": {
+    "workId": "5cfa9178-303b-5106-afc3-29bdad3d55bc",
+    "serverSlug": "rock-falls-everyone-dies",
+    "medium": "novel",
+    "title": "Rock Falls, Everyone Dies"
+  },
+  "novel:the-nameless-extra-i-proofread-this-world": {
+    "workId": "c830a0fb-0959-5579-a1b0-4a36e326bad2",
+    "serverSlug": "the-nameless-extra-i-proofread-this-world",
+    "medium": "novel",
+    "title": "The Nameless Extra: I Proofread This World"
+  },
+  "novel:the-first-legendary-beast-master": {
+    "workId": "6082aa67-5975-584d-ae5d-8122f6072af8",
+    "serverSlug": "the-first-legendary-beast-master",
+    "medium": "novel",
+    "title": "The First Legendary Beast Master"
+  },
+  "novel:became-the-patron-of-villains": {
+    "workId": "d3f01f0e-0cf4-5140-a52d-d89b970dceab",
+    "serverSlug": "became-the-patron-of-villains",
+    "medium": "novel",
+    "title": "Became the Patron of Villains"
+  },
+  "novel:trash-of-the-counts-family": {
+    "workId": "8b06ccd8-e3b0-539c-a1aa-6662daf03a18",
+    "serverSlug": "trash-of-the-counts-family",
+    "medium": "novel",
+    "title": "Trash of the Count's Family"
+  },
+  "novel:childhood-friend-of-the-zenith": {
+    "workId": "cd48f8e2-0e60-509d-a36e-443ebfd2f1c5",
+    "serverSlug": "childhood-friend-of-the-zenith",
+    "medium": "novel",
+    "title": "Childhood Friend of the Zenith"
+  },
+  "novel:the-villainess-whom-i-had-served-for-13-years-has-fallen": {
+    "workId": "f0ea12bd-15a9-5bd4-a964-9d7505b907f3",
+    "serverSlug": "the-villainess-whom-i-had-served-for-13-years-has-fallen",
+    "medium": "novel",
+    "title": "The Villainess Whom I Had Served for 13 Years Has Fallen"
+  },
+  "novel:immortality-through-array-formations": {
+    "workId": "803a28a2-9b9d-58b9-a020-3456239e4839",
+    "serverSlug": "immortality-through-array-formations",
+    "medium": "novel",
+    "title": "Immortality Through Array Formations"
+  },
+  "novel:mother-of-learning": {
+    "workId": "82e4fb57-84da-5bb1-aacd-a996bd6a9119",
+    "serverSlug": "mother-of-learning",
+    "medium": "novel",
+    "title": "Mother of Learning"
+  },
+  "novel:the-legendary-mechanic": {
+    "workId": "a22a2ad4-a17f-584e-ade8-9872985be98b",
+    "serverSlug": "the-legendary-mechanic",
+    "medium": "novel",
+    "title": "The Legendary Mechanic"
+  },
+  "novel:semi-coercive-imperialist": {
+    "workId": "9d6b750a-ffb0-58ca-af03-3df366d6aa24",
+    "serverSlug": "semi-coercive-imperialist",
+    "medium": "novel",
+    "title": "Semi-Coercive Imperialist"
+  },
+  "novel:dao-of-the-bizarre-immortal": {
+    "workId": "f47448eb-e281-52c9-a201-7c73a9d75eb6",
+    "serverSlug": "dao-of-the-bizarre-immortal",
+    "medium": "novel",
+    "title": "Dao of the Bizarre Immortal"
+  },
+  "novel:overgeared": {
+    "workId": "d464714e-321c-5c71-a16d-758877a4336e",
+    "serverSlug": "overgeared",
+    "medium": "novel",
+    "title": "Overgeared"
+  },
+  "novel:three-days-of-happiness": {
+    "workId": "075ee6e0-cc28-5a48-a3bd-bdd6447a4784",
+    "serverSlug": "three-days-of-happiness",
+    "medium": "novel",
+    "title": "Three Days of Happiness"
+  },
+  "novel:beyond-the-timescape": {
+    "workId": "fec05076-5ed3-5e63-a8b7-6b4c7b0f26d5",
+    "serverSlug": "beyond-the-timescape",
+    "medium": "novel",
+    "title": "Beyond the Timescape"
+  },
+  "novel:gravity-mage-with-level-up-system": {
+    "workId": "d4366091-6410-5d36-a812-a1012e8ff7ed",
+    "serverSlug": "gravity-mage-with-level-up-system",
+    "medium": "novel",
+    "title": "Gravity Mage with Level-Up System"
+  },
+  "novel:reborn-as-the-genius-son-of-the-richest-family": {
+    "workId": "bff8c2a8-3c16-57cb-ac6f-1953e68f778a",
+    "serverSlug": "reborn-as-the-genius-son-of-the-richest-family",
+    "medium": "novel",
+    "title": "Reborn as the Genius Son of the Richest Family"
+  },
+  "novel:myst-might-mayhem": {
+    "workId": "c46a45a5-402d-5bac-aef8-ab70a51d2848",
+    "serverSlug": "myst-might-mayhem",
+    "medium": "novel",
+    "title": "Myst, Might, Mayhem"
+  },
+  "novel:reborn-as-an-extra": {
+    "workId": "91423b8a-7d54-5762-a0fd-68769ac1efce",
+    "serverSlug": "reborn-as-an-extra",
+    "medium": "novel",
+    "title": "Reborn as an Extra"
+  },
+  "novel:the-primordial-record": {
+    "workId": "12a7ab7b-5297-5d7f-ab20-81073e5923a5",
+    "serverSlug": "the-primordial-record",
+    "medium": "novel",
+    "title": "The Primordial Record"
+  },
+  "novel:the-mech-touch": {
+    "workId": "ae221581-5d8b-5a15-a891-0439959ab89a",
+    "serverSlug": "the-mech-touch",
+    "medium": "novel",
+    "title": "The Mech Touch"
+  },
+  "novel:death-game-starting-as-a-trickster-pretending-to-be-a-god": {
+    "workId": "d9a7ad61-3f5a-558e-a025-7ae98a4f0697",
+    "serverSlug": "death-game-starting-as-a-trickster-pretending-to-be-a-god",
+    "medium": "novel",
+    "title": "Death Game: Starting as a Trickster, Pretending to Be a God"
+  },
+  "novel:cleaver-of-sin": {
+    "workId": "82fcc1bd-45a6-56ee-adc8-817402bb49c7",
+    "serverSlug": "cleaver-of-sin",
+    "medium": "novel",
+    "title": "CLEAVER OF SIN"
+  },
+  "novel:the-academys-weakest-became-a-demon-limited-hunter": {
+    "workId": "b167bddb-02b6-5c8b-aa37-0d5a40629954",
+    "serverSlug": "the-academys-weakest-became-a-demon-limited-hunter",
+    "medium": "novel",
+    "title": "The Academy’s Weakest Became A Demon-Limited Hunter"
+  },
+  "novel:strongest-hammer-god": {
+    "workId": "dbd96999-19aa-559d-a632-2152cfb67b0a",
+    "serverSlug": "strongest-hammer-god",
+    "medium": "novel",
+    "title": "Strongest Hammer God"
+  },
+  "novel:my-living-shadow-system-devours-to-make-me-stronger": {
+    "workId": "d67abd61-1525-5c59-a90a-e0e77886ba92",
+    "serverSlug": "my-living-shadow-system-devours-to-make-me-stronger",
+    "medium": "novel",
+    "title": "My Living Shadow System Devours To Make Me Stronger"
+  },
+  "novel:i-regressed-and-the-genre-changed": {
+    "workId": "28ee8017-be40-51d4-a957-7daca90110ed",
+    "serverSlug": "i-regressed-and-the-genre-changed",
+    "medium": "novel",
+    "title": "I Regressed and the Genre Changed"
+  },
+  "novel:nine-star-hegemon-body-arts": {
+    "workId": "f5a20c1f-2fa5-5171-a853-9787334315f0",
+    "serverSlug": "nine-star-hegemon-body-arts",
+    "medium": "novel",
+    "title": "Nine Star Hegemon Body Arts"
+  },
+  "novel:a-knight-who-eternally-regresses": {
+    "workId": "d3d6b174-2f7b-58fa-a722-d58757a493fe",
+    "serverSlug": "a-knight-who-eternally-regresses",
+    "medium": "novel",
+    "title": "A Knight Who Eternally Regresses"
+  },
+  "novel:magic-academys-genius-blinker": {
+    "workId": "c5b6e89c-a58a-57c7-a1c9-b42b92d85d70",
+    "serverSlug": "magic-academys-genius-blinker",
+    "medium": "novel",
+    "title": "Magic Academy's Genius Blinker"
+  },
+  "novel:i-can-copy-and-evolve-talents": {
+    "workId": "f9ff096e-0152-5675-aeda-a22b9c648723",
+    "serverSlug": "i-can-copy-and-evolve-talents",
+    "medium": "novel",
+    "title": "I Can Copy And Evolve Talents"
+  },
+  "novel:infinite-mana-in-the-apocalypse": {
+    "workId": "1ddb905e-79b0-578a-ae1e-c8ba042c0d29",
+    "serverSlug": "infinite-mana-in-the-apocalypse",
+    "medium": "novel",
+    "title": "Infinite Mana In The Apocalypse"
+  },
+  "novel:shattered-innocence-transmigrated-into-a-novel-as-an-extra": {
+    "workId": "8b88bb20-95a4-50a4-ae21-2d73b40693e9",
+    "serverSlug": "shattered-innocence-transmigrated-into-a-novel-as-an-extra",
+    "medium": "novel",
+    "title": "Shattered Innocence: Transmigrated Into a Novel as an Extra"
+  },
+  "novel:the-heroes-who-executed-me-are-obsessed-with-me": {
+    "workId": "30c0f3e7-f111-5241-a881-d56b75de04c8",
+    "serverSlug": "the-heroes-who-executed-me-are-obsessed-with-me",
+    "medium": "novel",
+    "title": "The Heroes Who Executed Me Are Obsessed With Me"
+  },
+  "novel:how-to-survive-in-the-romance-fantasy-game": {
+    "workId": "c094daa4-5678-5b11-ab84-e25ca2d0fe3c",
+    "serverSlug": "how-to-survive-in-the-romance-fantasy-game",
+    "medium": "novel",
+    "title": "How to survive in the Romance Fantasy Game"
+  },
+  "novel:wizard-of-the-deep-sea": {
+    "workId": "f52f80a5-3a90-5b96-a882-afb0193dfae2",
+    "serverSlug": "wizard-of-the-deep-sea",
+    "medium": "novel",
+    "title": "Wizard of the Deep Sea"
+  },
+  "novel:surviving-the-game-as-a-barbarian": {
+    "workId": "271cc29c-52a3-568c-a44e-124c4c2a30a4",
+    "serverSlug": "surviving-the-game-as-a-barbarian",
+    "medium": "novel",
+    "title": "Surviving the Game as a Barbarian"
+  },
+  "novel:book-of-the-dead": {
+    "workId": "1e221d19-7993-5440-a505-21900a5a38b4",
+    "serverSlug": "book-of-the-dead",
+    "medium": "novel",
+    "title": "Book of The Dead"
+  },
+  "novel:top-tier-providence-secretly-cultivate-for-a-thousand-years": {
+    "workId": "5308f931-f197-53c1-aa32-a9c33f7a09b0",
+    "serverSlug": "top-tier-providence-secretly-cultivate-for-a-thousand-years",
+    "medium": "novel",
+    "title": "Top Tier Providence, Secretly Cultivate for a Thousand Years"
+  },
+  "novel:defiance-of-the-fall": {
+    "workId": "aa8d8308-b047-50a3-a8f3-fc859bd1226a",
+    "serverSlug": "defiance-of-the-fall",
+    "medium": "novel",
+    "title": "Defiance of the Fall"
+  },
+  "novel:my-vampire-system": {
+    "workId": "c281f3ef-b9b6-5d9e-aad1-649469058b7e",
+    "serverSlug": "my-vampire-system",
+    "medium": "novel",
+    "title": "My Vampire System"
+  },
+  "novel:super-gene": {
+    "workId": "43ef7e75-3f7f-5c64-aa66-c39f8e1d6b28",
+    "serverSlug": "super-gene",
+    "medium": "novel",
+    "title": "Super Gene"
+  },
+  "novel:comprehension-ability-creating-and-teaching-the-dao-in-various-worlds": {
+    "workId": "847e48b1-c0fe-5e8f-a564-06566ac968af",
+    "serverSlug": "comprehension-ability-creating-and-teaching-the-dao-in-various-worlds",
+    "medium": "novel",
+    "title": "Comprehension Ability: Creating and teaching the Dao in various worlds"
+  },
+  "novel:extras-death-i-am-the-son-of-hades": {
+    "workId": "e2bc875b-b49c-566b-ad58-155d05e4c867",
+    "serverSlug": "extras-death-i-am-the-son-of-hades",
+    "medium": "novel",
+    "title": "Extra's Death: I Am the Son of Hades"
+  },
+  "novel:the-regressor-and-the-blind-saint": {
+    "workId": "406d8663-d4cb-5484-a8f0-a8e75b56f59f",
+    "serverSlug": "the-regressor-and-the-blind-saint",
+    "medium": "novel",
+    "title": "The Regressor and the Blind Saint"
+  },
+  "novel:the-regressed-prince-holds-many-secrets": {
+    "workId": "e928bbe7-d7c9-5fd2-a07c-ee7e154d3990",
+    "serverSlug": "the-regressed-prince-holds-many-secrets",
+    "medium": "novel",
+    "title": "The Regressed Prince Holds Many Secrets"
+  },
+  "novel:my-blood-legacy-reincarnated-as-a-vampire": {
+    "workId": "944f9ce8-4235-5ca6-a80e-521a48f735e0",
+    "serverSlug": "my-blood-legacy-reincarnated-as-a-vampire",
+    "medium": "novel",
+    "title": "My Blood Legacy: Reincarnated as a Vampire"
+  },
+  "novel:a-practical-guide-to-evil": {
+    "workId": "b1f70d31-c951-5d38-a0a4-ac4c5a926c88",
+    "serverSlug": "a-practical-guide-to-evil",
+    "medium": "novel",
+    "title": "A Practical Guide to Evil"
+  },
+  "novel:i-cultivate-longevity-in-the-cultivation-realm": {
+    "workId": "ca7d80a4-2a6d-5dcd-ac34-7597cc730efa",
+    "serverSlug": "i-cultivate-longevity-in-the-cultivation-realm",
+    "medium": "novel",
+    "title": "I Cultivate Longevity in the Cultivation Realm"
+  },
+  "novel:your-story": {
+    "workId": "7c7dc159-7cec-5361-a5b0-0791a4dcc7b1",
+    "serverSlug": "your-story",
+    "medium": "novel",
+    "title": "Your Story"
+  },
+  "novel:star-odyssey": {
+    "workId": "59d191ab-fecf-52b7-ac43-93982eff4ef5",
+    "serverSlug": "star-odyssey",
+    "medium": "novel",
+    "title": "Star Odyssey"
+  },
+  "novel:apocalypse-gachapon": {
+    "workId": "c40cb6cb-222d-58db-a3d6-e0b9890fb921",
+    "serverSlug": "apocalypse-gachapon",
+    "medium": "novel",
+    "title": "Apocalypse Gachapon"
+  },
+  "novel:endless-extraction-in-a-game-like-world": {
+    "workId": "7fcb38c5-76b4-57c0-aeb5-a40213f3bebd",
+    "serverSlug": "endless-extraction-in-a-game-like-world",
+    "medium": "novel",
+    "title": "Endless Extraction in a Game-Like World"
+  },
+  "novel:necromancer-i-am-a-disaster": {
+    "workId": "519ace16-2557-54a9-a4cd-0fc26486e7e1",
+    "serverSlug": "necromancer-i-am-a-disaster",
+    "medium": "novel",
+    "title": "Necromancer: I Am A Disaster"
+  },
+  "novel:i-thanks-to-my-unlimited-investment-am-admired-by-every-race": {
+    "workId": "49ad03b0-4acf-5eca-a6d5-7dfc04dd43e5",
+    "serverSlug": "i-thanks-to-my-unlimited-investment-am-admired-by-every-race",
+    "medium": "novel",
+    "title": "I, Thanks To My Unlimited Investment, Am Admired By Every Race"
+  },
+  "novel:corpse-burier-i-can-nourish-corpse": {
+    "workId": "d43843be-4c4a-5c26-a676-38e2cf07334f",
+    "serverSlug": "corpse-burier-i-can-nourish-corpse",
+    "medium": "novel",
+    "title": "Corpse Burier: I Can Nourish Corpse"
+  },
+  "novel:chronicles-of-forgotten-extra": {
+    "workId": "e38e436f-5a83-5b86-a376-9a72947e1f90",
+    "serverSlug": "chronicles-of-forgotten-extra",
+    "medium": "novel",
+    "title": "Chronicles of Forgotten Extra"
+  },
+  "novel:cultivating-disciples-to-breakthrough": {
+    "workId": "99ed545c-4419-5f48-a4c3-6ff95a4bd6a4",
+    "serverSlug": "cultivating-disciples-to-breakthrough",
+    "medium": "novel",
+    "title": "Cultivating Disciples to Breakthrough"
+  },
+  "novel:leisurely-traveler-with-check-in-system": {
+    "workId": "0fd1442c-6629-502e-ad14-80827f0ea2c5",
+    "serverSlug": "leisurely-traveler-with-check-in-system",
+    "medium": "novel",
+    "title": "Leisurely Traveler with Check-in System"
+  },
+  "novel:eternal-life-starts-as-a-hunter": {
+    "workId": "2c0a83e1-7367-5545-aa1b-4d8c2f185359",
+    "serverSlug": "eternal-life-starts-as-a-hunter",
+    "medium": "novel",
+    "title": "Eternal Life Starts as a Hunter"
+  },
+  "novel:role-playing-a-dual-personality-as-a-background-character-in-a-manga": {
+    "workId": "134dc891-d765-5f63-a197-988aa3fa8b1a",
+    "serverSlug": "role-playing-a-dual-personality-as-a-background-character-in-a-manga",
+    "medium": "novel",
+    "title": "Role-Playing a Dual Personality as a Background Character in a Manga"
+  },
+  "novel:re-steel-and-gunpowder": {
+    "workId": "c0948393-8eda-5561-ae6c-3a9f698bde74",
+    "serverSlug": "re-steel-and-gunpowder",
+    "medium": "novel",
+    "title": "Re: Steel and Gunpowder"
+  },
+  "novel:beastmen-are-crazy-so-i-sell-them-therapy": {
+    "workId": "9700277e-260d-5cdd-a3eb-60957db01ea6",
+    "serverSlug": "beastmen-are-crazy-so-i-sell-them-therapy",
+    "medium": "novel",
+    "title": "Beastmen Are Crazy, So I Sell Them Therapy"
+  },
+  "novel:how-i-accidentally-built-a-kingdom": {
+    "workId": "35d45867-6c5f-5835-ae91-e4eb502add8c",
+    "serverSlug": "how-i-accidentally-built-a-kingdom",
+    "medium": "novel",
+    "title": "How I Accidentally Built a Kingdom"
+  },
+  "novel:monster-hunter-of-the-one-piece-world": {
+    "workId": "f0f29306-71ae-557b-a1e0-e4b5f8adaae4",
+    "serverSlug": "monster-hunter-of-the-one-piece-world",
+    "medium": "novel",
+    "title": "Monster Hunter of the One Piece World"
+  },
+  "novel:primordial-awakening-they-targeted-my-daughter-i-became-the-butcher": {
+    "workId": "0243f587-dfe6-5969-a9cd-6b6f1f0f70b0",
+    "serverSlug": "primordial-awakening-they-targeted-my-daughter-i-became-the-butcher",
+    "medium": "novel",
+    "title": "Primordial Awakening: They Targeted My Daughter, I Became The Butcher!"
+  },
+  "novel:greymoor-academy-i-accidentally-bonded-with-four-lycan-royals": {
+    "workId": "2837de3c-7308-5062-a1ca-fcea4856ba9f",
+    "serverSlug": "greymoor-academy-i-accidentally-bonded-with-four-lycan-royals",
+    "medium": "novel",
+    "title": "Greymoor Academy: I Accidentally Bonded With Four Lycan Royals!"
+  },
+  "novel:after-being-reborn-i-became-a-firefighter-again": {
+    "workId": "e13e68fe-1f7f-565c-a8e0-5b17bf7f8d01",
+    "serverSlug": "after-being-reborn-i-became-a-firefighter-again",
+    "medium": "novel",
+    "title": "After Being Reborn, I became a firefighter again?"
+  },
+  "novel:extras-supremacy-rise-of-the-forgotten-background-character": {
+    "workId": "6e379dfa-facf-5cbc-aa60-223467c1f10c",
+    "serverSlug": "extras-supremacy-rise-of-the-forgotten-background-character",
+    "medium": "novel",
+    "title": "Extra's Supremacy: Rise of the Forgotten Background Character"
+  }
+}

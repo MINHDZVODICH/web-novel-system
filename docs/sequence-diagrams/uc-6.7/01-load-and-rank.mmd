@@ -1,0 +1,48 @@
+sequenceDiagram
+    autonumber
+    actor User as Member
+    participant UI as Leaderboard UI
+    participant API as Controller / Guard
+    participant Rank as Rankings service
+    participant Data as Repositories / ports
+    participant DB as PostgreSQL
+    participant Media as Media URL port
+    User->>UI: Open board / Refresh
+    UI->>API: GET rankings/board, period, q, limit
+    API->>Data: Authenticate JWT and current session
+    Data->>DB: Read account and session generation
+    alt Invalid session
+        API-->>UI: 401, no board
+    else Member and valid query
+        API->>Rank: getBoard(principal, query)
+        Rank->>Data: Create owner-bound snapshot
+        Data->>DB: Requester lock, recheck session, quota, COMMIT
+        alt More than 6 creates in UTC minute
+            Data-->>API: 429 and Retry-After
+            API-->>UI: Keep same-account board, show wait
+        else Admitted
+            Data->>DB: BEGIN REPEATABLE READ, recheck requester
+            Data->>DB: Read daily metrics, current eligible names, coverage
+            Note over Data,DB: Readers: completed chapters, Authors: attributed views, Featured: work daily views
+            Data->>DB: Insert header and ranked ID/score rows, COMMIT
+            Data-->>Rank: Opaque token, fixed period and asOf
+            Rank->>Data: Read first page, global top and count in RR
+            Data->>DB: Current eligibility and literal name filter
+            Data-->>Rank: Candidate window and rank boundary
+            Rank->>Media: Prepare covers for allowed candidates
+            Media-->>Rank: Short-lived URL or expected null fallback
+            Rank->>Data: Final RR: session, expiry, eligibility, names and count
+            Data->>DB: Recheck same snapshot, preserve rank boundary
+            Data-->>Rank: Allowed rows, current top and hasNext
+            Note over Rank,Media: Prepare a changed top and recheck, at most two preparation rounds
+            alt Cannot form stable allowed response
+                Rank-->>API: 503, no partial success
+                API-->>UI: Load error
+            else Ready, empty or insufficient history
+                Rank-->>API: topEntry, items, cursor, snapshot metadata
+                API-->>UI: 200 no-store
+                UI-->>User: Board or explicit empty / insufficient-data state
+            end
+        end
+    end
+    Note over UI,API: UI fetch integration is pending, current UI retains demo data
